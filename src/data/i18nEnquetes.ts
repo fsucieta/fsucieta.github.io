@@ -996,182 +996,182 @@ const dataById: Record<number, Record<Lang6, EnqueteContentData>> = {
   },
   18: {
     it: {
-      title: "Il Monopolio EDF SEI e la Rendita Coloniale: L'Inganno delle Centrali Termiche",
-      subtitle: "Dal blocco settantennale delle dighe fino al 2096 alla rendita garantita al 9,55% su Ricanto (6,3 miliardi € in 20 anni).",
+      title: "Il Monopolio EDF SEI e la Rendita Termica: Ricanto, Chiusura del Gas e Blocco delle Dighe",
+      subtitle: "Dal blocco settantennale delle dighe fino al 2096 al contratto intramurale CRE 2024-138 (6,3 miliardi € CSPE su 25 anni, WACC 9,55%).",
       category: "ENERGIA & BENI STRATEGICI",
-      date: "Ottobre 2026",
+      date: "Dicembre 2026",
       author: "Cellula Energia L'OCHJU",
-      chapeau: "La Corsica dispone già di 523 MW di energia pulita (220,7 MW idroelettrici e 284,6 MW solari) a fronte di un picco massimo invernale storico di soli 400 MW. Eppure la legge del 29 giugno 2026 ha bloccato le dighe a EDF fino al 2096, limitato il solare cittadino al 30% e imposto una centrale termica da 800 M€ a Ricanto con profitto garantito del 9,55% (6,3 Mld € su 20 anni).",
-      imageCaption: "Audit CRE 2026-111 / Legge 2026-554 / Bilanci KPMG EDF PEI",
+      chapeau: "Di fronte a un picco invernale di ~400 MW, la Corsica dispone all'orizzonte 2029 di un potenziale pulito modulabile di 378–428 MW (parco idroelettrico, cavo SACOI 3 e stazioni STEP), oltre a 284,6 MW solari (6.319 siti ODRÉ). La regola N-1 richiede 50–60 MW di riserva, non i 133,7 MW da 800 M€ del Ricanto né i +25–40 MW generati dalla chiusura del gas cittadino entro il 2038.",
+      imageCaption: "CRE 2024-138 / CRE 2026-111 / Legge 2026-554 / Bilancio KPMG EDF PEI",
       metrics: [
-        { label: "Capacità Pulita Esistente", value: "523 MW", sub: "Contro picco invernale storico di 400 MW", colorClass: "text-emerald-400" },
-        { label: "Dighe Confiscate", value: "Fino al 2096", sub: "Legge n° 2026-554 (70 anni di monopolio EDF)", colorClass: "text-rose-400" },
-        { label: "Rendita Termica Ricanto", value: "6,3 Mld €", sub: "9,55% garantito su 20 anni per olio di colza", colorClass: "text-amber-400" },
-        { label: "Risparmio STEP Negato", value: "350 M€", sub: "Riconosciuti dalla CRE ma bloccati alle dighe pubbliche", colorClass: "text-cyan-400" }
+        { label: "Potenziale Pulito 2029", value: "378-428 MW", sub: "Hydro ~194-220 MW + SACOI 3 + 57 MW STEP", colorClass: "text-emerald-400" },
+        { label: "Dighe Bloccate", value: "Fino al 2096", sub: "Legge n° 2026-554 (diritti reali 70 anni)", colorClass: "text-rose-400" },
+        { label: "Costo CSPE Ricanto", value: "6,3 Mld €", sub: "Stima CRE 2024-138 su 25 anni (WACC 9,55%)", colorClass: "text-amber-400" },
+        { label: "Risparmio STEP", value: "> 350 M€", sub: "Confermato CRE 2026-111 sui 5 progetti stoccaggio", colorClass: "text-cyan-400" }
       ],
-      householdSummary: "Paghiamo nella bolletta elettrica (CSPE) miliardi di euro per bruciare olio importato a Ricanto mentre l'energia solare corsa di mezzogiorno viene tagliata per decreto e lo Stato vieta alle dighe pubbliche di stoccare quell'energia con pompe a circuito chiuso (STEP).",
+      householdSummary: "La chiusura programmata del gas ad Ajaccio e Bastia (Decreto 2023-554) senza reti di teleriscaldamento aggiunge +25–40 MW al picco delle 20:00, mentre il contratto tra EDF Corse ed EDF PEI SAS (WACC 9,55% ante imposte) impegna 6,3 miliardi € di CSPE su 25 anni.",
       proofs: [
-        { title: "Legge 2026-554 & Decreto ECOR2410407A", detail: "Concessioni dighe per 70 anni + tasso remunerazione Ricanto 9,55%" },
-        { title: "Delibera CRE 2026-111 & Bilancio KPMG EDF PEI", detail: "Riconoscimento 350 M€ di risparmio STEP (9,75% WACC)" }
+        { title: "Legge 2026-554 & Decreto ECOR2410407A", detail: "Diritti reali 70 anni (art. 2), deroga L. 121-12-3 (art. 20) & WACC 9,55%" },
+        { title: "CRE 2024-138, CRE 2026-111 & KPMG EDF PEI", detail: "318,5 M€ dividendi in 3 esercizi (Corse+DROM) & >350 M€ risparmio stoccaggio" }
       ],
       auditParagraphs: [
-        "L'isola produce già più megawatt puliti (523 MW) del suo fabbisogno di picco invernale (400 MW), ma l'assenza di stoccaggio pubblico idroelettrico impedisce l'autonomia.",
-        "Mentre la CRE approva il 9,75% per un progetto privato STEP, blocca l'equipaggiamento in circuito chiuso delle 4 dighe pubbliche esistenti."
+        "La sicurezza N-1 richiede 50–60 MW di riserva, non una centrale da 133,7 MW alimentata a olio vegetale importato (262 g CO2/kWh).",
+        "La STEP di Sampolo/Lugo-di-Nazza (44–45 MW, due bacini già esistenti) può immagazzinare il solare diurno senza scavare aree sensibili Natura 2000."
       ],
       solutionsList: [
-        "Conversione immediata delle dighe di Calacuccia, Tolla, Sampolo e Rizzanese in pompaggio-turbinaggio STEP.",
-        "Eliminazione del tetto arbitrario del 30% al fotovoltaico cittadino e sviluppo delle comunità energetiche.",
-        "Audit giurisdizionale e parlamentare sui 6,3 miliardi € di sovvenzioni garantite a EDF PEI."
+        "Esclusione della Corsica dal blocco di 70 anni della Legge 2026-554 e rimozione del tetto di 8 MW (art. L. 4424-39 CGCT).",
+        "Attivazione prioritaria della STEP di Sampolo (44–45 MW) e sospensione della chiusura del gas in assenza di teleriscaldamento.",
+        "Revisione della soglia storica 30–35% (Decreto 09/06/2020) tramite inverter grid-forming sui 6.319 siti ODRÉ."
       ],
       transmissionSlug: "enquete-18-monopole-energetique-edf"
     },
     es: {
-      title: "El Monopolio EDF SEI y la Renta Colonial: La Farsa de las Centrales Térmicas",
-      subtitle: "Del bloqueo de presas hasta 2096 a la renta garantizada del 9,55% en Ricanto (6.300 millones € en 20 años).",
+      title: "El Monopolio EDF SEI y la Renta Térmica: Ricanto, Cierre del Gas y Bloqueo de Presas",
+      subtitle: "Del bloqueo de presas hasta 2096 al contrato intramural CRE 2024-138 (6.300 M€ CSPE en 25 años, WACC 9,55%).",
       category: "ENERGÍA Y BIENES ESTRATÉGICOS",
-      date: "Octubre 2026",
+      date: "Diciembre 2026",
       author: "Célula Energética L'OCHJU",
-      chapeau: "Córcega cuenta ya con 523 MW limpios (220,7 MW hidroeléctricos y 284,6 MW solares) frente a un pico máximo histórico de 400 MW. Sin embargo, la Ley de junio de 2026 bloqueó las presas para EDF hasta 2096, limitó la energía solar al 30% e impuso la planta térmica de Ricanto (800 M€) con un retorno garantizado del 9,55% (6.300 M€ en 20 años).",
-      imageCaption: "Auditoría CRE 2026-111 / Ley 2026-554 / Cuentas KPMG EDF PEI",
+      chapeau: "Frente a un pico invernal de ~400 MW, Córcega dispone para 2029 de 378–428 MW limpios modulables (hidráulica bajo restricción hídrica, cable SACOI 3 y bombeo STEP), además de 284,6 MW solares (6.319 sitios ODRÉ). La regla N-1 exige 50–60 MW de reserva, no los 133,7 MW de Ricanto (800 M€) ni los +25–40 MW provocados por el cierre del gas canalizado en 2038.",
+      imageCaption: "CRE 2024-138 / CRE 2026-111 / Ley 2026-554 / Cuentas KPMG EDF PEI",
       metrics: [
-        { label: "Capacidad Limpia Real", value: "523 MW", sub: "Frente a 400 MW de pico máximo histórico", colorClass: "text-emerald-400" },
-        { label: "Presas Confiscadas", value: "Hasta 2096", sub: "Ley 2026-554 (70 años para EDF)", colorClass: "text-rose-400" },
-        { label: "Renta Térmica Ricanto", value: "6.300 M€", sub: "9,55% garantizado 20 años por quemar colza", colorClass: "text-amber-400" },
-        { label: "Ahorro STEP Reconocido", value: "350 M€", sub: "Negado a las presas públicas de la isla", colorClass: "text-cyan-400" }
+        { label: "Potencial Limpio 2029", value: "378-428 MW", sub: "Hidro ~194-220 MW + SACOI 3 + 57 MW STEP", colorClass: "text-emerald-400" },
+        { label: "Presas Bloqueadas", value: "Hasta 2096", sub: "Ley 2026-554 (derechos reales 70 años)", colorClass: "text-rose-400" },
+        { label: "Coste CSPE Ricanto", value: "6.300 M€", sub: "Estimación CRE 2024-138 a 25 años (WACC 9,55%)", colorClass: "text-amber-400" },
+        { label: "Ahorro CSPE Almacenaje", value: "> 350 M€", sub: "Confirmado CRE 2026-111 en 5 proyectos", colorClass: "text-cyan-400" }
       ],
-      householdSummary: "La factura eléctrica financia una central térmica de 800 M€ con rentabilidad privada blindada mientras se desconecta el excedente solar gratuito al mediodía y se impide el bombeo reversible (STEP) en nuestras presas.",
+      householdSummary: "El cierre programado del gas en Ajaccio y Bastia (Decreto 2023-554) sin redes de calor desplaza +25–40 MW al pico nocturno, mientras el contrato entre EDF Corse y EDF PEI SAS (WACC 9,55% antes de impuestos) compromete 6.300 M€ de CSPE en 25 años.",
       proofs: [
-        { title: "Ley 2026-554 y Orden ECOR2410407A", detail: "Monopolio hidroeléctrico de 70 años y tasa garantizada del 9,55%" },
-        { title: "CRE 2026-111 y Cuentas EDF PEI KPMG", detail: "Ahorro confirmado de 350 M€ por bombeo STEP (WACC 9,75%)" }
+        { title: "Ley 2026-554 y Orden ECOR2410407A", detail: "Derechos reales 70 años (art. 2), exención L. 121-12-3 (art. 20) y WACC 9,55%" },
+        { title: "CRE 2024-138, CRE 2026-111 y KPMG EDF PEI", detail: "318,5 M€ dividendos en 3 años (Córcega+DROM) y >350 M€ ahorro bombeo/baterías" }
       ],
       auditParagraphs: [
-        "Las 6.319 instalaciones solares y los 4 embalses cubren sobradamente la potencia pico si se almacenase la energía diurna.",
-        "La regulación estatal prioriza el negocio de generación térmica importada sobre la soberanía energética limpia."
+        "La seguridad N-1 requiere 50–60 MW de respaldo, no una planta de 133,7 MW alimentada con aceite importado por mar (262 g CO2/kWh).",
+        "La estación STEP de Sampolo/Lugo-di-Nazza (44–45 MW, dos embalses ya existentes) almacena excedente solar sin excavar zonas sensibles Natura 2000."
       ],
       solutionsList: [
-        "Equipamiento inmediato de los embalses públicos existentes con turbinas reversibles STEP.",
-        "Eliminación del tope del 30% al autoconsumo solar e impulso al almacenamiento distribuido.",
-        "Anulación de la renta garantizada del 9,55% sobre la central de Ricanto."
+        "Exclusión de Córcega del bloqueo de 70 años de la Ley 2026-554 y supresión del límite de 8 MW (art. L. 4424-39 CGCT).",
+        "Activación prioritaria de la STEP de Sampolo (44–45 MW) y moratoria al cierre del gas sin redes de calor.",
+        "Revisión del umbral histórico 30–35% (Orden 09/06/2020) con inversores grid-forming en los 6.319 sitios ODRÉ."
       ],
       transmissionSlug: "enquete-18-monopole-energetique-edf"
     },
     pt: {
-      title: "O Monopólio EDF SEI e a Renda Colonial: A Farsa das Centrais Térmicas",
-      subtitle: "Do bloqueio das barragens até 2096 à renda garantida de 9,55% em Ricanto (6,3 mil M€ em 20 anos).",
+      title: "O Monopólio EDF SEI e a Renda Térmica: Ricanto, Fim do Gás e Bloqueio das Barragens",
+      subtitle: "Do bloqueio de 70 anos das barragens até 2096 ao contrato intramural CRE 2024-138 (6,3 mil M€ CSPE em 25 anos, WACC 9,55%).",
       category: "ENERGIA E BENS ESTRATÉGICOS",
-      date: "Outubro 2026",
+      date: "Dezembro 2026",
       author: "Célula Energética L'OCHJU",
-      chapeau: "A Córsega já dispõe de 523 MW limpos (220,7 MW hídricos e 284,6 MW solares) face a um pico máximo de 400 MW. Ainda assim, a Lei de junho de 2026 entregou as barragens à EDF até 2096, limitou a energia solar a 30% e impôs a central térmica de Ricanto (800 M€) com retorno garantido de 9,55%.",
-      imageCaption: "Auditoria CRE 2026-111 / Lei 2026-554 / Contas KPMG EDF PEI",
+      chapeau: "Perante um pico invernal de ~400 MW, a Córsega possui até 2029 um potencial limpo controlável de 378–428 MW (hídrica sob restrição hidrológica, cabo SACOI 3 e bombagem STEP), além de 284,6 MW solares (6.319 sítios ODRÉ). A regra N-1 exige 50–60 MW de reserva, não 133,7 MW em Ricanto (800 M€) nem os +25–40 MW do encerramento do gás até 2038.",
+      imageCaption: "CRE 2024-138 / CRE 2026-111 / Lei 2026-554 / Contas KPMG EDF PEI",
       metrics: [
-        { label: "Capacidade Limpa Atual", value: "523 MW", sub: "Acima do pico máximo histórico de 400 MW", colorClass: "text-emerald-400" },
-        { label: "Barragens Bloqueadas", value: "Até 2096", sub: "Lei 2026-554 (monopólio de 70 anos)", colorClass: "text-rose-400" },
-        { label: "Renda Térmica Ricanto", value: "6,3 Mil M€", sub: "Retorno de 9,55% garantido por 20 anos", colorClass: "text-amber-400" },
-        { label: "Poupança STEP Negada", value: "350 M€", sub: "Admitida pela CRE mas vedada ao setor público", colorClass: "text-cyan-400" }
+        { label: "Potencial Limpo 2029", value: "378-428 MW", sub: "Hidro ~194-220 MW + SACOI 3 + 57 MW STEP", colorClass: "text-emerald-400" },
+        { label: "Barragens Bloqueadas", value: "Até 2096", sub: "Lei 2026-554 (direitos reais 70 anos)", colorClass: "text-rose-400" },
+        { label: "Custo CSPE Ricanto", value: "6,3 Mil M€", sub: "Estimativa CRE 2024-138 em 25 anos (WACC 9,55%)", colorClass: "text-amber-400" },
+        { label: "Poupança Armazenamento", value: "> 350 M€", sub: "Confirmada CRE 2026-111 nos 5 projetos", colorClass: "text-cyan-400" }
       ],
-      householdSummary: "Os consumidores pagam na tarifa elétrica uma renda de 6,3 mil milhões € para queimar óleo importado em Ricanto enquanto a eletricidade solar diurna é desperdiçada por falta de bombagem reversível nas barragens públicas.",
+      householdSummary: "O encerramento do gás em Ajaccio e Bastia (Decreto 2023-554) sem redes térmicas transfere +25–40 MW para o pico noturno, enquanto o contrato EDF Corse / EDF PEI SAS (WACC 9,55% antes de impostos) projeta 6,3 mil M€ em encargos CSPE em 25 anos.",
       proofs: [
-        { title: "Lei 2026-554 e Despacho ECOR2410407A", detail: "Concessões hídricas por 70 anos e remuneração de 9,55% em Ricanto" },
-        { title: "CRE 2026-111 e Auditoria KPMG EDF PEI", detail: "Poupança líquida de 350 M€ confirmada em sistema STEP" }
+        { title: "Lei 2026-554 e Despacho ECOR2410407A", detail: "Direitos reais 70 anos (art. 2), exceção L. 121-12-3 (art. 20) e WACC 9,55%" },
+        { title: "CRE 2024-138, CRE 2026-111 e KPMG EDF PEI", detail: "318,5 M€ dividendos em 3 anos (Córsega+DROM) e >350 M€ poupança" }
       ],
       auditParagraphs: [
-        "Os 284,6 MW solares e os 220,7 MW hidroelétricos tornam tecnicamente obsoletas as centrais térmicas a combustíveis importados.",
-        "O regulador aprova retornos de 9,75% a consórcios privados enquanto impede a modernização pública."
+        "A contingência N-1 exige 50–60 MW de reserva, e não 133,7 MW alimentados a óleo importado por via marítima (262 g CO2/kWh).",
+        "A STEP de Sampolo/Lugo-di-Nazza (44–45 MW, duas albufeiras existentes) evita escavar áreas sensíveis Natura 2000."
       ],
       solutionsList: [
-        "Conversão das quatro grandes barragens públicas em sistema reversível STEP de circuito fechado.",
-        "Fim do teto regulatório de 30% ao solar cidadão na rede insular.",
-        "Revisão pública dos contratos garantidos à EDF PEI."
+        "Exclusão da Córsega do bloqueio de 70 anos da Lei 2026-554 e fim do limite de 8 MW (art. L. 4424-39 CGCT).",
+        "Prioridade à STEP de Sampolo (44–45 MW) e suspensão do corte de gás sem redes de calor alternativas.",
+        "Revisão do teto histórico de 30–35% (Despacho 09/06/2020) com inversores grid-forming nos 6.319 sítios ODRÉ."
       ],
       transmissionSlug: "enquete-18-monopole-energetique-edf"
     },
     ru: {
-      title: "Энергетическая монополия EDF SEI и колониальная рента: фикция тепловых электростанций",
-      subtitle: "Блокировка плотин до 2096 года и гарантированная доходность 9,55% на ТЭС Риканто (6,3 млрд € за 20 лет).",
+      title: "Энергетическая монополия EDF SEI: Риканто, закрытие газа и блокировка плотин до 2096 года",
+      subtitle: "От 70-летней блокировки ГЭС до внутреннего контракта CRE 2024-138 (6,3 млрд € CSPE за 25 лет, WACC 9,55%).",
       category: "ЭНЕРГЕТИКА И МОНОПОЛИИ",
-      date: "Октябрь 2026",
+      date: "Декабрь 2026",
       author: "Энергетическая ячейка L'OCHJU",
-      chapeau: "На Корсике уже действует 523 МВт чистой генерации (220,7 МВт ГЭС и 284,6 МВт СЭС) при историческом зимнем пике потребления не выше 400 МВт. Тем не менее закон от 29 июня 2026 года передал плотины EDF до 2096 года, ограничил солнечную генерацию порогом 30% и навязал ТЭС Риканто за 800 млн € с гарантированной доходностью 9,55%.",
-      imageCaption: "Аудит CRE 2026-111 / Закон 2026-554 / Отчет KPMG EDF PEI",
+      chapeau: "При зимнем пике ~400 МВт Корсика к 2029 году располагает потенциалом 378–428 МВт управляемой чистой мощности (ГЭС с учетом водного баланса, кабель SACOI 3 и ГАЭС), плюс 284,6 МВт солнечной генерации (6 319 объектов ODRÉ). Правило N-1 требует 50–60 МВт резерва, а не ТЭС Риканто на 133,7 МВт (800 млн €) и не перенос +25–40 МВт из-за закрытия газа к 2038 году.",
+      imageCaption: "CRE 2024-138 / CRE 2026-111 / Закон 2026-554 / Отчет KPMG EDF PEI",
       metrics: [
-        { label: "Чистая мощность", value: "523 МВт", sub: "Выше исторического пика спроса (400 МВт)", colorClass: "text-emerald-400" },
-        { label: "Плотины под замком", value: "До 2096 г.", sub: "Закон 2026-554 (70 лет монополии)", colorClass: "text-rose-400" },
-        { label: "Рента ТЭС Риканто", value: "6,3 млрд €", sub: "9,55% годовых за сжигание рапсового масла", colorClass: "text-amber-400" },
-        { label: "Упущенная экономия ГАЭС", value: "350 млн €", sub: "Признана регулятором CRE (WACC 9,75%)", colorClass: "text-cyan-400" }
+        { label: "Чистый потенциал 2029", value: "378-428 МВт", sub: "ГЭС ~194-220 + SACOI 3 + 57 МВт ГАЭС", colorClass: "text-emerald-400" },
+        { label: "Плотины под замком", value: "До 2096 г.", sub: "Закон 2026-554 (права на 70 лет)", colorClass: "text-rose-400" },
+        { label: "Затраты CSPE Риканто", value: "6,3 млрд €", sub: "Оценка CRE 2024-138 за 25 лет (WACC 9,55%)", colorClass: "text-amber-400" },
+        { label: "Экономия хранения", value: "> 350 млн €", sub: "Подтверждено CRE 2026-111 (5 проектов)", colorClass: "text-cyan-400" }
       ],
-      householdSummary: "Через тарифы граждане оплачивают 6,3 млрд € за сжигание привозного топлива в Риканто, тогда как дневную солнечную энергию отключают по квоте 30%, а существующие ГЭС не переводят в режим ГАЭС.",
+      householdSummary: "Закрытие газовых сетей в Аяччо и Бастии (Декрет 2023-554) без теплосетей добавит +25–40 МВт к вечернему пику, а контракт EDF Corse / EDF PEI SAS (WACC 9,55% до налогов) оценивается в 6,3 млрд € субсидий CSPE за 25 лет.",
       proofs: [
-        { title: "Закон 2026-554 и Приказ ECOR2410407A", detail: "70-летняя монополия EDF на плотины и ставка 9,55% для Риканто" },
-        { title: "CRE 2026-111 и Аудит KPMG EDF PEI", detail: "Подтвержденная экономия 350 млн € от ГАЭС (STEP)" }
+        { title: "Закон 2026-554 и Приказ ECOR2410407A", detail: "Права на 70 лет (ст. 2), исключение L. 121-12-3 (ст. 20) и WACC 9,55%" },
+        { title: "CRE 2024-138, CRE 2026-111 и KPMG EDF PEI", detail: "318,5 млн € дивидендов за 3 года (Корсика+DROM) и >350 млн € экономии" }
       ],
       auditParagraphs: [
-        "6 319 солнечных установок и четыре публичные ГЭС полностью закрывают баланс острова при наличии замкнутого гидроаккумулирования.",
-        "Государство субсидирует частный консорциум (9,75% WACC), запрещая модернизацию общественных плотин."
+        "Для резерва N-1 достаточно 50–60 МВт, тогда как Риканто строится на 133,7 МВт с привозным рапсовым топливом (262 г CO2/кВт·ч).",
+        "ГАЭС Самполо / Луго-ди-Нацца (44–45 МВт) использует два существующих бассейна, не затрагивая охраняемые зоны Natura 2000."
       ],
       solutionsList: [
-        "Оснащение плотин Калакучча, Толла, Самполо и Риццанезе насосами замкнутого цикла ГАЭС (STEP).",
-        "Отмена 30%-го ограничения для солнечной генерации граждан и фермерских хозяйств.",
-        "Независимый аудит и пересмотр гарантированной доходности по ТЭС Риканто."
+        "Исключение Корсики из 70-летней блокировки по Закону 2026-554 и отмена порога 8 МВт (ст. L. 4424-39 CGCT).",
+        "Приоритетный запуск ГАЭС Самполо (44–45 МВт) и мораторий на закрытие газа без альтернативных теплосетей.",
+        "Пересмотр порога 30–35% (Приказ 09/06/2020) через инверторы grid-forming для 6 319 объектов ODRÉ."
       ],
       transmissionSlug: "enquete-18-monopole-energetique-edf"
     },
     zh: {
-      title: "EDF SEI 能源垄断与殖民租金：热电厂骗局与岛屿富足资源",
-      subtitle: "从锁定四大水坝至 2096 年到里坎托热电厂 9.55% 保底暴利（20 年抽血 63 亿欧元）。",
+      title: "EDF SEI 能源垄断：里坎托热电、停气陷阱与 2096 年水坝锁定期",
+      subtitle: "从70年水电垄断到 CRE 2024-138 内部购电协议（25年 CSPE 成本估达 63 亿欧元，税前 WACC 9.55%）。",
       category: "能源与战略公共品",
-      date: "2026年10月",
+      date: "2026年12月",
       author: "L'OCHJU 能源调查组",
-      chapeau: "科西嘉已拥有 523 兆瓦清洁装机（水电 220.7 MW + 太阳能 284.6 MW），远超全岛历史最高冬季峰值负荷（400 MW）。然而法国政府于2026年6月29日立法将公有水坝锁定给 EDF 直至 2096 年，将民用光伏强行限制在 30% 阈值，并强推造价 8 亿欧元的里坎托热电厂，保障其 20 年 9.55% 年化回报（63 亿欧元）。",
-      imageCaption: "CRE 2026-111 / 第 2026-554 号法律 / EDF PEI 毕马威审计",
+      chapeau: "面对约 400 MW 冬季峰值负荷，科西嘉到 2029 年具备 378–428 MW 清洁可调度潜力（受水文约束的水电、SACOI 3 海缆及抽水蓄能），外加 284.6 MW 市民光伏（6,319 处 ODRÉ 站点）。岛屿 N-1 安全备用仅需 50–60 MW，远低于里坎托 133.7 MW（8 亿欧元）热电厂及 2038 年停气政策额外转移的 +25–40 MW 晚高峰需求。",
+      imageCaption: "CRE 2024-138 / CRE 2026-111 / 2026-554 法案 / KPMG 审计",
       metrics: [
-        { label: "现有清洁产能", value: "523 MW", sub: "高于历史最高冬季峰值 400 MW", colorClass: "text-emerald-400" },
-        { label: "水坝被锁定年限", value: "直至 2096年", sub: "2026-554 号法律授予 EDF 70 年特权", colorClass: "text-rose-400" },
-        { label: "里坎托热电租金", value: "63 亿€", sub: "20 年 9.55% 国家保底收益焚烧菜籽油", colorClass: "text-amber-400" },
-        { label: "被否决抽蓄节能", value: "3.5 亿€", sub: "CRE 已确认净省成本却禁止公有水坝改造", colorClass: "text-cyan-400" }
+        { label: "2029 清洁可控潜力", value: "378-428 MW", sub: "水电 ~194-220 MW + SACOI 3 + 57 MW 抽蓄", colorClass: "text-emerald-400" },
+        { label: "水坝锁定期限", value: "直至 2096年", sub: "2026-554 法案授予 70 年特权", colorClass: "text-rose-400" },
+        { label: "里坎托 CSPE 成本", value: "63 亿€", sub: "CRE 2024-138 估算 25 年总增量（WACC 9.55%）", colorClass: "text-amber-400" },
+        { label: "储能节支确认", value: "> 3.5 亿€", sub: "CRE 2026-111 确认 5 个储能项目 30 年节省", colorClass: "text-cyan-400" }
       ],
-      householdSummary: "公共电费账单被迫补贴 63 亿欧元用于焚烧进口燃油与菜籽油，同时正午免费太阳能被迫弃光限发，公有水坝被禁止加装闭环抽水蓄能机组 (STEP)。",
+      householdSummary: "2023-554 号法令在缺乏集中供热前提下于 2038 年关闭阿雅克肖与巴斯蒂亚管道燃气，使晚间高峰增加 25–40 MW；而 EDF 内部协议（税前 WACC 9.55%）将在 25 年内产生 63 亿欧元 CSPE 补贴成本。",
       proofs: [
-        { title: "第 2026-554 号法律与部长令 ECOR2410407A", detail: "70 年水电专营权与里坎托 9.55% 资本回报率" },
-        { title: "CRE 第 2026-111 号决议与 KPMG 财报", detail: "确认阿雅克肖抽水蓄能 (STEP) 可净省 3.5 亿欧元" }
+        { title: "第 2026-554 号法律与 ECOR2410407A", detail: "70 年物权（第2条）、海岸法豁免 L. 121-12-3（第20条）与 9.55% WACC" },
+        { title: "CRE 2024-138 / 2026-111 与 KPMG 财报", detail: "EDF PEI 三年分红 3.185 亿€（科西嘉+海外省）与 >3.5 亿€ 储能节支" }
       ],
       auditParagraphs: [
-        "岛上 6,319 座屋顶及农用光伏电站配合现有四大水坝即可实现 100% 清洁电力自给。",
-        "国家能源监管机构允许大陆私人联合体获得 9.75% 保底 WACC，却阻挠科西嘉利用公有水坝发电蓄能。"
+        "ZNI 孤岛电网 N-1 安全仅需 50–60 MW 备用，而非依赖海运菜籽油的 133.7 MW 重型热电厂（262 g CO2/kWh）。",
+        "桑波洛（Sampolo/Lugo-di-Nazza，44–45 MW）已有上下水库，可在不破坏 Natura 2000 保护区的情况下部署闭环抽蓄。"
       ],
       solutionsList: [
-        "立即在卡拉库恰、托拉、桑波洛、里扎内塞四大水库加装闭环抽水蓄能 (STEP) 机组。",
-        "取消对公民与农企光伏发电不合理的 30% 上网封顶限制。",
-        "撤销对 EDF PEI 旗下里坎托热电厂 20 年 9.55% 的公共电价担保。"
+        "免除科西嘉受 2026-554 法案 70 年锁定条款限制，并取消地方自治法 L. 4424-39 条 8 MW 上限。",
+        "优先启用桑波洛双库抽蓄（44–45 MW），在替代供热网建成前暂停关闭城市燃气。",
+        "通过构网型（grid-forming）逆变器与储能修订 2020 年 6 月 9 日法令的 30–35% 限发阈值。"
       ],
       transmissionSlug: "enquete-18-monopole-energetique-edf"
     },
     ja: {
-      title: "EDF SEIの独占と植民地型レント：火力発電所の虚構と島の豊かな再生資源",
-      subtitle: "2096年までの70年ダム囲い込みとリカント火力発電所への9.55%保証利回り（20年間で63億ユーロ）。",
+      title: "EDF SEIの独占と火力レント：リカント計画・都市ガス廃止・2096年ダム固定化",
+      subtitle: "70年ダム独占から CRE 2024-138 グループ内売電契約（25年間CSPE推計63億ユーロ・税前WACC 9.55%）まで。",
       category: "エネルギー・戦略資源",
-      date: "2026年10月",
+      date: "2026年12月",
       author: "L'OCHJU エネルギー調査部門",
-      chapeau: "コルシカ島は歴史的冬期最大需要400MWを上回る523MWのクリーン発電容量（水力220.7MW＋太陽光284.6MW）を既に有しています。しかし2026年6月29日法により4大ダムが2096年までEDFに独占委譲され、市民太陽光に30%上限が課され、年間9.55%の利回りを保証する8億ユーロ規模のリカント火力発電所（20年間で63億ユーロ）が強行されました。",
-      imageCaption: "CRE 2026-111 / 法律2026-554号 / KPMG EDF PEI 監査",
+      chapeau: "冬期ピーク約400MWに対し、コルシカ島は2029年時点で378〜428MWの調整可能なクリーン電源ポテンシャル（水力・SACOI 3海底ケーブル・揚水発電）と284.6MWの太陽光（6,319拠点 ODRÉ）を備えます。N-1予備力要件は50〜60MWである一方、133.7MW（8億ユーロ）のリカント火力計画と2038年都市ガス廃止による+25〜40MWの負荷移転が重なります。",
+      imageCaption: "CRE 2024-138 / CRE 2026-111 / 法律2026-554号 / KPMG監査",
       metrics: [
-        { label: "既存クリーン発電", value: "523 MW", sub: "島内最大需要ピーク400 MWを超過", colorClass: "text-emerald-400" },
-        { label: "ダム独占期間", value: "2096年まで", sub: "2026-554号法による70年囲い込み", colorClass: "text-rose-400" },
-        { label: "リカント火力利権", value: "63億€", sub: "輸入菜種油燃焼に対し20年間9.55%保証", colorClass: "text-amber-400" },
-        { label: "阻まれたSTEP節約額", value: "3.5億€", sub: "CRE承認済みながら公営ダムへの導入を禁止", colorClass: "text-cyan-400" }
+        { label: "2029クリーン調整力", value: "378-428 MW", sub: "水力~194-220 + SACOI 3 + 揚水57 MW", colorClass: "text-emerald-400" },
+        { label: "ダム独占期限", value: "2096年まで", sub: "2026-554号法（70年物権設定）", colorClass: "text-rose-400" },
+        { label: "リカントCSPE負担", value: "63億€", sub: "CRE 2024-138 25年推計（税前WACC 9.55%）", colorClass: "text-amber-400" },
+        { label: "蓄電による削減額", value: "> 3.5億€", sub: "CRE 2026-111 確認（5件の蓄電計画・30年）", colorClass: "text-cyan-400" }
       ],
-      householdSummary: "日中の余剰太陽光発電が出力抑制される一方、電気料金の賦課金を通じて年間9.55%の利回りが保証された輸入油火力が維持され、公営ダムでの閉ループ揚水発電(STEP)は禁止されています。",
+      householdSummary: "代替熱供給網なしにアジャクシオとバスティアの都市ガスを2038年に廃止する政令2023-554は夜8時のピークを+25〜40MW押し上げ、EDFグループ内契約（税前WACC 9.55%）は25年間で63億ユーロのCSPE負担を生みます。",
       proofs: [
-        { title: "法律 2026-554号・省令 ECOR2410407A", detail: "70年間水力権保護とリカント発電所9.55%報酬率" },
-        { title: "CRE決議 2026-111・KPMG監査報告書", detail: "揚水式(STEP)による3.5億ユーロの純削減効果を確認" }
+        { title: "法律 2026-554号・省令 ECOR2410407A", detail: "70年物権（第2条）、海岸法特例 L. 121-12-3（第20条）、WACC 9.55%" },
+        { title: "CRE 2024-138 / 2026-111・KPMG監査", detail: "EDF PEI 3期累計配当3.185億€（コルシカ+海外県）と蓄電節約>3.5億€" }
       ],
       auditParagraphs: [
-        "島内6,319か所の太陽光と4大公営ダムに揚水設備を組み合わせれば、輸入燃料に頼らない完全自給が可能です。",
-        "規制委員会は民間コンソーシアムへWACC 9.75%を認可する一方、公営ダムの蓄電転換を認めていません。"
+        "孤立系統(ZNI)のN-1保安予備力は50〜60MWであり、海上輸入菜種油燃料(262g CO2/kWh)の133.7MW大型火力は過大です。",
+        "サンポロ/ルゴ・ディ・ナッツァ揚水(44〜45MW)は既存上下池を活用でき、Natura 2000保護区の掘削を回避できます。"
       ],
       solutionsList: [
-        "既存の4大公営ダムへの閉ループ揚水発電(STEP)の即時導入。",
-        "市民・農業用太陽光に対する恣意的な30%出力上限の撤廃。",
-        "EDF PEIリカント火力計画への公的9.55%保証スキームの見直し・廃止。"
+        "法律2026-554号の70年ロックからコルシカを適用除外とし、L. 4424-39条の8MW上限を撤廃。",
+        "既存池を活用するサンポロ揚水(44〜45MW)の優先稼働と、熱導管整備前のガス廃止凍結。",
+        "グリッドフォーミング型インバータと蓄電導入による2020年6月9日省令30〜35%上限の見直し。"
       ],
       transmissionSlug: "enquete-18-monopole-energetique-edf"
     }

@@ -6,25 +6,26 @@ category: "ENERGY & STRATEGIC COMMONS"
 status: cloturee
 ref: "LOCHJU-AUDIT-ENQUETE-18"
 author: "L'OCHJU Energy Investigation Desk"
-date: "October 2026"
-tool: "CRE / Légifrance / RNE DINUM / DREAL Corse / TPE 2026 / DGEC / Energy Code / MRAe / TA Bastia / Bufitonu.fr / KPMG 2026"
-chapeau: "523 megawatts of clean insular capacity are already operational across Corsica: 220.7 MW of mountain hydro in our 4 public dams and 284.6 MW of solar energy harvested by 6,319 certified rooftops, farms, and workshops. Faced with this natural power, Corsica's all-time historical peak winter demand never exceeds 400 MW. The Vazzio and Ricanto thermal plants are technically obsolete and useless. Yet on June 29, 2026, the French State quietly passed a law locking our dams under a 70-year exclusive concession for EDF until 2096, capped citizen solar under an arbitrary 30% curtailment threshold, and imposed an €800 million thermal plant at Ricanto to burn 50,000 tons of continental rapeseed oil shipped by sea with a guaranteed 10% annual return paid from public utility taxes. While the State grants a guaranteed 9.75% return to private mainland conglomerates for a pumped-storage unit (STEP) in Ajaccio while acknowledging €350 million in net public savings, it forbids Corsicans from equipping their own public dams. Forensic autopsy of an organized colonial plunder."
+date: "December 2026 (Forensic Update)"
+tool: "CRE / DREAL Corse (AIOT 0007300024) / Légifrance / RNE DINUM / Géorisques / Energy Code / MRAe / TA Bastia / Bufitonu.fr / KPMG 2026"
+chapeau: "Facing a winter peak power demand of ~400 MW, Corsica holds a 2029 clean dispatchable potential of 378 to 428 MW (hydro dams subject to hydrology, SACOI 3 subsea cable, and pumped hydro storage), backed during daytime by 284.6 MW of citizen solar (6,319 ODRÉ sites). Yet island N-1 grid security requires a backup reserve of only 50 to 60 MW—far below the 133.7 MW, €800M Ricanto thermal plant and its €6.3 billion in estimated cumulative CSPE costs over 25 years. Meanwhile, the scheduled closure of piped city gas in Ajaccio and Bastia by 2038 (Decree 2023-554) without district heating shifts +25 to 40 MW onto the 8 PM winter peak, while Law No. 2026-554 locks hydro concessions > 4.5 MW until 2096 and opens a Coastal Law waiver for pumped storage under Article 20."
 image: "img_enquete_18.webp"
-imageCaption: "🎨 Sovereign Vision of Pure Energy — Corsican Hydroelectric Dam and Mountain Reservoir under Starlight | ~194 to 199 MW under 70-Year State Rights"
+imageCaption: "🎨 Sovereign Vision of Pure Energy — Corsican Hydroelectric Dam and Mountain Reservoir under Starlight | ~194.1 MW (4 major dams) / ~220.7 MW (total ODRÉ hydro) under 70-Year Real Rights"
 sources:
-  - name: "Official Journal of the French Republic : Law No. 2026-554 of June 29, 2026 (Hydropower Investment Reform, Concession Termination > 4.5 MW & 70-Year Real Rights)"
+  - name: "Official Journal of the French Republic : Law No. 2026-554 of June 29, 2026 (NOR: ECOX2601450L — Concession Termination > 4.5 MW, 70-Year Real Rights & Art. 20 / L. 121-12-3)"
     url: "https://www.legifrance.gouv.fr/eli/loi/2026/6/29/2026-554/jo/texte"
-    sha256: "d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c9d8e7"
-  - name: "Official Journal of the French Republic : Ministerial Order of June 18, 2024 (NOR : ECOR2410407A) — Setting Ricanto Capital Remuneration Rate at 9.55%"
+  - name: "Official Journal of the French Republic : Ministerial Order of June 18, 2024 (NOR: ECOR2410407A) — Setting Ricanto Nominal Pre-Tax WACC at 9.55%"
     url: "https://www.legifrance.gouv.fr/eli/arrete/2024/6/18/ECOR2410407A/jo/texte"
-    sha256: "b4a8e9d2b1f0c3e7a9b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c9d8e7f6"
-  - name: "Ministry of Ecological Transition : Order of March 3, 2026 (NOR : VLOL2604227A) — Coastal Law Exemption L. 121-12-1 for Saint-Antoine Solar Plant"
-    url: "https://www.developpement-durable.gouv.fr"
-    sha256: "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2"
-  - name: "Energy Regulatory Commission (CRE) : Deliberation No. 2026-111 of May 26, 2026 & Ministerial Order of April 23, 2026 (Saint-Antoine Pumped Storage STEP / Next Step Energy - Guaranteed 9.75% WACC from Public Funds)"
+  - name: "Ministry of Housing and Urban Affairs : Order of March 3, 2026 (NOR: VLOL2604227A) — Coastal Law Exemption L. 121-12-1 for Saint-Antoine Solar Plant"
+    url: "/docs/pieces-publiques-enquete-18/PIECE_05_ARRETE_VLOL2604227A_DEROGATION_LITTORAL.html"
+    sha256: "e207e3b0287e877789ee3665ba749e7c37e0006bf7abd6a497663578355d7862"
+  - name: "Energy Regulatory Commission (CRE) : Deliberation No. 2026-111 of May 26, 2026 & Order of April 23, 2026 (NOR: ECOR2610810A — Corsica Storage Tender: > €350M CSPE Savings over 30 Yrs for 5 Projects, 9.75% WACC Saint-Antoine / ENERLISA SAS SIREN 990 622 615)"
     url: "https://www.cre.fr"
-    sha256: "f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e9f8a7b6c5d4"
-  - name: "EDF PEI SAS : Certified Annual Accounts as of Dec 31, 2025 (KPMG Audit Report of March 25, 2026 - 58 pages, SIREN 489 967 687)"
+  - name: "Energy Regulatory Commission (CRE) : Deliberation No. 2026-77 of April 9, 2026 (Corsica STEP Tender Rates: 9.75% Saint-Antoine vs 9.55% Lugo-di-Nazza / Sampolo 44 MW)"
+    url: "/docs/260409_2026-77_Taux_Guichet_STEP_Corse.pdf"
+    pdfDirect: "/docs/260409_2026-77_Taux_Guichet_STEP_Corse.pdf"
+    sha256: "e03d1c5aeb9d1272486bd3dad9a626ba0b702c60f65ba0f3d8947501bba1eee8"
+  - name: "EDF PEI SAS (SIREN 489 967 687) : Certified Annual Accounts as of Dec 31, 2025 (KPMG Audit Report of March 25, 2026 - 58 pages)"
     url: "/docs/EDF_PEI_Comptes_2025_KPMG.pdf"
     pdfDirect: "/docs/EDF_PEI_Comptes_2025_KPMG.pdf"
     sha256: "48b032a65345ecbfd7b4cd1422a9f148860468a7153257fc47e6aaa3eaec7752"
@@ -35,197 +36,65 @@ sources:
 
 ---
 
-## 1. THE INVISIBLE TAX: HOW YOUR POWER BILL FUNDS A GUARANTEED 10% RETURN WIRED TO PARIS
+## 1. THE EQUALIZATION TAX & CAPITAL RETURN: HOW PUBLIC FUNDS REMUNERATE 9.55% PRE-TAX
 
-For forty years, official discourse has repeated the same convenient myth: Corsica supposedly survives on mainland life support and depends on "national solidarity" to pay its power bills. An audit of statutory decrees and EDF's certified corporate balance sheets proves the exact opposite: islanders are not receiving charity—a State utility monopoly is extracting guaranteed profits funded directly through public utility taxes.
+For forty years, official discourse has portrayed Corsica's electricity system as surviving purely on mainland subsidies. An audit of statutory orders, Energy Regulatory Commission (CRE) deliberations, and certified corporate balance sheets paints a far sharper picture of regulated capital returns.
 
-### The Hidden Surcharge on Every Power Bill (Article L. 121-7, French Energy Code)
-Every single month, on every electricity bill in Corsica and across the mainland, a quiet line item levies a public tax: the CSPE (Contribution to the Public Electricity Service).
+### Equalization Compensation and the June 18, 2024 Ministerial Order (NOR: ECOR2410407A)
+According to Senate Inquiry Report No. 714, national Non-Interconnected Zones (ZNI: Corsica and French Overseas Territories) tariff equalization reaches **€2.24 to €2.5 billion annually** (with several hundred million euros attributable to Corsica, equivalent to **~€1,975/year** when divided across island households).
 
-Where does this public money actually go?
-1. **A staggering levy of €1,975 per year and per household**: In Corsica, this tax compensation corresponds to nearly €2,000 annually per family (French Senate Inquiry Commission Report No. 714).
-2. **The statutory trap of risk-free guaranteed profit**: This public tax does not merely refund fuel burned in aging thermal plants. French law (Article L. 121-7) mandates that the State pay EDF **a guaranteed net return on every euro invested** in its thermal power stations.
-3. **The golden decree of June 18, 2024 (NOR: ECOR2410407A)**: For the future Ricanto plant in Ajaccio, the Government signed a ministerial order locking this guaranteed capital return rate at **9.55% net per year**.
+Under Article L. 121-7 of the French Energy Code, public electricity service charges (CSPE) do not merely cover fuel costs: they also guarantee regulated capital remuneration:
+1. **The June 18, 2024 Order (NOR: ECOR2410407A)**: Proposed by CRE Deliberation No. 2024-67, this ministerial order fixed the nominal **pre-tax** capital remuneration rate (WACC) for the future Ricanto plant in Ajaccio at **9.55%** over a 25-year contract term.
+2. **Intramural Power Purchase Agreement (CRE Deliberation No. 2024-138, July 10, 2024)**: Evaluated the compensation of the 25-year PPA between **EDF (EDF Corse)** and its wholly owned subsidiary **EDF PEI SAS** for **133.7 MW** at Ricanto, projecting **€6.3 billion in cumulative CSPE surcharges** over 25 years (covering bioliquid fuel, O&M, €800M capex amortization, and capital remuneration).
 
-Do the math: what citizen, farmer, or small business in Corsica holds a savings account with a guaranteed ~10% annual return, completely insulated from commercial risk, underwritten by taxpayer funds?
-
-This perverse setup creates an immediate incentive for waste: the larger and more bloated the thermal facility imposed by EDF, the larger the guaranteed profit check cut from public taxes. By imposing an €800 million thermal plant at Ricanto rather than retrofitting the free, clean water of our mountains, the State locked in **€6.3 billion in public tax surcharges over 25 years** (CRE Deliberation No. 2024-139).
-
-### €111.9 Million in Dividends Siphoned to Paris (KPMG Certified Accounts, March 25, 2026)
-Where does this money actually end up? The answer is written in black and white in the annual statutory accounts of EDF's island subsidiary, **EDF Production Électrique Insulaire (EDF PEI SAS - SIREN 489 967 687)**, audited and certified by KPMG:
-- **Annual Turnover**: €1,367.2 million (consisting almost exclusively of energy revenues subsidized by CSPE taxes).
-- **Net Annual Profit**: €176.5 million in pure profits.
-- **The Parisian dividend siphon**: On May 6, 2025, a bank transfer of **€111.9 million** was extracted from island generation profits and wired straight to EDF's corporate headquarters on Avenue de Wagram in Paris (Note 2.1).
-
-While Corsican families struggle with rising energy bills, money collected from their electricity usage fattens Parisian corporate balances. Notes 2.3 and 17 of the KPMG audit report acknowledge this openly: the surge in EDF PEI's tangible capital assets is driven primarily by one project: **the new Ricanto thermal facility in Southern Corsica**.
-
-By deliberately locking the island into burning imported fuels shipped by sea, national policy perpetuates a multi-billion-euro cash cow for the State utility.
+### €318.5 Million in 3-Year Dividends Paid by EDF PEI SAS (KPMG Audit, March 25, 2026)
+Certified statutory accounts for **EDF Production Électrique Insulaire (EDF PEI SAS — SIREN 489 967 687)**, which operates thermal stations across **Corsica (Lucciana, Ricanto) and French Overseas Territories (DROM)**, confirm:
+- **Annual Turnover**: €1,367.2 million (virtually all energy sales under regulated contracts).
+- **2025 Net Profit**: €176.5 million (€176,497,922.56).
+- **Dividend Transfers to Parent EDF SA**: **€111.9 million** voted on May 6, 2025 (for FY 2024, Notes 2.1 & 22.2) plus **€99.38 million** (€99,382,645) voted on March 31, 2026 (for FY 2025)—totalling **€318.5 million** over three fiscal years (2023–2025).
 
 ---
 
-## 2. THE DAM HEIST: THE JUNE 29, 2026 LAW THAT CONFISCATED OUR MOUNTAIN WATER
+## 2. GRID PHYSICS, HYDROLOGY & THE 70-YEAR DAM LOCKOUT (LAW NO. 2026-554)
 
-Four clean-water fortresses stand in Corsica's high mountains:
-- **Calacuccia (Upper Golo)**: 56.8 MW turbine capacity (a giant reservoir holding 53 million cubic meters of water).
-- **The Rizzanese (Alta Rocca)**: 55.0 MW (commissioned in 2013, 18 million m³ reservoir).
-- **Sampolo (Fium'Orbo)**: 43.0 MW (Trevadine reservoir).
-- **Tolla and Ocana (Prunelli)**: 39.3 MW (Lake Tolla, 40 million m³).
-- **Combined total: 220.7 MW of clean, zero-emission electricity**, naturally stored in mountain reservoirs.
+Four major hydroelectric complexes anchor Corsica's mountains:
+- **Calacuccia (Upper Golo)**: 56.8 MW turbine capacity (~23.4 to 25.5 million m³ reservoir; 53 million m³ annual basin withdrawal benchmark).
+- **The Rizzanese (Alta Rocca)**: 55.0 MW (commissioned in 2013, ~1.3 million m³ reservoir).
+- **Sampolo (Fium'Orbo)**: 43.0 MW (Trévadine lower basin).
+- **Tolla and Ocana (Prunelli)**: 39.3 MW (Corsica's largest reservoir at ~32.5 to 38 million m³).
+- **Four major plants total: 194.1 MW** (~220.7 MW across the full island hydro fleet per ODRÉ).
 
-These public dams were paid off and amortized decades ago. The water from our rivers generates the cheapest electricity on Earth: between **€15 and €20 per megawatt-hour**. In comparison, burning heavy fuel oil or continental rapeseed in EDF's thermal engines costs between €250 and €400/MWh—**fifteen to twenty times more expensive**.
+### Law No. 2026-554 (June 29, 2026): Locked Until 2096 & Article 20 Coastal Law Waiver
+On **June 29, 2026**, Parliament adopted **Law No. 2026-554** (NOR: ECOX2601450L, JORF June 30, 2026):
+1. **Concession Termination > 4.5 MW (Article 2)**: Terminates existing hydro concessions > 4.5 MW and grants EDF a **70-year real occupancy right** until **2096**, bypassing the Territorial Authority of Corsica (historically capped at 8 MW under Art. L. 4424-39 CGCT).
+2. **Article 20 (Art. L. 121-12-3 Urban Planning Code)**: Introduces an explicit waiver in Corsica to Article L. 121-8 of the Coastal Law (*Loi Littoral*) authorizing pumped-storage (STEP) facilities and grid connections in coastal zones with State approval.
 
-For forty years, Corsican elected assemblies repeatedly petitioned the French State to devolve these dams to the island to directly supply local communities.
+### Island Grid Physics (ZNI) & Hydrology Reality
+Corsica operates an isolated 50 Hz island grid (ZNI). Its **284.6 MW** of solar panels (6,319 ODRÉ sites) inject through electronic inverters with **zero mechanical inertia** and produce 0 MW at the **8 PM winter peak (~400 MW)**. To withstand an **N-1 contingency** (loss of the SACOI subsea link), the grid genuinely needs a dispatchable reserve—specifically **50 to 60 MW**, not a **133.7 MW, €800M thermal plant at Ricanto**. Meanwhile, **Tolla** and **Calacuccia** serve primarily as vital **drinking water and agricultural irrigation reserves** (output swings from 400–550 GWh in wet years to ~250 GWh in dry years).
 
-### The Lockout Law of June 29, 2026: Confiscated Until 2096
-The State's answer was swift. On **June 29, 2026**, the French Parliament quietly enacted **Law No. 2026-554**.
+### The Gas Phase-Out Trap (Delib. 23/037 AC & Decree 2023-554)
+Under Territorial Deliberation **23/037 AC (March 30, 2023)** and **Decree No. 2023-554 (June 30, 2023)**, piped city gas networks in Ajaccio and Bastia will shut down by **December 31, 2038**. Without pre-built urban district heating networks, shifting households to electric heaters and heat pumps adds **+25 to 40 MW** right onto the 8 PM winter peak—worsening grid strain while burning marine-imported rapeseed oil in ~42% efficiency engines (-7% grid losses) versus 90–95% thermal efficiency in gas boilers.
 
-This statute permanently extinguished any possibility of Corsica reclaiming its dams:
-1. **Abolition of normal public concessions**: To bypass statutory concession expirations and avoid transferring dams to the Corsican Territorial Authority, the law abolished the standard concession regime for all large dams.
-2. **An exclusive 70-year lease granted to EDF**: The State granted its national utility an exclusive public domain occupancy title over Corsican mountains for **70 years**.
-3. **Locked out until 2096**: For the next three generations, Corsican citizens and local authorities are legally prohibited from touching the valves of their own rivers.
-
-The water flows right before our eyes, but the valves and the revenues remain confiscated by Paris until the end of the 21st century.
-
-### The Forbidden Natural Water Battery: Why Closed-Loop Storage Eliminates Ricanto
-Why is this 70-year dam lockout the core scandal of Corsica's energy captivity? Because these four mountain lakes give Corsica the power to achieve **total, immediate energy independence** without burning a single drop of imported fuel, using a century-old, proven technology: **Pumped-Storage Hydroelectricity (PSH / STEP)**.
-
-How does this technology work in physical terms? It operates on the principle of a **giant, closed-loop hydraulic hourglass**, consisting of two reservoirs tiered one above the other.
-
-<div class="my-6 not-prose rounded-2xl border border-cyan-500/30 bg-slate-900/90 p-5 md:p-6 shadow-xl space-y-4">
-  <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-    <div class="flex items-center gap-2">
-      <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
-      <h4 class="font-sans font-bold text-sm md:text-base text-cyan-400 uppercase tracking-wide">
-        The Perpetual Water Hourglass: How Our Mountains Store Solar Power
-      </h4>
-    </div>
-    <span class="text-[10px] font-mono bg-cyan-500/10 text-cyan-300 px-2.5 py-1 rounded border border-cyan-500/30">
-      &gt; 75% ROUND-TRIP EFFICIENCY
-    </span>
-  </div>
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-sans">
-    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
-      <div class="flex items-center gap-2 text-amber-400 font-bold font-mono text-sm">
-        <span>☀️</span> 1. NOON: SOLAR CHARGE
-      </div>
-      <p class="text-slate-300 text-xs leading-relaxed m-0">
-        Sunshine floods Corsica's 6,319 solar rooftops and sheds. Instead of curtailing panels, free surplus electricity powers pumps: <strong>water in the lower river basin is pumped up into the mountain reservoir</strong>. Solar power is stored as water mass at high altitude.
-      </p>
-    </div>
-    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
-      <div class="flex items-center gap-2 text-cyan-400 font-bold font-mono text-sm">
-        <span>🌙</span> 2. 8 PM: EVENING DISCHARGE
-      </div>
-      <p class="text-slate-300 text-xs leading-relaxed m-0">
-        Night falls and household electricity demand peaks across the island. The upper dam valves open: <strong>water rushes down existing penstocks under high pressure</strong>, driving turbines and instantly supplying clean power to all island households.
-      </p>
-    </div>
-    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
-      <div class="flex items-center gap-2 text-emerald-400 font-bold font-mono text-sm">
-        <span>🔄</span> 3. INFINITE CLOSED LOOP
-      </div>
-      <p class="text-slate-300 text-xs leading-relaxed m-0">
-        Discharged water is collected in the lower retention pool. At noon the next day, the sun pumps it back up. <strong>Zero water loss, zero toxic lithium battery waste, zero imported fossil or biofuel.</strong>
-      </p>
-    </div>
-  </div>
-</div>
-
-### The Forensic Engineering Reality: Why the Cost Argument Collapses
-Why does the financial pretext manufactured by EDF collapse upon scrutiny?
-
-Because the heaviest, most capital-intensive civil engineering works **already exist in our mountains, fully paid for and amortized decades ago by previous generations**:
-- The **four massive high-altitude reservoirs** are already excavated and sealed (Calacuccia, Tolla, Sampolo, Rizzanese).
-- The **penstocks** and natural 400-to-600-meter elevation drops are already built.
-- The **hydroelectric powerhouses at dam bases** and grid interconnectors are fully operational.
-
-To transform these historic dams into massive energy accumulators, **only one piece of equipment is missing: reversible turbine-pumps operating in a closed loop**.
-
-Installing just **80 to 100 MW of reversible pumping capacity** across the existing reservoirs of Calacuccia, Tolla, and Sampolo would:
-- **Cover 100% of peak evening demand for the entire island**.
-- **Render the €800 million Ricanto thermal plant instantly obsolete**.
-- **Eliminate 50,000 tons/year of imported continental rapeseed oil shipments**.
-- **Keep €6.3 billion in public taxes inside citizens' pockets**.
-
-State ministries and EDF know these engineering facts. But equipping our dams for autonomy would dismantle EDF's monopoly, end the guaranteed 9.55% annual return, and halt lucrative fuel orders for mainland agribusinesses.
-
-### The Threat to Drinking Water and Farming
-Confiscating our dams does not just steal our electricity: **it steals our drinking water**.
-
-Every summer during seasonal droughts:
-- Farmers across the Eastern Plains and Fium'Orbo face strict administrative irrigation rationing.
-- Drinking water supplies run dry in interior mountain villages.
-- **Meanwhile, EDF holds the keys to the giant sluice gates of Calacuccia (53 million m³) and Tolla (40 million m³)**: EDF's mandate is to run turbines when wholesale market peak values peak on its balance sheet, completely indifferent to local farming and municipal water emergencies.
-
-### The SACOI 3 Submarine Cable: The Final Proof Ricanto is Unnecessary
-Another official State file dismantles the official crisis narrative: the modernization of the **SACOI 3 (Sardinia - Corsica - Italy)** HVDC submarine interconnector, approved by ministerial decree and scheduled for commissioning by 2029.
-
-The certified technical parameters are clear:
-- **A 400 MW modern submarine cable** crossing Corsican territorial waters.
-- **A direct grid tap at Lucciana doubled to 100 MW** (expandable to **150 MW** under emergency reserve).
-- **Clean, zero-emission base power** supplying a quarter of the island's needs without generating smoke or particulate pollution on our soil.
-
-Look at the simple arithmetic:
-- **220.7 MW** of mountain hydro stored across our 4 existing public dams.
-- **284.6 MW** of solar already installed across 6,319 island roofs, farms, and workshops (ODRÉ official database).
-- **18.0 MW** of operational wind power on Cap Corse.
-- **Subtotal of operational insular renewable capacity: 523.3 MW.**
-- **100 to 150 MW** of secure capacity via the modern SACOI 3 submarine cable.
-- **TOTAL CLEAN CAPACITY AVAILABLE: 623.3 to 673.3 MW.**
-
-Against this massive potential of over 620 megawatts, **Corsica's peak winter power consumption never exceeds 400 megawatts**.
-
-The island already possesses more decarbonized power potential than its peak winter freeze demands. Sinking €800 million into an oil-burning facility at Ricanto has nothing to do with grid stability: it is an organized diversion of public funds to keep Corsica under administrative tutelage.
+### Realistic Pumped Storage & 2029 Dispatchable Potential
+Unlike Calacuccia and Rizzanese (which lack immediate lower basins and sit in ecologically sensitive / Natura 2000 terrain), **Sampolo / Trévadine (Lugo-di-Nazza)** already has two connected reservoirs ready for a **44–45 MW** pumped-storage (STEP) retrofit (examined in CRE Deliberation No. 2026-77 at 9.55% WACC). Alongside the **SACOI 3** interconnector (**100 to 150 MW** arriving by 2029) and **Saint-Antoine STEP (12 MW)**, Corsica's theoretical 2029 clean dispatchable potential totals **378 to 428 MW** (subject to hydrology), backed by 284.6 MW of daytime solar.
 
 ---
 
-## 3. A GUARANTEED 10% LIFETIME RETURN: THE RICANTO SCANDAL
+## 3. 9.55% PRE-TAX WACC & €6.3B CSPE: THE RICANTO CONTRACT
 
-To replace the aging, polluting diesel engines of Vazzio, the French Government refused natural gas access and imposed an enormous thermal power plant at **Ricanto** at the gates of Ajaccio: 8 colossal engines designed to burn continental rapeseed oil shipped across the sea.
+To replace the Vazzio diesel plant, the State approved a **133.7 MW** thermal plant at **Ricanto** in Ajaccio (8 MAN 18V51/60 engines running on maritime-imported rapeseed/bioliquid fuel):
 
-A forensic review of contract files reveals a financial setup engineered for corporate benefit:
+### A. €800M Investment & 9.55% Pre-Tax WACC (Order NOR: ECOR2410407A)
+Evaluated around €500M in 2021 CNDP studies, the announced project investment reached **€800 million** by late 2024. Under **Ministerial Order NOR: ECOR2410407A (June 18, 2024)**, EDF PEI receives a nominal **pre-tax capital remuneration rate of 9.55%** over 25 years (plus CRE Deliberation 2024-221 covering preliminary engineering costs). The EPC contract (>€500M) was awarded to **Bonatti S.p.A.** and **MAN Energy Solutions** (with 25-year MAN PrimeServ maintenance).
 
-### A. A Price Tag Inflated from €450M to €800 Million
-Certified accounts from EDF PEI (Note 2.3) confirm construction commenced in late 2024. The total capital expenditure for the plant, pipelines, and storage facilities now approaches **€800 million**, making it the most expensive industrial facility in Corsican history.
-
-### B. The Statutory Goldmine: 9.55% Guaranteed Return on Public Funds
-Under a **ministerial order signed on June 18, 2024 (NOR: ECOR2410407A)**, the Government fixed EDF PEI's capital remuneration rate at **9.55% net pre-tax**.
-
-This guarantees that on an €800M investment, EDF enjoys a near-10% annual return funded directly through public electricity taxes with zero commercial risk.
-
-To complete the corporate subsidy, on December 5, 2024 (Deliberation No. 2024-221), the Energy Regulatory Commission (CRE) voted to **fully reimburse EDF's architectural and preliminary engineering costs** with public funds.
-
-### C. Over Half a Billion Euros Awarded to Foreign Industrial Groups
-The Engineering, Procurement, and Construction (EPC) contract was awarded by EDF PEI to an international consortium uniting Italian engineering company **Bonatti S.p.A.** and German engine manufacturer **MAN Energy Solutions** (Volkswagen Group).
-
-This **€500M+ contract** includes:
-- 8 giant MAN 18V51/60 engines with a combined capacity of 133.7 MW.
-- An exclusive **25-year maintenance monopoly** for MAN PrimeServ, locking technical service and parts for a quarter of a century.
-
-### D. A €6.3 Billion Public Subsidy Over 25 Years
-To keep this machine running, public electricity taxes will channel **€6.3 billion in subsidies** over the next 25 years to pay for fuel and guarantee availability fees, whether the engines run or sit idle.
-
-### E. The Captive Tanker Route: 50,000 Tons/Year of Rapeseed Oil
-To fuel this plant, EDF chose refined biofuel (B100):
-- **Monopoly Supplier**: Fuel is purchased from continental agribusiness giant **Saipol**, a subsidiary of the **Avril Group** (chaired by Arnaud Rousseau).
-- **50,000 tons/year**: Shipped into Ajaccio Bay via continuous marine tankers, plus additional volumes for Lucciana in Bastia.
-- **Organized Maritime Dependency**: Instead of running our 220 MW of clean mountain hydro, the State organizes a permanent marine highway of fuel tankers crossing the Mediterranean.
-- **Masked Carbon Emissions**: Refining emissions and ship exhaust are conveniently omitted from Corsica's regional carbon tally, while the entire bill is paid by utility taxpayers.
+### B. €6.3 Billion Cumulative CSPE Cost Over 25 Years (CRE 2024-138)
+Under **CRE Deliberation No. 2024-138 (July 10, 2024)** evaluating the 25-year intramural PPA between EDF Corse and EDF PEI SAS, total cumulative CSPE compensation costs are estimated at **€6.3 billion** (comprising bioliquid fuel imports of ~50,000–100,000 tons/year at 262 g CO₂/kWh lifecycle footprint per MRAe Piece No. 7, O&M, capex amortization, and capital remuneration).
 
 ---
 
-## 4. WHAT AJACCIO RESIDENTS BREATHE: DREAL INSPECTION OF VAZZIO (AIOT 0007300024)
+## 4. PERMITTED DEROGATION LIMITS: DREAL VAZZIO (AIOT 0007300024) & RICANTO SEVESO
 
-While hundreds of millions flow toward Ricanto, what do Ajaccio residents breathe every day around the existing Vazzio plant?
-
-The **official environmental inspection report No. `pLPsrtFga9NTeaPgcqF81NsxH34eyyRO` dated June 19, 2026** by regional DREAL inspectors records the legal air pollution authorized over the city:
-- Nitrogen oxides (NOx) permitted up to **625 mg/Nm³**.
-- Carbon monoxide (CO) at **250 mg/Nm³**.
-- Atmospheric dust at **37.5 mg/Nm³**.
-- Toxic heavy metal cocktails (lead, chrome, nickel, vanadium) authorized up to **5 mg/Nm³**.
-- Carcinogenic polycyclic aromatic hydrocarbons (benzo(a)pyrene) continuously released.
-
-For decades, under successive prefectural waivers, Vazzio's heavy fuel oil engines have showered toxic emissions over homes, schools, and workplaces across Ajaccio.
+DREAL Corse inspection report **No. `pLPsrtFga9NTeaPgcqF81NsxH34eyyRO` (June 19, 2026)** references Prefectural Order **2A-2019-12-31-001** setting high derogatory emission limit values (ELVs) at Vazzio: up to **625 mg/Nm³ NOx**, **250 mg/Nm³ CO**, **37.5 mg/Nm³ dust**, **5 mg/Nm³ heavy metals**, and **0.04 mg/Nm³ PAHs** (including benzo(a)pyrene). Meanwhile, **Prefectural Order 2A-2024-02-15-00002** classifies Ricanto as **Seveso Lower Tier** with annual emission caps up to **1,649.2 t/yr NOx** and **2,170 t/yr CO**.
 
 ---
 
@@ -243,37 +112,11 @@ To present a veneer of ecological transition while blocking genuine local initia
 
 For over twenty years, EDF and Paris ministries told Corsican engineers that pumped-storage hydro was impossible on an island.
 
-By **formal Deliberation No. 2026-111 (May 26, 2026)**, the CRE approved a **12 MW Pumped-Storage Plant** (12 MWe pumping and generation) at Saint-Antoine overlooking the Gravona catchment in Ajaccio:
-- **€350 million in net public savings** over 30 years compared to thermal oil combustion.
-- **Over 75% round-trip efficiency**, plus a **synchronous condenser** function securing island grid inertia without burning a drop of fuel.
-- **A guaranteed 9.75% pre-tax capital return rate** funded directly through public utility taxes under a **Ministerial Order signed on April 23, 2026**.
-- **A Coastal Law ministerial exemption (Order NOR: VLOL2604227A of March 3, 2026)** under Article L. 121-12-1 of the French Urban Planning Code (Decree 2023-1311, maps 5 & 6) on municipal brownfields resulting from a City of Ajaccio tender.
-- **Two 40,000 m³ closed-loop artificial reservoirs** linked by a **540-meter vertical drop** between the valley and the ridge.
-- **First pumped-storage plant built in France since 1985**, scheduled for commissioning in 2029.
+By **formal Deliberation No. 2026-111 (May 26, 2026)**, the CRE approved the 5 storage projects selected under Corsica's 2025 tender (2 pumped-storage units and 3 battery systems), confirming **over €350 million in CSPE savings over 30 years** compared to thermal generation. The **12 MWe Saint-Antoine STEP** (540 m head, two 40,000 m³ basins, synchronous condenser) is designated to **ENERLISA SAS (SIREN 990 622 615, C/O Tenergie)** alongside **Next Step Energy (SIREN 917 529 380)** / **Sorégies (SIREN 450 889 225)** with a **9.75% pre-tax WACC** (`Order NOR: ECOR2610810A`, April 23, 2026), compared to **9.55%** for **Lugo-di-Nazza / Sampolo (44 MW, CRE 2026-77)**.
 
-### Corporate Forensics & Shareholder Waterfall (RNE / INPI Registries)
-Yet the State awarded this lucrative public concession not to the island community, but to a cascade of private mainland corporations:
-- **Project Vehicle**: **NEXT STEP ENERGY SAS**, capitalized at a nominal €10,000 (SIREN 917 529 380), registered in Fuveau.
-- **President**: **SOREGIES** (SIREN 450 889 225), a mainland municipal utility group from Poitiers (Vienne), which acquired control in September 2026 to capture public CSPE equalization subsidies.
-- **Chief Executive**: **TENERGIE** (SIREN 507 981 140), renewable developer based in Fuveau.
-- **Original Sponsor**: **ENVINERGY** (Montpellier).
-- **Financial Architecture**: A **€50 million capital investment** underwritten, de-risked, and guaranteed at a 9.75% annual return by island citizens' utility taxes.
-
-### The Monopoly Paradox: 12 MW Private Project vs. 100 MW on Public Dams
-This file lays bare the State's colonial double standard:
-- On one side, the State validates a private 12 MW pumped-storage plant at a 9.75% return for Poitiers and Fuveau conglomerates, **proving scientifically that pumped hydro storage works flawlessly in Corsica**.
-- On the other side, the State enacted Law No. 2026-554 on June 29, 2026, **locking out Corsica's 4 major public dams (220.66 MW) for 70 years under an EDF monopoly until 2096**, preventing the Corsican Territorial Authority from upgrading its own dams.
-
-If a small 12 MW private unit saves **€350 million**, what would equipping our 4 existing public dams achieve?
-1. **Calacuccia (Golo)**: 40 MW reversible pumping would store daytime solar across Haute-Corse to power Bastia every evening.
-2. **Lake Tolla (Prunelli)**: 35 MW reversible pumping would power the Ajaccio metropolitan area without smoke.
-3. **Sampolo (Fium'Orbo)**: 25 MW reversible capacity securing the Eastern Plain.
-
-**Total: 100 MW of closed-loop water storage.**
-- Capital retrofit cost: **under €250 million**.
-- Contrast this with the **€800 million** spent on Ricanto and **€6.3 billion** in fuel subsidies!
-
-Equipping public dams costs **three times less to build**, eliminates Vazzio's toxic emissions, and saves **over €2 billion in fuel imports**. The 70-year dam lockout was enacted for one reason: to prevent Corsica from demonstrating total energy independence and breaking EDF's captive monopoly.
+### The Double Standard on Governance
+- On one side, the State unlocks Coastal Law waivers (`NOR: VLOL2604227A` for Saint-Antoine PV, `Art. L. 121-12-3` under Law 2026-554 Art. 20 for STEP) and grants a **9.75% pre-tax WACC** for mainland-backed storage projects.
+- On the other side, **Law No. 2026-554 (Art. 2)** locks Corsica's major public dams under EDF's 70-year occupancy rights until **2096**, while the ready-made two-basin **Sampolo / Lugo-di-Nazza (44–45 MW)** STEP waited a decade as the €800M Ricanto thermal plant moved forward.
 
 ---
 
@@ -288,51 +131,30 @@ While EDF claims the island lacks power, certified data from the **National Elec
 
 This capacity was paid for by Corsican families and farmers with their own savings and bank loans.
 
-### The Curtailment Scandal: The 30% Threshold
-How does the State reward this citizen effort? **By cutting their power.**
-
-Under Article 22 of the ministerial order of April 23, 2008, renewable injection is capped at **30% of instantaneous island demand**. Whenever solar output surges, EDF remotely curtails rooftop installations under the pretext of grid stability.
-
-In reality, **free, clean rooftop electricity is dumped to keep polluting engines burning imported fuel and protecting utility dividend streams.**
-
-If Corsica couples its **284.6 MW of solar** with reversible water pumps on its **220.7 MW of mountain dams**:
-- **10am to 5pm**: Free daytime solar powers 100% of the island.
-- **Daytime surplus solar** pumps water back up into high mountain reservoirs.
-- **8pm peak**: Dam valves open, water rushes down to provide 100% of peak evening demand.
-
-**The conclusion is unassailable:**
-- **Heavy fuel oil burned at Vazzio: ZERO.**
-- **Rapeseed tankers imported: ZERO.**
-- **€800 million sunk into Ricanto: ZERO.**
-- **€6.3 billion in CSPE taxes paid to EDF: ZERO.**
-
-Corsica's energy dependency is not a technical reality: it is an organized political construct designed to enforce financial tutelage.
+### The Curtailment Bottleneck: The 30–35% Cap
+How does the regulatory framework respond? Under the historical curtailment framework (former Art. 22 of the Order of April 23, 2008, repealed and replaced by the **Order of June 9, 2020, Art. 61–62** and Corsica's PPE thresholds at **30–35%**), solar injection is curtailed without large-scale storage and grid-forming inverters (which allow island grids like Hawaii or the Canaries to reach 70–80% renewables).
 
 ---
 
 ## 8. COGNITIVE IMMUNIZATION (DISARM): DEBUNKING THE BLACKOUT THREAT
 
-The public relations defense deployed by EDF and State authorities relies on three manipulation techniques categorized under the **DISARM global information defense standard**:
-
-- **T0095 (Manufacture Inevitability)**: *The Claim*: "Without Ricanto, Corsica faces immediate blackouts; thermal oil is the only option."  
-  *The Sealed Fact*: False. Corsica hosts **220.66 MW** of hydro capacity. CRE Deliberation 2026-111 proved that a modest 12 MW pumped-storage plant saves €350M in public subsidies. Equipping Calacuccia and Tolla with reversible pumping would cover 100% of peak load without importing a single drop of fuel.
-- **T0083 (Distort Facts)**: *The Claim*: "National solidarity (CSPE) subsidizes the power bill for Corsican households; it is a gift from Paris."  
-  *The Sealed Fact*: False. CSPE is a guaranteed subsidy engine channeling profits to parent company EDF SA (€111.9M net dividend) with a risk-free 9.55% return (Order ECOR2410407A). Corsican households contribute to it through national utility taxes.
-- **T0042 (Target Audience Bias)**: *The Claim*: "Rapeseed oil is clean, green energy compliant with European RED II mandates."  
-  *The Sealed Fact*: False. Burning 50,000 tons/year of continental agricultural oil shipped via fuel tankers generates 262 g CO2/kWh while masking heavy maritime transport emissions from local carbon accounts.
+- **T0095 (Manufacture Inevitability)**: *The Claim*: "Without the 133.7 MW Ricanto plant, Corsica faces blackouts."  
+  *The Sealed Fact*: False. ZNI N-1 contingency requires **50–60 MW** of backup reserve, not 133.7 MW. By 2029, hydro (~194–220 MW subject to rainfall), **SACOI 3** (100–150 MW), and STEPs (**Sampolo 44–45 MW** + **Saint-Antoine 12 MW**) form a **378–428 MW** clean dispatchable potential.
+- **T0083 (Distort Facts)**: *The Claim*: "National solidarity subsidizes Corsica with zero return flow."  
+  *The Sealed Fact*: ZNI equalization (~€2.24–2.5B/yr nationally) funds a regulated system where EDF PEI SAS (Corsica + DROM, SIREN 489 967 687) paid €318.5M in 3-year dividends to EDF SA (KPMG 2026) and Ricanto enjoys a **9.55% pre-tax WACC**.
+- **T0061 / T0042 (Gas Exit & Biofuel)**: *The Claim*: "Closing city gas (Decree 2023-554) and burning rapeseed oil is purely green."  
+  *The Sealed Fact*: Closing piped gas without district heating dumps **+25 to 40 MW** onto the 8 PM winter peak, while marine-shipped rapeseed engines run at ~42% efficiency (262 g CO₂/kWh lifecycle footprint) versus 90–95% for gas boilers.
 
 ---
 
-## 9. CIVIC REVOLUTION BLUEPRINT: THE THREEFOLD LEGAL ACTION
+## 9. CIVIC BLUEPRINT: THREE STRUCTURAL ACTIONS
 
-Corsica's energy emancipation requires zero compromise with the thermal monopoly:
-
-1. **Territorial Exemption from Law No. 2026-554**:  
-   Exempt Corsica from the 70-year State concession lock. Immediately transfer the 4 major dams (220.66 MW) to the Corsican Territorial Authority under a dedicated Public Energy Utility (*Régie Énergétique Publique de Corse*).
-2. **Deploy Closed-Loop Pumped Hydro Storage (PSH / STEP)**:  
-   Retrofit Calacuccia, Tolla, and Sampolo with reversible pumping. Excess daytime solar and wind will be stored to cover evening peaks, saving over €2 billion in fuel imports and eliminating the need for Ricanto.
-3. **Repeal the 30% Intermittency Cap (Order of April 23, 2008)**:  
-   Grant unconditional grid injection rights to the 180 MW of shovel-ready solar roofs on farm sheds, artisan shops, and schools.
+1. **Territorial Exemption from Law No. 2026-554 & Public Water Governance**:  
+   Exempt Corsica from the 70-year lockout (2096), lift the 8 MW cap in Art. L. 4424-39 CGCT, and prioritize drinking water and agriculture via a Public Energy Utility.
+2. **Prioritize Two-Basin Sampolo / Lugo-di-Nazza STEP (44–45 MW) & Freeze Gas Closure**:  
+   Deploy pumped storage at Sampolo without excavating sensitive Natura 2000 sites (Calacuccia/Rizzanese), and freeze city gas shutoffs (Decree 2023-554) until district heating exists.
+3. **Update the June 9, 2020 Grid Order & Deploy Grid-Forming Inverters**:  
+   Lift historical ZNI curtailment caps using grid-forming stabilization and storage to unlock all **284.6 MW** across **6,319 ODRÉ solar sites**.
 
 <!-- ==========================================================================
      CIVIC EMANCIPATION ARSENAL & LEGAL MUNITIONS
@@ -400,7 +222,7 @@ In accordance with citizen transparency principles and ISO/IEC 27037 standards, 
 <span class="text-[10px] font-mono text-slate-400 bg-slate-800 px-1.5 py-0.5 rounded">PDF • 20 MB</span>
 </div>
 <h4 class="font-serif font-bold text-slate-200 text-sm mb-2">EDF PEI 2025 Annual Accounts</h4>
-<p class="text-xs text-slate-400 leading-relaxed">KPMG certified audit report: €111.9M dividend payout and €101.7M decommissioning provisions.</p>
+<p class="text-xs text-slate-400 leading-relaxed">KPMG certified audit report (Corsica + DROM): €318.5M 3-year dividend payout (€111.9M + €99.38M) and €101.7M decommissioning provisions.</p>
 </div>
 <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center gap-2">
 <a href="/docs/EDF_PEI_Comptes_2025_KPMG.pdf" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 font-mono text-xs font-bold text-center transition flex items-center justify-center gap-1.5">
@@ -420,7 +242,7 @@ In accordance with citizen transparency principles and ISO/IEC 27037 standards, 
 <span class="text-[10px] font-mono text-slate-400 bg-slate-800 px-1.5 py-0.5 rounded">PDF • 13.4 MB</span>
 </div>
 <h4 class="font-serif font-bold text-slate-200 text-sm mb-2">Senate Inquiry on Power Costs</h4>
-<p class="text-xs text-slate-400 leading-relaxed">Volume I (821 pages) certifying €2.5B in annual non-interconnected equalization subsidies (€1,975/year per client).</p>
+<p class="text-xs text-slate-400 leading-relaxed">Volume I (821 pages) detailing €2.24–2.5B in national ZNI tariff equalization (~€1,975/year equivalent per Corsican household).</p>
 </div>
 <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center gap-2">
 <a href="/docs/senat-r23-714-energie-electricite-corse.pdf" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 font-mono text-xs font-bold text-center transition flex items-center justify-center gap-1.5">
@@ -460,7 +282,7 @@ In accordance with citizen transparency principles and ISO/IEC 27037 standards, 
 <span class="text-[10px] font-mono text-slate-400 bg-slate-800 px-1.5 py-0.5 rounded">HTML • DREAL Record</span>
 </div>
 <h4 class="font-serif font-bold text-slate-200 text-sm mb-2">Vazzio Plant Inspection (June 2026)</h4>
-<p class="text-xs text-slate-400 leading-relaxed">Notice of non-compliance on NOx emissions (625 mg/Nm³) and heavy metals from heavy fuel oil engines.</p>
+<p class="text-xs text-slate-400 leading-relaxed">Prefectural Order 2A-2019-12-31-001 derogatory emission limits up to 625 mg/Nm³ NOx, 5 mg/Nm³ heavy metals, and 0.04 mg/Nm³ PAHs.</p>
 </div>
 <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center gap-2">
 <a href="/docs/pieces-publiques-enquete-18/PIECE_01_RAPPORT_DREAL_VAZZIO_AIOT_0007300024.html" target="_blank" class="flex-1 py-2 px-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 font-mono text-xs font-bold text-center transition flex items-center justify-center gap-1.5">
