@@ -7,11 +7,63 @@
  * discrète dédiée (.custom-scrollbar) et une exclusion automatique à l'impression (.no-print).
  */
 import SoutienCitoyen from './SoutienCitoyen.astro';
+
+interface Props {
+  lang?: string;
+}
+
+const { lang = 'fr' } = Astro.props;
+const currentLang = ['fr', 'en', 'it', 'es', 'pt', 'ru', 'zh', 'ja'].includes(lang) ? lang : 'fr';
+
+const modalI18n = {
+  fr: {
+    header: "CHARTE DE SOUTIEN CITOYEN — ADRESSES PUBLIQUES VÉRIFIÉES HORS-LIGNE",
+    close: "Fermer [ESC]",
+    closeAria: "Fermer la fenêtre de soutien",
+  },
+  en: {
+    header: "CITIZEN SUPPORT CHARTER — VERIFIED OFFLINE PUBLIC VAULT ADDRESSES",
+    close: "Close [ESC]",
+    closeAria: "Close support dialog",
+  },
+  it: {
+    header: "CARTA DI SOSTEGNO CIVICO — INDIRIZZI PUBBLICI VERIFICATI OFFLINE",
+    close: "Chiudi [ESC]",
+    closeAria: "Chiudi la finestra di sostegno",
+  },
+  es: {
+    header: "CARTA DE APOYO CIUDADANO — DIRECCIONES PÚBLICAS VERIFICADAS OFFLINE",
+    close: "Cerrar [ESC]",
+    closeAria: "Cerrar la ventana de apoyo",
+  },
+  pt: {
+    header: "CARTA DE APOIO CIDADÃO — ENDEREÇOS PÚBLICOS VERIFICADOS OFFLINE",
+    close: "Fechar [ESC]",
+    closeAria: "Fechar janela de apoio",
+  },
+  ru: {
+    header: "ХАРТИЯ ГРАЖДАНСКОЙ ПОДДЕРЖКИ — ПРОВЕРЕННЫЕ ОФЛАЙН-РЕКВИЗИТЫ",
+    close: "Закрыть [ESC]",
+    closeAria: "Закрыть окно поддержки",
+  },
+  zh: {
+    header: "公民支持宪章 — 已核验离线公开接收地址",
+    close: "关闭 [ESC]",
+    closeAria: "关闭支持窗口",
+  },
+  ja: {
+    header: "市民支援憲章 — 検証済みオフライン公式アドレス",
+    close: "閉じる [ESC]",
+    closeAria: "支援ウィンドウを閉じる",
+  },
+};
+
+const m = modalI18n[currentLang as keyof typeof modalI18n] || modalI18n.fr;
 ---
 
 <div
   id="soutienModalOverlay"
-  class="no-print fixed inset-0 bg-slate-950/88 backdrop-blur-md z-[110] hidden items-center justify-center p-2.5 sm:p-6 transition-opacity duration-200 opacity-0 pointer-events-none"
+  class="no-print fixed inset-0 bg-slate-950/[0.88] backdrop-blur-md z-[110] hidden items-center justify-center p-2.5 sm:p-6 transition-opacity duration-200 opacity-0 pointer-events-none"
   role="dialog"
   aria-modal="true"
   aria-labelledby="soutienModalHeaderLabel"
@@ -21,23 +73,24 @@ import SoutienCitoyen from './SoutienCitoyen.astro';
     class="custom-scrollbar relative w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-slate-950 border border-amber-500/45 rounded-2xl shadow-2xl shadow-black/80 px-3 pb-3 pt-0 sm:px-5 sm:pb-5 sm:pt-0 transform transition-transform duration-200 scale-95"
   >
     <!-- Barre supérieure collée au sommet sans fuite visuelle du contenu en arrière-plan -->
-    <div class="sticky top-0 z-20 flex items-center justify-between gap-3 bg-slate-950/98 backdrop-blur px-2 sm:px-3 py-3 border-b border-slate-800 mb-3">
+    <div class="sticky top-0 z-20 flex items-center justify-between gap-3 bg-slate-950/[0.98] backdrop-blur px-2 sm:px-3 py-3 border-b border-slate-800 mb-3">
       <span id="soutienModalHeaderLabel" class="text-[10px] font-mono uppercase tracking-widest text-slate-400 leading-tight">
-        CHARTE DE SOUTIEN CITOYEN — ADRESSES PUBLIQUES VÉRIFIÉES HORS-LIGNE
+        {m.header}
       </span>
       <button
         type="button"
         id="closeSoutienModalBtn"
         class="shrink-0 px-3 py-1.5 rounded bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-amber-400 border border-slate-700 hover:border-amber-500/50 text-xs font-mono uppercase tracking-wider transition cursor-pointer"
-        aria-label="Fermer la fenêtre de soutien"
+        aria-label={m.closeAria}
       >
-        Fermer [ESC]
+        {m.close}
       </button>
     </div>
 
     <SoutienCitoyen
       variant="compact"
       idPrefix="modal_sc_"
+      lang={currentLang}
     />
   </div>
 </div>
@@ -101,8 +154,11 @@ import SoutienCitoyen from './SoutienCitoyen.astro';
       zeroEuroLinks.forEach((link) => {
         link.addEventListener('click', () => {
           const href = link.getAttribute('href') || '';
-          const path = window.location.pathname.replace(/\/+$/, '');
-          if (href.startsWith('/#') && (path === '' || path === '/index.html')) {
+          const hashIdx = href.indexOf('#');
+          if (hashIdx === -1) return;
+          const linkPath = href.slice(0, hashIdx).replace(/\/+$/, '');
+          const currentPath = window.location.pathname.replace(/\/index\.html$/, '').replace(/\/+$/, '');
+          if (linkPath === currentPath) {
             closeModal();
           }
         });

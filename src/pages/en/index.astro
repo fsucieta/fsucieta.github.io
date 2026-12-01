@@ -8,17 +8,16 @@ import FoncierDvfRadarEn from '../../components/FoncierDvfRadarEn.astro';
 
 const allInvestigations = await getCollection('investigations');
 
-// Sovereign selection of the 8 Major Concluded & Opposable Investigations
-// Strategic display order: Angelo (27), Mines (7), Civil Defense (23), Muvitarra (28), Oil (26), Water (4), Energy (18), Military Enclaves (11)
-const idsFinalises = [2, 22, 26, 18, 27, 7, 23, 28, 4, 11];
+// Sovereign selection of the 11 Major Concluded & Opposable Investigations
+const idsFinalises = [5, 2, 22, 26, 18, 27, 7, 23, 28, 4, 11];
 const enquetesFinalisees = idsFinalises
   .map(id => allInvestigations.find(e => e.data.id === id))
   .filter((e): e is NonNullable<typeof e> => Boolean(e));
 ---
 
 <Layout 
-  title="L'OCHJU — Citizen Investigative Media & Open Data (The Eye of Corsica)"
-  description="L'OCHJU — First citizen open data investigative media in Corsica. 10 major sealed forensic investigations in full open access."
+  title="L'OCHJU — Corsica Investigative Journalism, OSINT & Open Data"
+  description="L'OCHJU — First citizen open data investigative media in Corsica. 11 major sealed forensic investigations in full open access."
   canonicalUrl="https://fsucieta.github.io/en/"
   image="/alerte_censure_lochju.jpg"
   lang="en"
@@ -82,7 +81,7 @@ const enquetesFinalisees = idsFinalises
         <span>🏛️</span> <span>SUPREME MEMORANDUM</span>
       </a>
       <a href="#fiches-section" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-amber-500/40 text-amber-300 hover:border-amber-400 hover:text-amber-200 transition flex items-center gap-1.5 font-bold">
-        <span>📂 10 Sealed Investigations</span>
+        <span>📂 11 Sealed Investigations</span>
       </a>
       <a href="#registre-instruction-section" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:border-amber-400 hover:text-amber-400 transition flex items-center gap-1.5 font-mono">
         <span>⚖️ Citizen Registry</span>
@@ -138,7 +137,7 @@ const enquetesFinalisees = idsFinalises
     </div>
   </section>
 
-  <!-- Section 1: Grid of the 8 Sealed & Opposable Investigations -->
+  <!-- Section 1: Grid of the 11 Sealed & Opposable Investigations -->
   <section class="max-w-7xl mx-auto px-6 py-12" id="fiches-section">
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 border-b border-emerald-500/30 pb-4">
       <div>
@@ -147,18 +146,18 @@ const enquetesFinalisees = idsFinalises
           COMPLETED INQUIRIES · ISO 27037 SEALED EVIDENCE
         </span>
         <h2 class="text-2xl md:text-3xl font-bold font-serif text-slate-100 mt-2">
-          🟢 The 10 Major Sealed & Opposable Investigations
+          🟢 The 11 Major Sealed & Opposable Investigations
         </h2>
         <p class="text-xs font-mono text-slate-400 mt-1">Full forensic investigative files, audited balance sheets and opposable public decrees.</p>
       </div>
 
       <div class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
-        <!-- Search filter for the 8 dossiers -->
+        <!-- Search filter for the 11 dossiers -->
         <div class="w-full sm:w-72">
           <input 
             type="text" 
             id="searchInputEn" 
-            placeholder="🔍 Filter the 10 dossiers..." 
+            placeholder="🔍 Filter the 11 dossiers..." 
             aria-label="Search investigations by title, keyword or municipality"
             class="w-full px-4 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-slate-200 focus:outline-none focus:border-amber-400 transition font-sans shadow-inner"
           />
@@ -166,16 +165,17 @@ const enquetesFinalisees = idsFinalises
       </div>
     </div>
 
-    <!-- Grid of the 8 Concluded Inquiries -->
+    <!-- Grid of the 11 Concluded Inquiries -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="fichesGridEn">
-      {enquetesFinalisees.map((enquete) => {
+      {enquetesFinalisees.map((enquete, index) => {
         const d = enquete.data;
-        const imgPath = d.image.startsWith('http') ? d.image : `../${d.image.replace(/^\//, '')}`;
+        const imgPath = d.image.startsWith('http') ? d.image : `../${d.image.replace(/^\//, '')}?v=20261122_ghibli`;
         const displayTitle = d.title.replace(/^Enquête\s+\d+\s*:\s*/i, '');
+        const isLead = index === 0;
         return (
           <a 
             href={`./investigations/${enquete.slug}/`}
-            class="fiche-card relative bg-gradient-to-b from-slate-900/90 to-slate-950 border border-slate-800/80 hover:border-emerald-500/60 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col shadow-xl hover:shadow-2xl hover:shadow-emerald-500/10 group cursor-pointer block hover:-translate-y-1"
+            class={`fiche-card relative bg-gradient-to-b from-slate-900/90 to-slate-950 border border-slate-800/80 hover:border-emerald-500/60 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col shadow-xl hover:shadow-2xl hover:shadow-emerald-500/10 group cursor-pointer block hover:-translate-y-1 ${isLead ? 'md:col-span-2 lg:col-span-2' : ''}`}
             data-title={displayTitle.toLowerCase()}
             data-category={d.category.toLowerCase()}
             data-chapeau={d.chapeau.toLowerCase()}
@@ -184,7 +184,7 @@ const enquetesFinalisees = idsFinalises
             <div class="h-1 bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-500 w-full"></div>
 
             <!-- Card Image with Certified Badge -->
-            <div class="relative h-48 overflow-hidden bg-slate-950">
+            <div class={`relative overflow-hidden bg-slate-950 ${isLead ? 'h-64 sm:h-72' : 'h-48'}`}>
               <img 
                 src={imgPath} 
                 alt={d.title} 
@@ -202,10 +202,10 @@ const enquetesFinalisees = idsFinalises
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                   SEALED ISO 27037
                 </span>
-                {d.id === 22 && (
+                {d.id === 5 && (
                   <span class="bg-rose-600 text-white font-mono font-black text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider shadow-lg shadow-rose-600/40 flex items-center gap-1.5 animate-pulse">
                     <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
-                    <span>NEW</span>
+                    <span>NEW INVESTIGATION</span>
                   </span>
                 )}
                 {d.id === 18 && (
@@ -678,6 +678,6 @@ const enquetesFinalisees = idsFinalises
   </main>
 
   <footer class="border-t border-slate-800 bg-slate-950 py-8 px-6 text-center text-xs text-slate-500 font-mono mt-16" role="contentinfo">
-    L'OCHJU — THE EYE OF CORSICA | 10 SEALED FORENSIC CITIZEN INVESTIGATIONS IN CO-OFFICIAL ENGLISH TRANSLATION
+    L'OCHJU — THE EYE OF CORSICA | 11 SEALED FORENSIC CITIZEN INVESTIGATIONS IN CO-OFFICIAL ENGLISH TRANSLATION
   </footer>
 </Layout>

@@ -3,16 +3,18 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from '../../../layouts/Layout.astro';
 import ShareButtons from '../../../components/ShareButtons.astro';
 import CarteEnergieCorse from '../../../components/CarteEnergieCorse.astro';
+import RadarSciCommunes from '../../../components/RadarSciCommunes.astro';
 import AudioBriefing from '../../../components/AudioBriefing.astro';
 import SoutienCitoyen from '../../../components/SoutienCitoyen.astro';
 import InvestigationHeader from '../../../components/InvestigationHeader.astro';
 import PiecesJustificativesSection from '../../../components/PiecesJustificativesSection.astro';
 import DebatCitoyenGiscus from '../../../components/DebatCitoyenGiscus.astro';
 import { getTranslatedEnquete, getUiLabels } from '../../../data/i18nEnquetes';
+import { localizedMeta05, type Lang6 } from '../../../data/enquete05FullI18n';
 
 export async function getStaticPaths() {
   const enquetes = await getCollection('enquetes');
-  const allowedIds = [2, 22, 18, 27, 7, 23, 28, 26, 4, 11];
+  const allowedIds = [2, 5, 22, 18, 27, 7, 23, 28, 26, 4, 11];
   return enquetes.filter((entry) => allowedIds.includes(entry.data.id)).map((entry) => ({
     params: { slug: entry.slug },
     props: { entry },
@@ -36,9 +38,11 @@ const category = tEnq ? tEnq.category : data.category;
 const chapeau = tEnq ? tEnq.chapeau : data.chapeau;
 const author = tEnq ? tEnq.author : data.author;
 const pubDate = tEnq ? tEnq.date : data.date;
+const toolDisplay = data.id === 5 ? localizedMeta05[langCode as Lang6].tool : data.tool;
+const localizedSources = data.id === 5 ? data.sources.map((s, idx) => ({ ...s, name: localizedMeta05[langCode as Lang6].sourceNames[idx] || s.name })) : data.sources;
 const imageCaption = tEnq ? tEnq.imageCaption : data.imageCaption;
 
-const imgPath = data.image.startsWith('http') ? data.image : `/${data.image.replace(/^\//, '')}?v=20261110_storm`;
+const imgPath = data.image.startsWith('http') ? data.image : `/${data.image.replace(/^\//, '')}?v=20261122_ghibli`;
 const ogImage = data.image.startsWith('http') ? data.image : `/${data.image.replace(/^\//, '')}`;
 ---
 
@@ -48,6 +52,7 @@ const ogImage = data.image.startsWith('http') ? data.image : `/${data.image.repl
   image={ogImage}
   canonicalUrl={`https://fsucieta.github.io/ru/enquetes/${entry.slug}/`}
   lang="ru"
+  category={category}
 >
   <InvestigationHeader currentLang="ru" slug={entry.slug} refCode={data.ref} id={data.id} />
 
@@ -87,7 +92,7 @@ const ogImage = data.image.startsWith('http') ? data.image : `/${data.image.repl
         </div>
         <div>
           <div class="text-[10px] text-slate-500 uppercase">{u.openDataTools}</div>
-          <div class="text-slate-200 font-bold truncate">{data.tool}</div>
+          <div class="text-slate-200 font-bold truncate">{toolDisplay}</div>
         </div>
         <div>
           <div class="text-[10px] text-slate-500 uppercase">{u.forensicStandard}</div>
@@ -105,12 +110,18 @@ const ogImage = data.image.startsWith('http') ? data.image : `/${data.image.repl
       )}
     </div>
 
-    <div class="prose prose-invert prose-amber max-w-none font-press leading-relaxed text-slate-200 space-y-6">
+    <div class="article-body font-press text-xl leading-relaxed text-slate-200 space-y-8">
       {tEnq ? <div set:html={tEnq.bodyHtml} /> : <Content />}
     </div>
 
+    {data.id === 5 && (
+      <div class="my-12">
+        <RadarSciCommunes lang="ru" />
+      </div>
+    )}
+
     <PiecesJustificativesSection 
-      sources={data.sources} 
+      sources={localizedSources} 
       id={data.id} 
       refCode={data.ref} 
       date={pubDate} 
@@ -137,3 +148,100 @@ const ogImage = data.image.startsWith('http') ? data.image : `/${data.image.repl
     <div class="text-[11px] text-slate-600 font-sans">{u.footerSub}</div>
   </footer>
 </Layout>
+
+<style is:global>
+  .article-body h2 {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin-top: 2.75rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #d4af37;
+    display: block;
+    line-height: 1.35;
+  }
+  .article-body h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #38bdf8;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+  .article-body p {
+    color: #e2e8f0;
+    line-height: 1.85;
+    margin-bottom: 1.5rem;
+    white-space: normal !important;
+    word-break: break-word;
+  }
+  .article-body blockquote {
+    position: relative;
+    border-left: 5px solid #d4af37;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    padding: 1.75rem 2rem;
+    margin: 2rem 0;
+    font-style: normal !important;
+    color: #fef08a;
+    border-radius: 0 16px 16px 0;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 15px rgba(212, 175, 55, 0.15);
+    max-width: 100% !important;
+  }
+  .article-body blockquote::before {
+    content: "💡 ВЫВОД АУДИТА И КЛЮЧЕВЫЕ ДАННЫЕ";
+    display: block;
+    font-family: 'Inter', monospace;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #d4af37;
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .article-body blockquote p {
+    color: #fef08a !important;
+    font-size: 1.05rem;
+    line-height: 1.8 !important;
+    margin-bottom: 0.5rem !important;
+  }
+  .article-body table {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    margin: 2.25rem 0 !important;
+    border-collapse: separate !important;
+    border-spacing: 0;
+    background-color: #0f172a;
+    border-radius: 14px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.6);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.92rem;
+  }
+  .article-body th {
+    background-color: #1e293b;
+    color: #d4af37;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    padding: 0.9rem 1.15rem;
+    text-align: left;
+    border-bottom: 2px solid rgba(212, 175, 55, 0.4);
+  }
+  .article-body td {
+    padding: 0.85rem 1.15rem;
+    color: #cbd5e1;
+    border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+  }
+  .article-body tr:last-child td { border-bottom: none; }
+  .article-body tr:hover td { background-color: rgba(30, 41, 59, 0.8); color: #ffffff; }
+  .article-body ul, .article-body ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+  .article-body ul { list-style-type: disc; }
+  .article-body ol { list-style-type: decimal; }
+  .article-body li { color: #cbd5e1; margin-bottom: 0.65rem; line-height: 1.75; }
+  .article-body strong { color: #ffffff; font-weight: 700; }
+</style>

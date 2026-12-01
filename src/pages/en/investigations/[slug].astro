@@ -3,15 +3,17 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from '../../../layouts/Layout.astro';
 import ShareButtons from '../../../components/ShareButtons.astro';
 import CarteEnergieCorse from '../../../components/CarteEnergieCorse.astro';
+import RadarSciCommunes from '../../../components/RadarSciCommunes.astro';
 import AudioBriefing from '../../../components/AudioBriefing.astro';
 import InvestigationHeader from '../../../components/InvestigationHeader.astro';
 import PiecesJustificativesSection from '../../../components/PiecesJustificativesSection.astro';
 import DebatCitoyenGiscus from '../../../components/DebatCitoyenGiscus.astro';
+import SoutienCitoyen from '../../../components/SoutienCitoyen.astro';
 
 export async function getStaticPaths() {
   const investigations = await getCollection('investigations');
   // SANCTUARISATION STRICTE : Uniquement les 7 enquêtes officiellement finalisées
-  const allowedIds = [2, 22, 18, 27, 7, 23, 28, 26, 4, 11];
+  const allowedIds = [2, 5, 22, 18, 27, 7, 23, 28, 26, 4, 11];
   return investigations.filter((entry) => allowedIds.includes(entry.data.id)).map((entry) => ({
     params: { slug: entry.slug },
     props: { entry },
@@ -25,7 +27,7 @@ interface Props {
 const { entry } = Astro.props;
 const { Content } = await entry.render();
 const data = entry.data;
-const imgPath = data.image.startsWith('http') ? data.image : `../../../${data.image.replace(/^\//, '')}?v=20261110_storm`;
+const imgPath = data.image.startsWith('http') ? data.image : `../../../${data.image.replace(/^\//, '')}?v=20261122_ghibli`;
 const ogImage = data.image.startsWith('http') ? data.image : `/${data.image.replace(/^\//, '')}`;
 ---
 
@@ -96,7 +98,7 @@ const ogImage = data.image.startsWith('http') ? data.image : `/${data.image.repl
           <span class="text-amber-400 font-bold uppercase tracking-wider flex items-center gap-1.5">
             <span>📢</span> Share :
           </span>
-          <ShareButtons title={data.title} chapeau={data.chapeau} />
+          <ShareButtons title={data.title} chapeau={data.chapeau} lang="en" />
         </div>
         <button 
           onclick="window.print()" 
@@ -128,6 +130,13 @@ const ogImage = data.image.startsWith('http') ? data.image : `/${data.image.repl
       <Content />
     </article>
 
+    <!-- RADAR CITOYEN DES 360 COMMUNES : EMPRISE SCI (Investigation 05) -->
+    {data.id === 5 && (
+      <div class="my-16">
+        <RadarSciCommunes lang="en" />
+      </div>
+    )}
+
     <!-- FORENSIC POWER MONOPOLY INTERACTIVE MAP (Investigation 18) -->
     {data.id === 18 && (
       <div class="my-16">
@@ -148,6 +157,11 @@ const ogImage = data.image.startsWith('http') ? data.image : `/${data.image.repl
 
     <!-- CITIZEN DEBATES & LIKES (GISCUS / GITHUB DISCUSSIONS) -->
     <DebatCitoyenGiscus lang="en" mapping="pathname" />
+
+    <!-- CITIZEN SUPPORT MODULE -->
+    <div class="my-12">
+      <SoutienCitoyen variant="compact" idPrefix="enq_soutien_" lang="en" />
+    </div>
 
     <!-- Back Button -->
     <div class="mt-16 text-center">

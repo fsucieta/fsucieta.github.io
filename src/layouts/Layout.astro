@@ -229,12 +229,65 @@ const faqByFrSlug: Record<string, Array<{ q: string; a: string }>> = {
   ]
 };
 
+const localeI18n = {
+  fr: {
+    author: "Cellule d'Investigation L'OCHJU",
+    publisher: "L'OCHJU — Cellule d'Investigation Citoyenne Corse",
+    siteDesc: "Média citoyen d'investigation forensique et open data en Corse (Norme ISO/IEC 27037).",
+    defaultCat: "Investigation Forensique",
+  },
+  en: {
+    author: "L'OCHJU Investigation Cell",
+    publisher: "L'OCHJU — Corsican Citizen Investigation Unit",
+    siteDesc: "Independent forensic investigation and open data media in Corsica (ISO/IEC 27037).",
+    defaultCat: "Forensic Investigation",
+  },
+  it: {
+    author: "Cellula d'Investigazione L'OCHJU",
+    publisher: "L'OCHJU — Unità Cittadina d'Investigazione Corsa",
+    siteDesc: "Media cittadino indipendente di inchiesta forense e open data in Corsica (ISO/IEC 27037).",
+    defaultCat: "Inchiesta Forense",
+  },
+  es: {
+    author: "Célula de Investigación L'OCHJU",
+    publisher: "L'OCHJU — Célula Ciudadana de Investigación de Córcega",
+    siteDesc: "Medio ciudadano independiente de investigación forense y datos abiertos en Córcega (ISO/IEC 27037).",
+    defaultCat: "Investigación Forense",
+  },
+  pt: {
+    author: "Célula de Investigação L'OCHJU",
+    publisher: "L'OCHJU — Célula Cidadã de Investigação da Córsega",
+    siteDesc: "Meio cidadão independente de investigação forense e dados abertos na Córsega (ISO/IEC 27037).",
+    defaultCat: "Investigação Forense",
+  },
+  ru: {
+    author: "Исследовательская ячейка L'OCHJU",
+    publisher: "L'OCHJU — Гражданский центр расследований Корсики",
+    siteDesc: "Независимое гражданское медиа расследований и открытых данных на Корсике (ISO/IEC 27037).",
+    defaultCat: "Форензик-расследование",
+  },
+  zh: {
+    author: "L'OCHJU 调查小组",
+    publisher: "L'OCHJU — 科西嘉公民调查组织",
+    siteDesc: "科西嘉独立公民取证调查与开放数据媒体（ISO/IEC 27037）。",
+    defaultCat: "取证调查",
+  },
+  ja: {
+    author: "L'OCHJU 調査部門",
+    publisher: "L'OCHJU — コルシカ市民調査報道の会",
+    siteDesc: "コルシカの独立市民フォレンジック調査・オープンデータ報道メディア（ISO/IEC 27037）。",
+    defaultCat: "フォレンジック調査",
+  },
+};
+const lMeta = localeI18n[lang as keyof typeof localeI18n] || localeI18n.fr;
+const effectiveCategory = category === "Investigation Forensique" ? lMeta.defaultCat : category;
+
 // 5. Construction du graphe JSON-LD Schema.org (NewsMediaOrganization + NewsArticle + BreadcrumbList + FAQPage)
 const orgEntity = {
   "@type": "NewsMediaOrganization",
   "@id": `${siteUrl}/#organization`,
-  "name": "Cellule d'Investigation L'OCHJU",
-  "alternateName": "L'OCHJU — Cellule d'Investigation Citoyenne Corse",
+  "name": lMeta.author,
+  "alternateName": lMeta.publisher,
   "url": `${siteUrl}/`,
   "logo": {
     "@type": "ImageObject",
@@ -249,7 +302,7 @@ const orgEntity = {
 
 const publisherEntity = {
   "@type": "NewsMediaOrganization",
-  "name": "L'OCHJU — Cellule d'Investigation Citoyenne Corse",
+  "name": lMeta.publisher,
   "url": `${siteUrl}/`,
   "logo": {
     "@type": "ImageObject",
@@ -266,7 +319,7 @@ const jsonLdGraph: Record<string, any>[] = [
     "@id": `${siteUrl}/#website`,
     "url": `${siteUrl}/`,
     "name": "L'OCHJU",
-    "description": "Média citoyen d'investigation forensique et open data en Corse (Norme ISO/IEC 27037).",
+    "description": lMeta.siteDesc,
     "publisher": { "@id": `${siteUrl}/#organization` },
     "inLanguage": lang
   }
@@ -287,11 +340,11 @@ if (isArticle && !noindex) {
     "datePublished": "2026-10-15T08:00:00+02:00",
     "dateModified": "2026-11-07T08:00:00+01:00",
     "inLanguage": lang,
-    "articleSection": category,
+    "articleSection": effectiveCategory,
     "isAccessibleForFree": true,
     "author": {
       "@type": "NewsMediaOrganization",
-      "name": "Cellule d'Investigation L'OCHJU",
+      "name": lMeta.author,
       "url": `${siteUrl}/`,
       "logo": {
         "@type": "ImageObject",
@@ -389,6 +442,7 @@ const jsonLdPayload = JSON.stringify({
     ) : (
       <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     )}
+    <meta name="google-site-verification" content="p-vRffcJegbzDngSczR1vveGBDgjssPD0CzjF8W_GKE" />
 
     <!-- Balises Multilingues Hreflang (8 Langues + x-default) -->
     {hreflangLinks.map((link) => (
@@ -407,8 +461,8 @@ const jsonLdPayload = JSON.stringify({
     <meta property="og:description" content={description} />
     <meta property="og:image" content={fullImageUrl} />
     <meta property="og:image:alt" content={title} />
-    {isArticle && <meta property="article:author" content="Cellule d'Investigation L'OCHJU" />}
-    {isArticle && <meta property="article:section" content={category} />}
+    {isArticle && <meta property="article:author" content={lMeta.author} />}
+    {isArticle && <meta property="article:section" content={effectiveCategory} />}
     {isArticle && <meta property="article:published_time" content="2026-10-15T08:00:00+02:00" />}
 
     <!-- Twitter Card (Format Grand Angle) -->
@@ -792,7 +846,7 @@ const jsonLdPayload = JSON.stringify({
   </head>
   <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans transition-colors duration-300 antialiased selection:bg-amber-500 selection:text-slate-950">
     <slot />
-    <SoutienModal />
+    <SoutienModal lang={lang} />
     
     <!-- Barre de Progression de Lecture Furtive (Stealth Reading Bar) -->
     <div id="readingProgressBar" class="no-print fixed top-0 left-0 h-[2.5px] bg-gradient-to-r from-amber-500 via-amber-300 to-amber-500 z-[100] w-0 transition-all duration-150 pointer-events-none opacity-90"></div>

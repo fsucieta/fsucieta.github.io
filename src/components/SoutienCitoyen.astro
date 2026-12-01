@@ -1,739 +1,859 @@
 ---
 /**
  * COMPOSANT MAÎTRE D'ENGAGEMENT & DE SOUTIEN CITOYEN — L'OCHJU
- * Version Blindée, Souveraine & Multilingue (8 Langues)
+ *
+ * Architecture pédagogique, auditée et souveraine (Option B) :
+ * - Vulgarisation accessible à un utilisateur non technicien (pourquoi pas de cagnotte
+ *   classique, mode d'emploi MoonPay en 3 étapes, guide crypto débutant dépliable, analogie IBAN).
+ * - Source unique des adresses & URLs depuis `src/data/crypto_config.ts`.
+ * - Isolation stricte de chaque instance via `idPrefix` + délégation d'événements `[data-sc-root]`
+ *   (zéro conflit d'IDs entre page et modale).
+ * - Ancres `#voie-cb`, `#voie-crypto`, `#voie-citoyenne` activées uniquement sur la page dédiée
+ *   (`enableSectionAnchors = true`).
  */
 import QRCode from 'qrcode';
+import { CRYPTO_WALLETS, MOONPAY_BTC_URL } from '../data/crypto_config';
 
 interface Props {
   variant?: 'full' | 'compact';
   idPrefix?: string;
   lang?: string;
+  enableSectionAnchors?: boolean;
 }
 
 const {
   variant = 'full',
   idPrefix = 'sc_',
-  lang = 'fr'
+  lang = 'fr',
+  enableSectionAnchors = false,
 } = Astro.props;
 
 const currentLang = ['fr', 'en', 'it', 'es', 'pt', 'ru', 'zh', 'ja'].includes(lang) ? lang : 'fr';
+const isCompact = variant === 'compact';
 
-const BTC_ADDRESS = "bc1q7hthg2xv44rdwd7xq5jn6mceqlx9n45d7stl28";
-const XMR_ADDRESS = "4Az8HHC47BndQp1t8reNiMMvKpWx55RuuP4nnEXFhYoEcP826Sb3gwZLk4AKu2erEtChqphf4LQYbHwzZFfUkXc491doTwq";
+const XMR_WALLET = CRYPTO_WALLETS.find((w) => w.id === 'xmr')!;
+const BTC_WALLET = CRYPTO_WALLETS.find((w) => w.id === 'btc')!;
+const USDC_WALLET = CRYPTO_WALLETS.find((w) => w.id === 'usdc')!;
 
-const ONRAMP_MOONPAY = `https://buy.moonpay.com/?currencyCode=btc&walletAddress=${BTC_ADDRESS}`;
-const ONRAMP_DFX = `https://payment.dfx.swiss/buy?address=${BTC_ADDRESS}&asset=BTC`;
-
-const qrBtc = (await QRCode.toString(`bitcoin:${BTC_ADDRESS}`, {
-  type: 'svg',
+const qrSize = isCompact ? 156 : 186;
+const qrOptions = {
+  type: 'svg' as const,
   margin: 2,
-  errorCorrectionLevel: 'M',
+  errorCorrectionLevel: 'M' as const,
   color: { dark: '#0a0b0e', light: '#ffffff' },
-  width: 186
-})).replace('<svg ', '<svg style="width:100%;height:auto;display:block;max-width:100%;" ');
+  width: qrSize,
+};
 
-const qrXmr = (await QRCode.toString(`monero:${XMR_ADDRESS}`, {
-  type: 'svg',
-  margin: 2,
-  errorCorrectionLevel: 'M',
-  color: { dark: '#0a0b0e', light: '#ffffff' },
-  width: 186
-})).replace('<svg ', '<svg style="width:100%;height:auto;display:block;max-width:100%;" ');
+// Génération SVG côté build avec dimensionnement fluide conforme à la directive AGENTS.md
+const formatQrSvg = (svg: string) =>
+  svg.replace('<svg ', '<svg style="width:100%;height:auto;display:block;max-width:100%;" ');
+
+const qrXmr = formatQrSvg(await QRCode.toString(`monero:${XMR_WALLET.address}`, qrOptions));
+const qrBtc = formatQrSvg(await QRCode.toString(`bitcoin:${BTC_WALLET.address}`, qrOptions));
+const qrUsdc = formatQrSvg(await QRCode.toString(USDC_WALLET.address, qrOptions));
 
 const i18n = {
   fr: {
-    trustTitle: "PASSERELLE CITOYENNE DE SOUTIEN SÉCURISÉE",
-    trustSub: "Paiement CB classique pour vous · Réception anonyme sur coffre Cake Wallet",
-    trustBadge: "CONFORMITÉ ROYALE ISO/IEC 27037",
-    v1Badge: "VOIE 1 · SIMPLE & RAPIDE",
-    v1Methods: "CARTE BLEUE · APPLE PAY · VIREMENT",
-    v1NoCrypto: "AUCUN COMPTE CRYPTO NÉCESSAIRE",
-    v1TitleA: "Vous voulez soutenir par Carte Bancaire ?",
-    v1TitleB: "Le système s’occupe du reste.",
-    v1Desc: "Pour garantir notre indépendance totale sans vous compliquer la vie, nous utilisons des passerelles directes agréées. Vous réglez simplement par Carte Bancaire ou Apple Pay : la passerelle convertit votre don et le dépose automatiquement dans le coffre numérique Cake Wallet de la Cellule.",
-    v1Feat1: "Montant 100 % libre (dès 10 €)",
-    v1Feat2: "Sécurisation 3D Secure",
-    v1Feat3: "Intitulé neutre sur votre relevé",
-    v1Feat4: "Zéro abonnement récurrent",
-    v1Gateway: "CHOISISSEZ VOTRE PASSERELLE DE PAIEMENT",
-    v1BtnMoonpay: "PAYER PAR CARTE / APPLE PAY",
-    v1BtnDfx: "DFX SWISS (CB & SEPA SANS KYC)",
-    v1Preconfig: "Adresse Cake Wallet pré-configurée :",
-    v2Over: "VOIE 2 · TRANSFERT DIRECT (CAKE WALLET & PROTOCOLES SOUVERAINS)",
-    v2Title: "Vous avez déjà un portefeuille crypto ?",
-    v2Privacy: "Confidentialité cryptographique absolue",
+    whyTitle: "En clair : pourquoi n'y a-t-il pas de simple cagnotte (Leetchi, PayPal…) ici ?",
+    why1Badge: "1 · POUR VOTRE DISCRÉTION",
+    why1Title: "Le nom « L'OCHJU » n'apparaît jamais sur votre relevé bancaire",
+    why1Text: "En Corse, tout le monde se connaît et vous transmettez souvent vos relevés de compte (banque, prêt, bailleur, comptable). Passer par ces solutions protège la confidentialité de vos lectures et de vos convictions.",
+    why2Badge: "2 · POUR PROTÉGER NOS ENQUÊTES",
+    why2Title: "Personne ne peut geler nos fonds d'un simple clic",
+    why2Text: "Une cagnotte classique ou un compte bancaire associatif peut être bloqué du jour au lendemain après des signalements coordonnés — comme la suspension de notre compte Facebook le 24 octobre 2026.",
+    trustTitle: "3 FAÇONS SIMPLES DE SOUTENIR L'OCHJU (SELON VOTRE HABITUDE)",
+    trustSub: "Vous choisissez librement : gratuitement à 0 €, par Carte Bancaire (MoonPay), ou par appli crypto",
+    trustBadge: "CONFORMITÉ FORENSE ISO/IEC 27037",
+    v1Badge: "CHOIX 2 · PAR CARTE BANCAIRE OU APPLE PAY",
+    v1Methods: "CARTE BLEUE · APPLE PAY",
+    v1NoCrypto: "PAS BESOIN D'AVOIR DE CRYPTO",
+    v1TitleA: "Vous voulez payer simplement par Carte Bancaire ?",
+    v1TitleB: "Voici comment cela se passe en 3 étapes.",
+    v1Desc: "Nous utilisons MoonPay, un bureau de change européen agréé. Vous payez en euros par carte ou Apple Pay : MoonPay convertit votre don et l'envoie automatiquement dans la caisse sécurisée de L'OCHJU (notre adresse est déjà pré-remplie pour vous).",
+    v1Step1: "1. Cliquez sur le bouton doré ci-contre : MoonPay affiche un montant d'exemple (ex. 300 €), modifiez-le librement selon votre choix.",
+    v1Step2: "2. La première fois, MoonPay vous demande votre e-mail et une pièce d'identité (contrôle légal obligatoire en Europe contre la fraude).",
+    v1Step3: "3. Payez par carte ou Apple Pay : votre relevé indique uniquement « MoonPay », jamais « L'OCHJU », et il n'y a aucun abonnement.",
+    v1Gateway: "ACCÈS DIRECT MOONPAY (ADRESSE PRÉ-REMPLIE)",
+    v1BtnMoonpay: "SOUTENIR PAR CARTE / APPLE PAY (MOONPAY)",
+    v1KycNote: "À savoir avant de cliquer : MoonPay demande de vous connecter (e-mail, Apple ou Google) et applique ses propres seuils et frais. Si vous ne souhaitez fournir ni pièce d'identité ni compte, utilisez plutôt le Choix 3 ci-dessous.",
+    v1Preconfig: "Adresse Bitcoin de L'OCHJU déjà pré-remplie dans le lien :",
+    v2Over: "CHOIX 3 · VOUS AVEZ DÉJÀ UNE APPLI CRYPTO (OU VOULEZ UN DON 100 % ANONYME)",
+    v2Title: "Envoyer directement depuis votre téléphone ou ordinateur",
+    v2Privacy: "Zéro compte à créer sur notre site",
+    v2Helper: "Lequel choisir ? Débutant ou appli grand public → Bitcoin · Anonymat total → Monero · Utilisateur Web3 avancé → USDC (Polygon).",
+    guideToggle: "Première fois ? Voir le guide débutant en 3 étapes simples (3 minutes)",
+    guideStep1Title: "Étape 1 · Achetez le montant de votre choix",
+    guideStep1Text: "Depuis une application crypto européenne agréée (ex. Coinbase, Kraken, Binance, Bitstack…), achetez le montant libre de votre choix en Bitcoin (c'est le plus simple pour débuter).",
+    guideStep2Title: "Étape 2 · Envoyez vers notre adresse ci-dessous",
+    guideStep2Text: "Sur ordinateur, ouvrez votre appli sur téléphone et scannez le QR code avec votre appareil photo. Sur téléphone, appuyez sur « Copier l'adresse » puis collez-la dans la case « Envoyer / Destinataire » de votre appli.",
+    guideStep3Title: "Étape 3 · Vérifiez le début et la fin (comme un IBAN)",
+    guideStep3Text: "Avant de confirmer l'envoi, vérifiez toujours que les 6 premiers et 6 derniers caractères affichés dans votre appli correspondent exactement à ceux indiqués sous l'adresse.",
     xmrBadge: "ANONYMAT TOTAL",
-    xmrTabDesc: "Chiffrement mathématique intégral. Ni l'expéditeur, ni le destinataire, ni le montant ne sont visibles sur la chaîne.",
-    btcBadge: "UNIVERSEL",
-    btcTabDesc: "Le standard de l'or numérique. Dépôt direct vers notre coffre Cake Wallet.",
-    xmrScan: "Flashez depuis Cake Wallet ou votre application Monero",
-    xmrNet: "RÉSEAU MONERO PRINCIPAL",
-    xmrPanelTitle: "Le standard mondial de protection des sources",
-    xmrPanelDesc: "Monero est le protocole de référence des journalistes d'investigation et cypherpunks. Si vous êtes sur smartphone avec Cake Wallet, cliquez ci-dessous pour ouvrir directement l'application :",
-    xmrAddrLabel: "Adresse publique Monero L'OCHJU :",
+    xmrTabDesc: "Idéal si vous utilisez Monero : ni l'expéditeur, ni le destinataire, ni le montant ne sont visibles.",
+    btcBadge: "LE PLUS SIMPLE",
+    btcTabDesc: "Conseillé pour la plupart des utilisateurs : accepté partout, sans réglage compliqué.",
+    usdcBadge: "UTILISATEUR AVANCÉ",
+    usdcTabDesc: "Uniquement si vous avez déjà un portefeuille Web3 sur le réseau Polygon (avec un peu de POL pour les frais).",
+    xmrScan: "Avec votre téléphone, scannez ce carré depuis votre appli Monero",
+    xmrNet: "RÉSEAU MONERO (STANDARD)",
+    xmrPanelTitle: "Confidentialité maximale (Monero)",
+    xmrPanelDesc: "Monero masque automatiquement les montants et adresses sur la blockchain. Comme un envoi est définitif, vérifiez les 6 premiers et 6 derniers caractères avant de valider.",
+    xmrAddrLabel: "Adresse Monero officielle de L'OCHJU :",
     xmrCopy: "COPIER L'ADRESSE MONERO",
-    cakeOpen: "OUVRIR DANS CAKE WALLET",
-    btcScan: "Flashez avec Cake Wallet ou votre portefeuille Bitcoin",
-    btcNet: "RÉSEAU BITCOIN (ON-CHAIN)",
-    btcPanelTitle: "Dépôt direct vers notre coffre Bitcoin",
-    btcPanelDesc: "Adresse native SegWit (bech32) offrant des frais de transfert réduits.",
-    btcAddrLabel: "Adresse officielle Bitcoin L'OCHJU :",
+    walletOpen: "OUVRIR MON APPLI CRYPTO",
+    btcScan: "Avec votre téléphone, scannez ce carré depuis votre appli Bitcoin",
+    btcNet: "RÉSEAU BITCOIN CLASSIQUE (PAS LIGHTNING)",
+    btcPanelTitle: "Le plus facile pour un don direct (Bitcoin)",
+    btcPanelDesc: "Dans votre application, choisissez bien le réseau « Bitcoin » normal (adresse commençant par « bc1q », n'utilisez pas Lightning). Vérifiez le début et la fin de l'adresse avant de valider.",
+    btcAddrLabel: "Adresse Bitcoin officielle de L'OCHJU :",
     btcCopy: "COPIER L'ADRESSE BITCOIN",
-    copied: "✓ COPIÉ DANS LE PRESSE-PAPIER !",
-    v3Title: "VOIE 3 · ACTION CITOYENNE SANS ARGENT (0 €)",
-    v3Sub: "Le partage vaut plus que l'or",
-    v3Card1Title: "Imprimer le Mémorandum",
-    v3Card1Desc: "Téléchargez le dossier de l'Inversion de la Dette et faites-le circuler dans votre village.",
-    v3Card2Title: "Recours CADA Automatique",
-    v3Card2Desc: "Forcez votre mairie à publier les marchés publics et comptes cachés en 3 clics.",
-    v3Card3Title: "Surveiller le Cadastre (SIG 360)",
-    v3Card3Desc: "Vérifiez les mutations immobilières et les zones minières de votre commune.",
-    memoHref: "/#memorandum",
+    usdcScan: "Scannez avec un portefeuille Web3 déjà réglé sur Polygon",
+    usdcNet: "RÉSEAU POLYGON POS UNIQUEMENT",
+    usdcPanelTitle: "Pour portefeuilles Web3 (USDC sur Polygon)",
+    usdcPanelDesc: "Attention : sélectionnez impérativement le réseau « Polygon PoS » (tout autre réseau ferait perdre les fonds). Votre portefeuille doit contenir ~0,02 € en jeton POL pour payer les frais réseau.",
+    usdcAddrLabel: "Adresse USDC (Polygon PoS) officielle de L'OCHJU :",
+    usdcCopy: "COPIER L'ADRESSE POLYGON",
+    checkLabel: "Vérifiez comme un IBAN (6 premiers / 6 derniers caractères) :",
+    copied: "✓ ADRESSE COPIÉE !",
+    copyError: "COPIE BLOQUÉE — SÉLECTIONNEZ L'ADRESSE",
+    v3Title: "CHOIX 1 · AIDER SANS DÉPENSER 1 € (SOUVENT LE PLUS UTILE)",
+    v3Sub: "Faire circuler une preuve vaut plus que l'or",
+    v3Card1Title: "Partager le site & les enquêtes",
+    v3Card1Desc: "Diffusez l'adresse du site (fsucieta.github.io) et nos 11 enquêtes scellées à 3 proches par SMS, WhatsApp ou sur vos réseaux.",
+    v3Card2Title: "Demander un document public (CADA)",
+    v3Card2Desc: "Un budget ou contrat vous est caché ? Générez votre courrier officiel gratuit en 10 secondes.",
+    v3Card3Title: "Vérifier votre commune (Carte 360)",
+    v3Card3Desc: "Regardez en un clic les chiffres fiscaux, permis et emprises foncières de votre village.",
+    memoHref: "/#enquetes",
+    shareCopyBtn: "COPIER LE LIEN DU SITE (fsucieta.github.io)",
+    shareCopiedMsg: "✓ LIEN DU SITE COPIÉ !",
+    shareWaBtn: "PARTAGER LE SITE SUR WHATSAPP",
+    shareWaText: "Découvrez L'OCHJU, média citoyen d'investigation open data en Corse (11 enquêtes scellées gratuites) : https://fsucieta.github.io/",
+    shareBrowseBtn: "Choisir une enquête à partager →",
     cadaHref: "/#cada",
-    gisHref: "/#gis-map"
+    gisHref: "/#gis-map",
+    legalTitle: "Transparence légale, fiscale & vie privée",
+    legalText: "Toutes nos enquêtes et outils restent 100 % gratuits, sans abonnement ni contrepartie. Votre soutien est un geste volontaire et ponctuel pour notre indépendance éditoriale. L'OCHJU n'est ni un parti politique (art. L. 52-8 du Code électoral), ni une banque, ni un organisme délivrant des reçus fiscaux (aucune déduction d'impôt au titre des art. 200 et 238 bis du CGI). Nous ne collectons ni votre nom, ni vos coordonnées bancaires, ni aucun cookie publicitaire (mesure d'audience anonyme sans cookie via GoatCounter)."
   },
   en: {
-    trustTitle: "SECURE CITIZEN SUPPORT GATEWAY",
-    trustSub: "Standard card payment for you · Anonymous reception on sovereign Cake Wallet vault",
+    whyTitle: "In plain English: why isn't there a standard GoFundMe or PayPal button here?",
+    why1Badge: "1 · FOR YOUR PRIVACY",
+    why1Title: "\"L'OCHJU\" never appears on your personal bank statement",
+    why1Text: "On a close-knit island, bank statements are routinely shared with landlords, mortgage brokers, or accountants. Using these methods protects the privacy of what you read and support.",
+    why2Badge: "2 · TO PROTECT OUR INVESTIGATIONS",
+    why2Title: "No platform can freeze our funds with a single click",
+    why2Text: "Standard crowdfunding pools or association bank accounts can be frozen overnight after coordinated mass-reporting — just like our Facebook account was suspended on October 24, 2026.",
+    trustTitle: "3 SIMPLE WAYS TO SUPPORT L'OCHJU (PICK WHAT SUITS YOU)",
+    trustSub: "Choose freely: for €0 by sharing our work, by Bank Card (MoonPay), or via a crypto app",
     trustBadge: "ISO/IEC 27037 FORENSIC COMPLIANCE",
-    v1Badge: "OPTION 1 · SIMPLE & INSTANT",
-    v1Methods: "BANK CARD · APPLE PAY · BANK TRANSFER",
-    v1NoCrypto: "NO CRYPTO ACCOUNT REQUIRED",
-    v1TitleA: "Prefer to support by Credit or Debit Card?",
-    v1TitleB: "The gateway handles the rest.",
-    v1Desc: "To guarantee our total editorial independence with zero hassle, we use licensed direct payment gateways. Simply pay by Bank Card or Apple Pay: the gateway converts your contribution and deposits it automatically into L'OCHJU's sovereign Cake Wallet vault.",
-    v1Feat1: "100% free amount (from €10)",
-    v1Feat2: "3D Secure protection",
-    v1Feat3: "Neutral statement descriptor",
-    v1Feat4: "Zero recurring subscription",
-    v1Gateway: "CHOOSE YOUR PAYMENT GATEWAY",
-    v1BtnMoonpay: "PAY BY CARD / APPLE PAY",
-    v1BtnDfx: "DFX SWISS (CARD & SEPA NO KYC)",
-    v1Preconfig: "Pre-configured Cake Wallet address:",
-    v2Over: "OPTION 2 · DIRECT TRANSFER (CAKE WALLET & SOVEREIGN PROTOCOLS)",
-    v2Title: "Already have a crypto wallet?",
-    v2Privacy: "Absolute cryptographic privacy",
-    xmrBadge: "FULL ANONYMITY",
-    xmrTabDesc: "Full mathematical encryption. Neither sender, recipient, nor amount is visible on-chain.",
-    btcBadge: "UNIVERSAL",
-    btcTabDesc: "The digital gold standard. Direct deposit to our Cake Wallet vault.",
-    xmrScan: "Scan with Cake Wallet or your Monero app",
-    xmrNet: "MONERO MAINNET",
-    xmrPanelTitle: "The global standard for source protection",
-    xmrPanelDesc: "Monero is the benchmark protocol for investigative journalists and whistleblowers. On mobile with Cake Wallet, tap below to open directly:",
-    xmrAddrLabel: "L'OCHJU Public Monero Address:",
+    v1Badge: "OPTION 2 · BANK CARD OR APPLE PAY",
+    v1Methods: "BANK CARD · APPLE PAY",
+    v1NoCrypto: "NO EXISTING CRYPTO NEEDED",
+    v1TitleA: "Want to support simply by Bank Card?",
+    v1TitleB: "Here is how it works in 3 simple steps.",
+    v1Desc: "We use MoonPay, a licensed European currency gateway. You pay in euros or dollars by card or Apple Pay: MoonPay converts your gift and sends it straight to L'OCHJU's secure vault (our address is already pre-filled for you).",
+    v1Step1: "1. Click the gold button: MoonPay shows a sample amount (e.g. €300) — change it freely to whatever amount you wish.",
+    v1Step2: "2. The first time, MoonPay asks for your email and an ID check (a standard European anti-fraud rule).",
+    v1Step3: "3. Pay by card or Apple Pay: your bank statement only shows \"MoonPay\", never \"L'OCHJU\", with zero recurring subscription.",
+    v1Gateway: "DIRECT MOONPAY ACCESS (PRE-FILLED ADDRESS)",
+    v1BtnMoonpay: "SUPPORT BY CARD / APPLE PAY (MOONPAY)",
+    v1KycNote: "Good to know before clicking: MoonPay requires signing in (email, Apple, or Google) and applies its own minimum amounts and fees. If you prefer not to create an account or verify ID, use Option 3 below.",
+    v1Preconfig: "L'OCHJU Bitcoin address already pre-filled in the link:",
+    v2Over: "OPTION 3 · ALREADY USE A CRYPTO APP (OR WANT MAXIMUM PRIVACY)",
+    v2Title: "Send directly from your phone or computer",
+    v2Privacy: "No account needed on our site",
+    v2Helper: "Which one should I pick? Most users / beginners → Bitcoin · Full privacy → Monero · Advanced Web3 users → USDC (Polygon).",
+    guideToggle: "First time sending crypto? Read our plain 3-minute beginner guide",
+    guideStep1Title: "Step 1 · Buy any amount you choose",
+    guideStep1Text: "In any regulated crypto app (Coinbase, Kraken, Binance, etc.), buy the amount you wish in Bitcoin (the easiest choice for a first transfer).",
+    guideStep2Title: "Step 2 · Send to our address below",
+    guideStep2Text: "On a computer, scan the QR square with your phone app. On a phone, tap \"Copy Address\" and paste it into your app's \"Send / Recipient\" box.",
+    guideStep3Title: "Step 3 · Check the start and end (like a bank IBAN)",
+    guideStep3Text: "Before tapping confirm, make sure the first 6 and last 6 characters in your app match the ones shown right below our address.",
+    xmrBadge: "FULL PRIVACY",
+    xmrTabDesc: "Best if you use Monero: neither sender, recipient, nor amount is visible on-chain.",
+    btcBadge: "EASIEST CHOICE",
+    btcTabDesc: "Recommended for most people: works with every mainstream app with no extra setup.",
+    usdcBadge: "ADVANCED WEB3",
+    usdcTabDesc: "Only if you already use a Web3 wallet on Polygon (with a tiny bit of POL for gas fees).",
+    xmrScan: "Scan this square from your Monero mobile app",
+    xmrNet: "MONERO MAIN NETWORK",
+    xmrPanelTitle: "Maximum privacy (Monero)",
+    xmrPanelDesc: "Monero automatically hides amounts and addresses on the blockchain. Because transfers cannot be reversed, check the first 6 and last 6 characters before confirming.",
+    xmrAddrLabel: "L'OCHJU Official Monero Address:",
     xmrCopy: "COPY MONERO ADDRESS",
-    cakeOpen: "OPEN IN CAKE WALLET",
-    btcScan: "Scan with Cake Wallet or your Bitcoin wallet",
-    btcNet: "BITCOIN NETWORK (ON-CHAIN)",
-    btcPanelTitle: "Direct deposit to our Bitcoin vault",
-    btcPanelDesc: "Native SegWit (bech32) address offering low transfer fees.",
+    walletOpen: "OPEN IN MY CRYPTO APP",
+    btcScan: "Scan this square from your Bitcoin app",
+    btcNet: "STANDARD BITCOIN NETWORK (NOT LIGHTNING)",
+    btcPanelTitle: "Easiest direct transfer (Bitcoin)",
+    btcPanelDesc: "In your app, pick the regular \"Bitcoin\" network (address starting with \"bc1q\", do not use Lightning). Check the start and end of the address before sending.",
     btcAddrLabel: "L'OCHJU Official Bitcoin Address:",
     btcCopy: "COPY BITCOIN ADDRESS",
-    copied: "✓ COPIED TO CLIPBOARD!",
-    v3Title: "OPTION 3 · ZERO-EURO CIVIC ACTION (€0)",
-    v3Sub: "Sharing knowledge is worth more than gold",
-    v3Card1Title: "Print the Memorandum",
-    v3Card1Desc: "Download the Reversal of Debt file and circulate it locally.",
-    v3Card2Title: "FOIA / CADA Request Generator",
-    v3Card2Desc: "Legally compel administrations to publish hidden contracts in 3 clicks.",
-    v3Card3Title: "Monitor the Land Cadastre (GIS 360)",
-    v3Card3Desc: "Inspect real estate transactions and mining perimeters across all 360 municipalities.",
-    memoHref: "/en/#memorandum",
+    usdcScan: "Scan with a Web3 wallet set to Polygon",
+    usdcNet: "POLYGON POS NETWORK ONLY",
+    usdcPanelTitle: "For Web3 wallets (USDC on Polygon)",
+    usdcPanelDesc: "Important: strictly select the \"Polygon PoS\" network (any other network will permanently lose the funds). Your wallet needs ~€0.02 in POL to pay the network fee.",
+    usdcAddrLabel: "L'OCHJU Official USDC (Polygon PoS) Address:",
+    usdcCopy: "COPY POLYGON ADDRESS",
+    checkLabel: "Check like an IBAN (first 6 / last 6 characters):",
+    copied: "✓ ADDRESS COPIED!",
+    copyError: "COPY BLOCKED — SELECT ADDRESS MANUALLY",
+    v3Title: "OPTION 1 · HELP WITHOUT SPENDING €1 (OFTEN THE MOST POWERFUL)",
+    v3Sub: "Sharing evidence is worth more than gold",
+    v3Card1Title: "Share the site & investigations",
+    v3Card1Desc: "Send the website (fsucieta.github.io) and our 11 sealed investigations to 3 friends via SMS, WhatsApp, or social media.",
+    v3Card2Title: "Request public records (FOIA / CADA)",
+    v3Card2Desc: "Hidden budget or contract? Generate a legally binding disclosure letter for free in 10 seconds.",
+    v3Card3Title: "Inspect any municipality (360 Map)",
+    v3Card3Desc: "Check tax figures, property sales, and mining zones across all 360 Corsican municipalities.",
+    memoHref: "/en/#fiches-section",
+    shareCopyBtn: "COPY SITE LINK (fsucieta.github.io)",
+    shareCopiedMsg: "✓ SITE LINK COPIED!",
+    shareWaBtn: "SHARE SITE ON WHATSAPP",
+    shareWaText: "Read L'OCHJU — independent forensic & open data investigations (100% free access): https://fsucieta.github.io/en/",
+    shareBrowseBtn: "Pick an investigation to share →",
     cadaHref: "/en/#cada-generator",
-    gisHref: "/en/#gis-map-section"
+    gisHref: "/en/#gis-map-section",
+    legalTitle: "Legal, Tax & Privacy Transparency",
+    legalText: "All investigations and civic tools remain 100% free with no paywall or quid pro quo. Any contribution is a voluntary one-off gift supporting L'OCHJU's editorial independence. L'OCHJU is not a political party (French Electoral Code Art. L. 52-8), bank, or tax-exempt charity (no tax deductions under French CGI Art. 200/238 bis). We collect no names, banking data, or ad cookies (cookie-free analytics via GoatCounter)."
   },
   it: {
-    trustTitle: "PORTALE CITTADINO DI SOSTEGNO SICURO",
-    trustSub: "Pagamento con carta per te · Ricezione anonima su cassaforte Cake Wallet",
+    whyTitle: "In parole semplici: perché qui non c'è una normale raccolta fondi (PayPal, GoFundMe…)?",
+    why1Badge: "1 · PER LA TUA RISERVATEZZA",
+    why1Title: "Il nome «L'OCHJU» non compare mai sul tuo estratto conto",
+    why1Text: "In un'isola piccola gli estratti conto vengono spesso mostrati a banche, proprietari o commercialisti. Questo sistema protegge la riservatezza delle tue letture e scelte civiche.",
+    why2Badge: "2 · PER PROTEGGERE LE INCHIESTE",
+    why2Title: "Nessuno può bloccare i fondi con un clic",
+    why2Text: "Una raccolta centralizzata o un conto tradizionale può essere congelato da un giorno all'altro dopo segnalazioni coordinate — come accaduto al nostro profilo Facebook il 24 ottobre 2026.",
+    trustTitle: "3 MODI SEMPLICI PER SOSTENERE L'OCHJU (SCEGLI QUELLO PIÙ COMODO)",
+    trustSub: "Scegli liberamente: gratuitamente a 0 €, con Carta (MoonPay) o tramite app crypto",
     trustBadge: "CONFORMITÀ FORENSE ISO/IEC 27037",
-    v1Badge: "VIA 1 · SEMPLICE E RAPIDA",
-    v1Methods: "CARTA DI CREDITO · APPLE PAY · BONIFICO",
-    v1NoCrypto: "NESSUN ACCOUNT CRYPTO NECESSARIO",
-    v1TitleA: "Vuoi sostenere con Carta di Credito?",
-    v1TitleB: "Il sistema pensa al resto.",
-    v1Desc: "Per garantire la nostra totale indipendenza senza complicazioni, utilizziamo gateway diretti autorizzati. Paghi semplicemente con Carta o Apple Pay: il sistema converte il contributo e lo deposita automaticamente nella cassaforte Cake Wallet della Cellula.",
-    v1Feat1: "Importo 100% libero (da 10 €)",
-    v1Feat2: "Sicurezza 3D Secure",
-    v1Feat3: "Voce neutra sull'estratto conto",
-    v1Feat4: "Zero abbonamenti ricorrenti",
-    v1Gateway: "SCEGLI IL TUO GATEWAY DI PAGAMENTO",
-    v1BtnMoonpay: "PAGA CON CARTA / APPLE PAY",
-    v1BtnDfx: "DFX SWISS (CARTA & SEPA SENZA KYC)",
-    v1Preconfig: "Indirizzo Cake Wallet preconfigurato:",
-    v2Over: "VIA 2 · TRASFERIMENTO DIRETTO (CAKE WALLET & PROTOCOLLI SOVRANI)",
-    v2Title: "Hai già un portafoglio crypto?",
-    v2Privacy: "Riservatezza crittografica assoluta",
+    v1Badge: "SCELTA 2 · CON CARTA O APPLE PAY",
+    v1Methods: "CARTA BANCARIA · APPLE PAY",
+    v1NoCrypto: "NON SERVE AVERE CRYPTO",
+    v1TitleA: "Vuoi sostenere semplicemente con Carta?",
+    v1TitleB: "Ecco come funziona in 3 passaggi.",
+    v1Desc: "Usiamo MoonPay, un servizio europeo autorizzato di cambio. Paghi con Carta o Apple Pay: MoonPay converte il tuo sostegno e lo invia automaticamente alla cassa sicura di L'OCHJU (l'indirizzo è già precompilato).",
+    v1Step1: "1. Clicca sul pulsante oro qui accanto: MoonPay mostra un importo d'esempio (es. 300 €), modificalo liberamente come preferisci.",
+    v1Step2: "2. La prima volta MoonPay chiede email e documento d'identità (controllo obbligatorio in Europa contro le frodi).",
+    v1Step3: "3. Paga con Carta o Apple Pay: sull'estratto compare solo «MoonPay», mai «L'OCHJU», senza abbonamenti.",
+    v1Gateway: "ACCESSO DIRETTO MOONPAY (INDIRIZZO PRECOMPILATO)",
+    v1BtnMoonpay: "SOSTIENI CON CARTA / APPLE PAY (MOONPAY)",
+    v1KycNote: "Da sapere prima di cliccare: MoonPay richiede l'accesso (email, Apple o Google) e applica i propri limiti e commissioni. Se non vuoi creare account o inviare documenti, usa la Scelta 3 qui sotto.",
+    v1Preconfig: "Indirizzo Bitcoin di L'OCHJU già precompilato nel link:",
+    v2Over: "SCELTA 3 · HAI GIÀ UN'APP CRYPTO (O VUOI ANONIMATO TOTALE)",
+    v2Title: "Invia direttamente dal telefono o dal computer",
+    v2Privacy: "Nessuna registrazione sul nostro sito",
+    v2Helper: "Quale scegliere? Principianti / app comuni → Bitcoin · Massima privacy → Monero · Utenti Web3 esperti → USDC (Polygon).",
+    guideToggle: "Prima volta con le crypto? Leggi la guida semplice in 3 passaggi (3 minuti)",
+    guideStep1Title: "Passo 1 · Acquista l'importo che desideri",
+    guideStep1Text: "Da una normale app europea autorizzata (Coinbase, Kraken, Binance…), acquista l'importo libero che preferisci in Bitcoin (la scelta più semplice per iniziare).",
+    guideStep2Title: "Passo 2 · Invia al nostro indirizzo qui sotto",
+    guideStep2Text: "Da computer inquadra il QR code con la fotocamera dell'app. Da telefono tocca «Copia indirizzo» e incollalo nella sezione «Invia» della tua app.",
+    guideStep3Title: "Passo 3 · Controlla inizio e fine (come un IBAN)",
+    guideStep3Text: "Prima di confermare, verifica sempre che i primi 6 e gli ultimi 6 caratteri nella tua app coincidano con quelli indicati sotto l'indirizzo.",
     xmrBadge: "ANONIMATO TOTALE",
-    xmrTabDesc: "Crittografia matematica integrale. Né mittente, né destinatario, né importo sono visibili sulla blockchain.",
-    btcBadge: "UNIVERSALE",
-    btcTabDesc: "Lo standard dell'oro digitale. Deposito diretto verso il nostro Cake Wallet.",
-    xmrScan: "Scansiona con Cake Wallet o la tua app Monero",
+    xmrTabDesc: "Ideale con Monero: né mittente, né destinatario né importo sono visibili sulla rete.",
+    btcBadge: "PIÙ SEMPLICE",
+    btcTabDesc: "Consigliato alla maggior parte degli utenti: accettato ovunque senza impostazioni complesse.",
+    usdcBadge: "UTENTI ESPERTI",
+    usdcTabDesc: "Solo se usi già un wallet Web3 su rete Polygon (serve una minima frazione di POL per le commissioni).",
+    xmrScan: "Inquadra questo riquadro dalla tua app Monero",
     xmrNet: "RETE PRINCIPALE MONERO",
-    xmrPanelTitle: "Lo standard mondiale per la protezione delle fonti",
-    xmrPanelDesc: "Monero è il protocollo di riferimento per i giornalisti investigativi. Su smartphone con Cake Wallet, clicca qui sotto per aprire l'app:",
-    xmrAddrLabel: "Indirizzo pubblico Monero L'OCHJU:",
+    xmrPanelTitle: "Massima riservatezza (Monero)",
+    xmrPanelDesc: "Monero nasconde automaticamente importi e indirizzi. Poiché l'invio è definitivo, controlla i primi 6 e gli ultimi 6 caratteri prima di confermare.",
+    xmrAddrLabel: "Indirizzo Monero ufficiale di L'OCHJU:",
     xmrCopy: "COPIA INDIRIZZO MONERO",
-    cakeOpen: "APRI IN CAKE WALLET",
-    btcScan: "Scansiona con Cake Wallet o il tuo portafoglio Bitcoin",
-    btcNet: "RETE BITCOIN (ON-CHAIN)",
-    btcPanelTitle: "Deposito diretto nella nostra cassaforte Bitcoin",
-    btcPanelDesc: "Indirizzo nativo SegWit (bech32) con commissioni ridotte.",
-    btcAddrLabel: "Indirizzo ufficiale Bitcoin L'OCHJU:",
+    walletOpen: "APRI NELLA MIA APP CRYPTO",
+    btcScan: "Inquadra questo riquadro dalla tua app Bitcoin",
+    btcNet: "RETE BITCOIN STANDARD (NON LIGHTNING)",
+    btcPanelTitle: "Il più facile per un invio diretto (Bitcoin)",
+    btcPanelDesc: "Nella tua app seleziona la rete «Bitcoin» classica (indirizzo che inizia con «bc1q», non Lightning). Controlla inizio e fine dell'indirizzo prima di confermare.",
+    btcAddrLabel: "Indirizzo Bitcoin ufficiale di L'OCHJU:",
     btcCopy: "COPIA INDIRIZZO BITCOIN",
-    copied: "✓ COPIATO NEGLI APPUNTI!",
-    v3Title: "VIA 3 · AZIONE CIVICA SENZA DENARO (0 €)",
-    v3Sub: "Condividere vale più dell'oro",
-    v3Card1Title: "Stampa il Memorandum",
-    v3Card1Desc: "Scarica il dossier sull'Inversione del Debito e diffondilo nel tuo territorio.",
-    v3Card2Title: "Istanza FOIA / CADA Automatica",
-    v3Card2Desc: "Obbliga gli enti pubblici a pubblicare appalti e bilanci nascosti in 3 clic.",
-    v3Card3Title: "Monitora il Catasto (SIG 360)",
-    v3Card3Desc: "Verifica le compravendite immobiliari e le concessioni minerarie dei 360 comuni.",
-    memoHref: "/it/#memorandum",
+    usdcScan: "Inquadra con un wallet Web3 impostato su Polygon",
+    usdcNet: "SOLO RETE POLYGON POS",
+    usdcPanelTitle: "Per wallet Web3 (USDC su Polygon)",
+    usdcPanelDesc: "Attenzione: seleziona tassativamente la rete «Polygon PoS» (altre reti fanno perdere i fondi). Il wallet deve contenere ~0,02 € in POL per le commissioni.",
+    usdcAddrLabel: "Indirizzo USDC (Polygon PoS) ufficiale di L'OCHJU:",
+    usdcCopy: "COPIA INDIRIZZO POLYGON",
+    checkLabel: "Controlla come un IBAN (primi 6 / ultimi 6 caratteri):",
+    copied: "✓ INDIRIZZO COPIATO!",
+    copyError: "COPIA BLOCCATA — SELEZIONA MANUALMENTE",
+    v3Title: "SCELTA 1 · AIUTARE SENZA SPENDERE 1 € (SPESSO LA PIÙ UTILE)",
+    v3Sub: "Diffondere le prove vale più dell'oro",
+    v3Card1Title: "Condividi il sito e le inchieste",
+    v3Card1Desc: "Diffondi il sito (fsucieta.github.io) e le nostre 11 inchieste sigillate a 3 conoscenti su WhatsApp, SMS o social.",
+    v3Card2Title: "Chiedi atti pubblici (CADA)",
+    v3Card2Desc: "Bilanci o appalti nascosti? Genera in 10 secondi la richiesta legale gratuita al tuo comune.",
+    v3Card3Title: "Controlla il tuo comune (Mappa 360)",
+    v3Card3Desc: "Consulta in un clic dati fiscali, vendite immobiliari e concessioni nei 360 comuni.",
+    memoHref: "/it/#enquetes",
+    shareCopyBtn: "COPIA LINK DEL SITO (fsucieta.github.io)",
+    shareCopiedMsg: "✓ LINK COPIATO!",
+    shareWaBtn: "CONDIVIDI IL SITO SU WHATSAPP",
+    shareWaText: "Scopri L'OCHJU — inchieste civiche indipendenti e open data (accesso gratuito): https://fsucieta.github.io/it/",
+    shareBrowseBtn: "Scegli un'inchiesta da condividere →",
     cadaHref: "/it/#cada",
-    gisHref: "/it/#gis-map"
+    gisHref: "/it/#gis-map",
+    legalTitle: "Trasparenza legale, fiscale e privacy",
+    legalText: "Tutte le inchieste e gli strumenti restano gratuiti al 100%, senza abbonamenti né contropartite. Il contributo è un gesto volontario e occasionale per la nostra indipendenza editoriale. L'OCHJU non è un partito politico (art. L. 52-8 Codice elettorale francese) né un ente che rilascia ricevute fiscali detraibili. Non raccogliamo nomi, dati bancari né cookie pubblicitari (statistiche anonime senza cookie con GoatCounter)."
   },
   es: {
-    trustTitle: "PASARELA CIUDADANA DE APOYO SEGURO",
-    trustSub: "Pago con tarjeta convencional · Recepción anónima en bóveda Cake Wallet",
+    whyTitle: "En claro: ¿por qué no hay aquí una hucha o botón clásico (PayPal, Bizum…)?",
+    why1Badge: "1 · POR SU PRIVACIDAD",
+    why1Title: "El nombre «L'OCHJU» nunca aparece en su extracto bancario",
+    why1Text: "En un territorio pequeño, los extractos se entregan a menudo a bancos, caseros o gestores. Usar estas vías protege la confidencialidad de sus lecturas e ideas.",
+    why2Badge: "2 · PARA PROTEGER LAS INVESTIGACIONES",
+    why2Title: "Nadie puede bloquear nuestros fondos con un clic",
+    why2Text: "Una recaudación centralizada puede congelarse de un día para otro tras denuncias masivas coordinadas — como ocurrió con la suspensión de nuestra cuenta de Facebook el 24 de octubre de 2026.",
+    trustTitle: "3 FORMAS SENCILLAS DE APOYAR A L'OCHJU (SEGÚN SU PREFERENCIA)",
+    trustSub: "Elija libremente: gratis con 0 €, con Tarjeta (MoonPay) o con una app cripto",
     trustBadge: "CONFORMIDAD FORENSE ISO/IEC 27037",
-    v1Badge: "VÍA 1 · SIMPLE Y RÁPIDA",
-    v1Methods: "TARJETA BANCARIA · APPLE PAY · TRANSFERENCIA",
-    v1NoCrypto: "NO REQUIERE CUENTA CRIPTO",
-    v1TitleA: "¿Desea apoyar mediante Tarjeta Bancaria?",
-    v1TitleB: "El sistema se encarga del resto.",
-    v1Desc: "Para garantizar nuestra independencia total sin complicaciones, utilizamos pasarelas directas autorizadas. Paga simplemente con Tarjeta o Apple Pay: la pasarela convierte su aportación y la deposita automáticamente en la bóveda Cake Wallet de la Célula.",
-    v1Feat1: "Importe 100 % libre (desde 10 €)",
-    v1Feat2: "Protección 3D Secure",
-    v1Feat3: "Concepto neutro en su extracto",
-    v1Feat4: "Cero suscripciones recurrentes",
-    v1Gateway: "ELIJA SU PASARELA DE PAGO",
-    v1BtnMoonpay: "PAGAR CON TARJETA / APPLE PAY",
-    v1BtnDfx: "DFX SWISS (TARJETA Y SEPA SIN KYC)",
-    v1Preconfig: "Dirección Cake Wallet preconfigurada:",
-    v2Over: "VÍA 2 · TRANSFERENCIA DIRECTA (CAKE WALLET Y PROTOCOLOS SOBERANOS)",
-    v2Title: "¿Ya dispone de un monedero cripto?",
-    v2Privacy: "Confidencialidad criptográfica absoluta",
+    v1Badge: "OPCIÓN 2 · CON TARJETA O APPLE PAY",
+    v1Methods: "TARJETA BANCARIA · APPLE PAY",
+    v1NoCrypto: "NO NECESITA TENER CRIPTOMONEDAS",
+    v1TitleA: "¿Quiere apoyar simplemente con Tarjeta?",
+    v1TitleB: "Así funciona en 3 pasos sencillos.",
+    v1Desc: "Usamos MoonPay, una pasarela europea autorizada. Paga con Tarjeta o Apple Pay: MoonPay convierte su aportación y la envía automáticamente a la caja segura de L'OCHJU (nuestra dirección ya viene preconfigurada).",
+    v1Step1: "1. Pulse el botón dorado: MoonPay muestra un importe de ejemplo (ej. 300 €), cámbielo libremente al importe que desee.",
+    v1Step2: "2. La primera vez, MoonPay solicita su correo y un documento de identidad (control legal obligatorio en Europa contra el fraude).",
+    v1Step3: "3. Pague con Tarjeta o Apple Pay: en su banco solo figurará «MoonPay», nunca «L'OCHJU», y sin suscripciones.",
+    v1Gateway: "ACCESO DIRECTO MOONPAY (DIRECCIÓN PRECONFIGURADA)",
+    v1BtnMoonpay: "APOYAR CON TARJETA / APPLE PAY (MOONPAY)",
+    v1KycNote: "Antes de pulsar: MoonPay pide iniciar sesión (correo, Apple o Google) y aplica sus propios mínimos y comisiones. Si prefiere no crear cuenta ni verificar identidad, use la Opción 3.",
+    v1Preconfig: "Dirección Bitcoin de L'OCHJU ya preconfigurada en el enlace:",
+    v2Over: "OPCIÓN 3 · SI YA USA UNA APP CRIPTO (O QUIERE ANONIMATO TOTAL)",
+    v2Title: "Enviar directamente desde su móvil u ordenador",
+    v2Privacy: "Cero registros en nuestra web",
+    v2Helper: "¿Cuál elegir? Principiantes / apps comunes → Bitcoin · Máxima privacidad → Monero · Usuarios Web3 avanzados → USDC (Polygon).",
+    guideToggle: "¿Primera vez con cripto? Ver la guía básica en 3 pasos (3 minutos)",
+    guideStep1Title: "Paso 1 · Compre el importe que desee",
+    guideStep1Text: "Desde una app europea autorizada (Coinbase, Kraken, Binance…), compre el importe libre que quiera en Bitcoin (lo más sencillo para empezar).",
+    guideStep2Title: "Paso 2 · Envíe a nuestra dirección de abajo",
+    guideStep2Text: "En ordenador, escanee el código QR con su app móvil. En el móvil, pulse «Copiar dirección» y péguela en la casilla «Enviar» de su app.",
+    guideStep3Title: "Paso 3 · Compruebe inicio y final (como un IBAN)",
+    guideStep3Text: "Antes de confirmar, compruebe que los 6 primeros y 6 últimos caracteres en su app coinciden exactamente con los indicados debajo.",
     xmrBadge: "ANONIMATO TOTAL",
-    xmrTabDesc: "Cifrado matemático integral. Ni remitente, ni destinatario ni importe son visibles en la cadena.",
-    btcBadge: "UNIVERSAL",
-    btcTabDesc: "El estándar del oro digital. Depósito directo a nuestra bóveda Cake Wallet.",
-    xmrScan: "Escanee desde Cake Wallet o su aplicación Monero",
+    xmrTabDesc: "Ideal con Monero: ni remitente, ni destinatario ni importe son visibles en la cadena.",
+    btcBadge: "LA MÁS FÁCIL",
+    btcTabDesc: "Recomendada para la mayoría: compatible con todas las apps sin ajustes complejos.",
+    usdcBadge: "USUARIO AVANZADO",
+    usdcTabDesc: "Solo si ya tiene monedero Web3 en Polygon (requiere una fracción mínima de POL para comisiones).",
+    xmrScan: "Escanee este cuadro desde su aplicación Monero",
     xmrNet: "RED PRINCIPAL MONERO",
-    xmrPanelTitle: "El estándar mundial de protección de fuentes",
-    xmrPanelDesc: "Monero es el protocolo de referencia para periodistas de investigación. En móvil con Cake Wallet, pulse abajo para abrir directamente:",
-    xmrAddrLabel: "Dirección pública Monero L'OCHJU:",
+    xmrPanelTitle: "Privacidad máxima (Monero)",
+    xmrPanelDesc: "Monero oculta automáticamente importes y direcciones. Como cada envío es irreversible, verifique los 6 primeros y 6 últimos caracteres antes de confirmar.",
+    xmrAddrLabel: "Dirección Monero oficial de L'OCHJU:",
     xmrCopy: "COPIAR DIRECCIÓN MONERO",
-    cakeOpen: "ABRIR EN CAKE WALLET",
-    btcScan: "Escanee con Cake Wallet o su monedero Bitcoin",
-    btcNet: "RED BITCOIN (ON-CHAIN)",
-    btcPanelTitle: "Depósito directo en nuestra bóveda Bitcoin",
-    btcPanelDesc: "Dirección nativa SegWit (bech32) con comisiones de red reducidas.",
-    btcAddrLabel: "Dirección oficial Bitcoin L'OCHJU:",
+    walletOpen: "ABRIR EN MI APP CRIPTO",
+    btcScan: "Escanee este cuadro desde su app Bitcoin",
+    btcNet: "RED BITCOIN ESTÁNDAR (NO LIGHTNING)",
+    btcPanelTitle: "La más sencilla para envío directo (Bitcoin)",
+    btcPanelDesc: "En su app elija la red «Bitcoin» estándar (dirección que empieza por «bc1q», no use Lightning). Compruebe el inicio y final antes de enviar.",
+    btcAddrLabel: "Dirección Bitcoin oficial de L'OCHJU:",
     btcCopy: "COPIAR DIRECCIÓN BITCOIN",
-    copied: "✓ ¡COPIADO AL PORTAPAPELES!",
-    v3Title: "VÍA 3 · ACCIÓN CIUDADANA SIN DINERO (0 €)",
-    v3Sub: "Compartir vale más que el oro",
-    v3Card1Title: "Imprimir el Memorándum",
-    v3Card1Desc: "Descargue el informe de Inversión de la Deuda y compártalo en su localidad.",
-    v3Card2Title: "Recurso de Transparencia Automático",
-    v3Card2Desc: "Exija legalmente a su ayuntamiento publicar contratos y cuentas ocultas en 3 clics.",
-    v3Card3Title: "Vigilar el Catastro (SIG 360)",
-    v3Card3Desc: "Consulte transacciones inmobiliarias y perímetros mineros en los 360 municipios.",
-    memoHref: "/es/#memorandum",
+    usdcScan: "Escanee con un monedero Web3 configurado en Polygon",
+    usdcNet: "SOLO RED POLYGON POS",
+    usdcPanelTitle: "Para monederos Web3 (USDC en Polygon)",
+    usdcPanelDesc: "Atención: seleccione obligatoriamente la red «Polygon PoS» (otra red provocaría la pérdida definitiva). Necesita ~0,02 € en POL para pagar la comisión.",
+    usdcAddrLabel: "Dirección USDC (Polygon PoS) oficial de L'OCHJU:",
+    usdcCopy: "COPIAR DIRECCIÓN POLYGON",
+    checkLabel: "Compruebe como un IBAN (6 primeros / 6 últimos caracteres):",
+    copied: "✓ ¡DIRECCIÓN COPIADA!",
+    copyError: "COPIA BLOQUEADA — SELECCIONE MANUALMENTE",
+    v3Title: "OPCIÓN 1 · AYUDAR SIN GASTAR 1 € (A MENUDO LO MÁS ÚTIL)",
+    v3Sub: "Compartir pruebas vale más que el oro",
+    v3Card1Title: "Compartir la web y las investigaciones",
+    v3Card1Desc: "Difunda la web (fsucieta.github.io) y nuestras 11 investigaciones selladas a 3 cercanos por WhatsApp, SMS o redes.",
+    v3Card2Title: "Pedir documentos públicos (CADA)",
+    v3Card2Desc: "¿Le ocultan contratos o cuentas? Genere en 10 segundos su solicitud legal gratuita.",
+    v3Card3Title: "Vigilar su municipio (Mapa 360)",
+    v3Card3Desc: "Consulte en un clic cifras fiscales, ventas inmobiliarias y zonas mineras en los 360 municipios.",
+    memoHref: "/es/#enquetes",
+    shareCopyBtn: "COPIAR ENLACE DE LA WEB (fsucieta.github.io)",
+    shareCopiedMsg: "✓ ¡ENLACE COPIADO!",
+    shareWaBtn: "COMPARTIR LA WEB POR WHATSAPP",
+    shareWaText: "Descubra L'OCHJU — investigaciones ciudadanas independientes y open data (acceso gratuito): https://fsucieta.github.io/es/",
+    shareBrowseBtn: "Elegir una investigación para compartir →",
     cadaHref: "/es/#cada",
-    gisHref: "/es/#gis-map"
+    gisHref: "/es/#gis-map",
+    legalTitle: "Transparencia legal, fiscal y privacidad",
+    legalText: "Todas nuestras investigaciones y herramientas son 100 % gratuitas, sin suscripciones ni contraprestación. Su apoyo es un gesto voluntario y puntual para nuestra independencia editorial. L'OCHJU no es un partido político (art. L. 52-8 Código electoral francés) ni emite certificados deducibles de impuestos. No recogemos nombres, datos bancarios ni cookies publicitarias (analítica anónima sin cookies vía GoatCounter)."
   },
   pt: {
-    trustTitle: "PORTAL CIDADÃO DE APOIO SEGURO",
-    trustSub: "Pagamento por cartão convencional · Receção anónima no cofre Cake Wallet",
+    whyTitle: "Em linguagem simples: porque não há aqui uma vaquinha comum (PayPal, MB Way…)?",
+    why1Badge: "1 · PELA SUA PRIVACIDADE",
+    why1Title: "O nome «L'OCHJU» nunca aparece no seu extrato bancário",
+    why1Text: "Num território pequeno, os extratos são frequentemente entregues a bancos, senhorios ou contabilistas. Estas vias protegem a confidencialidade das suas leituras e escolhas.",
+    why2Badge: "2 · PARA PROTEGER AS INVESTIGAÇÕES",
+    why2Title: "Ninguém pode congelar os nossos fundos com um clique",
+    why2Text: "Uma conta bancária tradicional ou vaquinha centralizada pode ser bloqueada de um dia para o outro após denúncias em massa — como aconteceu com a suspensão do nosso Facebook em 24 de outubro de 2026.",
+    trustTitle: "3 FORMAS SIMPLES DE APOIAR A L'OCHJU (ESCOLHA A SUA)",
+    trustSub: "Escolha livremente: grátis com 0 €, por Cartão (MoonPay) ou por app cripto",
     trustBadge: "CONFORMIDADE FORENSE ISO/IEC 27037",
-    v1Badge: "VIA 1 · SIMPLES E RÁPIDA",
-    v1Methods: "CARTÃO BANCÁRIO · APPLE PAY · TRANSFERÊNCIA",
-    v1NoCrypto: "NENHUMA CONTA CRIPTO NECESSÁRIA",
-    v1TitleA: "Quer apoiar por Cartão Bancário?",
-    v1TitleB: "O sistema trata do resto.",
-    v1Desc: "Para garantir a nossa independência total sem complicações, utilizamos gateways diretos autorizados. Paga simplesmente com Cartão ou Apple Pay: o gateway converte o seu apoio e deposita-o automaticamente no cofre digital Cake Wallet da Célula.",
-    v1Feat1: "Montante 100% livre (a partir de 10 €)",
-    v1Feat2: "Segurança 3D Secure",
-    v1Feat3: "Descrição neutra no extrato",
-    v1Feat4: "Zero subscrições recorrentes",
-    v1Gateway: "ESCOLHA O SEU GATEWAY DE PAGAMENTO",
-    v1BtnMoonpay: "PAGAR COM CARTÃO / APPLE PAY",
-    v1BtnDfx: "DFX SWISS (CARTÃO & SEPA SEM KYC)",
-    v1Preconfig: "Endereço Cake Wallet pré-configurado:",
-    v2Over: "VIA 2 · TRANSFERÊNCIA DIRETA (CAKE WALLET & PROTOCOLOS SOBERANOS)",
-    v2Title: "Já tem uma carteira cripto?",
-    v2Privacy: "Confidencialidade criptográfica absoluta",
+    v1Badge: "ESCOLHA 2 · POR CARTÃO OU APPLE PAY",
+    v1Methods: "CARTÃO BANCÁRIO · APPLE PAY",
+    v1NoCrypto: "NÃO PRECISA DE TER CRIPTOMOEDAS",
+    v1TitleA: "Quer apoiar simplesmente com Cartão?",
+    v1TitleB: "Veja como funciona em 3 passos.",
+    v1Desc: "Utilizamos o MoonPay, uma plataforma europeia autorizada. Paga com Cartão ou Apple Pay: o MoonPay converte o seu apoio e envia-o automaticamente para o cofre seguro da L'OCHJU (o endereço já está preenchido).",
+    v1Step1: "1. Clique no botão dourado: o MoonPay mostra um valor de exemplo (ex. 300 €), altere-o livremente para o valor que desejar.",
+    v1Step2: "2. Na primeira vez, o MoonPay pede o seu e-mail e documento de identidade (regra europeia obrigatória contra fraude).",
+    v1Step3: "3. Pague com Cartão ou Apple Pay: no seu extrato aparece apenas «MoonPay», nunca «L'OCHJU», sem assinaturas.",
+    v1Gateway: "ACESSO DIRETO MOONPAY (ENDEREÇO PRÉ-PREENCHIDO)",
+    v1BtnMoonpay: "APOIAR COM CARTÃO / APPLE PAY (MOONPAY)",
+    v1KycNote: "Antes de clicar: o MoonPay pede início de sessão (e-mail, Apple ou Google) e aplica os seus próprios limites e taxas. Se preferir não criar conta nem enviar documentos, use a Escolha 3 abaixo.",
+    v1Preconfig: "Endereço Bitcoin da L'OCHJU já pré-preenchido no link:",
+    v2Over: "ESCOLHA 3 · JÁ USA UMA APP CRIPTO (OU QUER ANONIMATO TOTAL)",
+    v2Title: "Enviar diretamente do seu telemóvel ou computador",
+    v2Privacy: "Sem registo no nosso site",
+    v2Helper: "Qual escolher? Iniciantes / apps comuns → Bitcoin · Privacidade máxima → Monero · Utilizadores Web3 avançados → USDC (Polygon).",
+    guideToggle: "Primeira vez em cripto? Veja o guia simples em 3 passos (3 minutos)",
+    guideStep1Title: "Passo 1 · Compre o valor que desejar",
+    guideStep1Text: "Numa app europeia autorizada (Coinbase, Kraken, Binance…), compre o valor livre que quiser em Bitcoin (a opção mais simples para começar).",
+    guideStep2Title: "Passo 2 · Envie para o nosso endereço abaixo",
+    guideStep2Text: "No computador, leia o código QR com a câmara da sua app. No telemóvel, toque em «Copiar endereço» e cole no campo «Enviar» da sua app.",
+    guideStep3Title: "Passo 3 · Confira o início e o fim (como um IBAN)",
+    guideStep3Text: "Antes de confirmar, verifique sempre se os 6 primeiros e 6 últimos caracteres na sua app coincidem com os mostrados abaixo.",
     xmrBadge: "ANONIMATO TOTAL",
-    xmrTabDesc: "Encriptação matemática integral. Nem remetente, nem destinatário nem montante são visíveis na cadeia.",
-    btcBadge: "UNIVERSAL",
-    btcTabDesc: "O padrão do ouro digital. Depósito direto no nosso cofre Cake Wallet.",
-    xmrScan: "Digitalize com a Cake Wallet ou a sua app Monero",
+    xmrTabDesc: "Ideal com Monero: nem remetente, nem destinatário nem montante ficam visíveis.",
+    btcBadge: "A MAIS FÁCIL",
+    btcTabDesc: "Recomendada para a maioria: funciona em qualquer app comum sem configurações complexas.",
+    usdcBadge: "UTILIZADOR AVANÇADO",
+    usdcTabDesc: "Apenas se já usa carteira Web3 na rede Polygon (requer uma fração mínima de POL para taxas).",
+    xmrScan: "Leia este código com a sua aplicação Monero",
     xmrNet: "REDE PRINCIPAL MONERO",
-    xmrPanelTitle: "O padrão mundial de proteção de fontes",
-    xmrPanelDesc: "Monero é o protocolo de referência dos jornalistas de investigação. No telemóvel com a Cake Wallet, clique abaixo para abrir diretamente:",
-    xmrAddrLabel: "Endereço público Monero L'OCHJU:",
+    xmrPanelTitle: "Privacidade máxima (Monero)",
+    xmrPanelDesc: "O Monero oculta automaticamente valores e endereços. Como o envio é irreversível, confirme os 6 primeiros e 6 últimos caracteres antes de validar.",
+    xmrAddrLabel: "Endereço Monero oficial da L'OCHJU:",
     xmrCopy: "COPIAR ENDEREÇO MONERO",
-    cakeOpen: "ABRIR NA CAKE WALLET",
-    btcScan: "Digitalize com a Cake Wallet ou a sua carteira Bitcoin",
-    btcNet: "REDE BITCOIN (ON-CHAIN)",
-    btcPanelTitle: "Depósito direto no nosso cofre Bitcoin",
-    btcPanelDesc: "Endereço nativo SegWit (bech32) com taxas de transferência reduzidas.",
-    btcAddrLabel: "Endereço oficial Bitcoin L'OCHJU:",
+    walletOpen: "ABRIR NA MINHA APP CRIPTO",
+    btcScan: "Leia este código com a sua app Bitcoin",
+    btcNet: "REDE BITCOIN PADRÃO (NÃO LIGHTNING)",
+    btcPanelTitle: "A mais simples para envio direto (Bitcoin)",
+    btcPanelDesc: "Na sua app selecione a rede «Bitcoin» normal (endereço começado por «bc1q», não use Lightning). Confira o início e o fim antes de enviar.",
+    btcAddrLabel: "Endereço Bitcoin oficial da L'OCHJU:",
     btcCopy: "COPIAR ENDEREÇO BITCOIN",
-    copied: "✓ COPIADO PARA A ÁREA DE TRANSFERÊNCIA!",
-    v3Title: "VIA 3 · AÇÃO CIDADÃ SEM DINHEIRO (0 €)",
-    v3Sub: "A partilha vale mais do que o ouro",
-    v3Card1Title: "Imprimir o Memorando",
-    v3Card1Desc: "Descarregue o dossiê da Inversão da Dívida e divulgue-o na sua comunidade.",
-    v3Card2Title: "Pedido de Acesso Legal Automático",
-    v3Card2Desc: "Exija legalmente a publicação de contratos públicos e contas ocultas em 3 cliques.",
-    v3Card3Title: "Vigiar o Cadastro (SIG 360)",
-    v3Card3Desc: "Verifique transações imobiliárias e concessões mineiras nos 360 municípios.",
-    memoHref: "/pt/#memorandum",
+    usdcScan: "Leia com uma carteira Web3 configurada na Polygon",
+    usdcNet: "APENAS REDE POLYGON POS",
+    usdcPanelTitle: "Para carteiras Web3 (USDC na Polygon)",
+    usdcPanelDesc: "Atenção: selecione obrigatoriamente a rede «Polygon PoS» (outra rede causa perda definitiva). É necessário ~0,02 € em POL para taxas.",
+    usdcAddrLabel: "Endereço USDC (Polygon PoS) oficial da L'OCHJU:",
+    usdcCopy: "COPIAR ENDEREÇO POLYGON",
+    checkLabel: "Confira como um IBAN (6 primeiros / 6 últimos caracteres):",
+    copied: "✓ ENDEREÇO COPIADO!",
+    copyError: "CÓPIA BLOQUEADA — SELECIONE MANUALMENTE",
+    v3Title: "ESCOLHA 1 · AJUDAR SEM GASTAR 1 € (MUITAS VEZES O MAIS ÚTIL)",
+    v3Sub: "Partilhar provas vale mais do que o ouro",
+    v3Card1Title: "Partilhar o site e as investigações",
+    v3Card1Desc: "Divulgue o site (fsucieta.github.io) e as nossas 11 investigações seladas a 3 amigos por WhatsApp, SMS ou redes.",
+    v3Card2Title: "Pedir documentos públicos (CADA)",
+    v3Card2Desc: "Contratos ou contas escondidas? Gere gratuitamente em 10 segundos o pedido legal.",
+    v3Card3Title: "Vigiar o seu município (Mapa 360)",
+    v3Card3Desc: "Consulte com um clique dados fiscais, transações imobiliárias e zonas mineiras.",
+    memoHref: "/pt/#enquetes",
+    shareCopyBtn: "COPIAR LINK DO SITE (fsucieta.github.io)",
+    shareCopiedMsg: "✓ LINK COPIADO!",
+    shareWaBtn: "PARTILHAR O SITE NO WHATSAPP",
+    shareWaText: "Conheça a L'OCHJU — investigações cidadãs independentes e dados abertos (acesso gratuito): https://fsucieta.github.io/pt/",
+    shareBrowseBtn: "Escolher uma investigação para partilhar →",
     cadaHref: "/pt/#cada",
-    gisHref: "/pt/#gis-map"
+    gisHref: "/pt/#gis-map",
+    legalTitle: "Transparência legal, fiscal e privacidade",
+    legalText: "Todas as investigações e ferramentas permanecem 100% gratuitas, sem assinaturas nem contrapartidas. O apoio é um gesto voluntário e pontual pela nossa independência editorial. A L'OCHJU não é um partido político (art. L. 52-8 do Código Eleitoral francês) nem emite recibos dedutíveis nos impostos. Não recolhemos nomes, dados bancários nem cookies publicitários (análise anónima sem cookies via GoatCounter)."
   },
   ru: {
-    trustTitle: "ЗАЩИЩЕННЫЙ ШЛЮЗ ГРАЖДАНСКОЙ ПОДДЕРЖКИ",
-    trustSub: "Обычная оплата картой для вас · Анонимное зачисление на сейф Cake Wallet",
+    whyTitle: "Простыми словами: почему здесь нет обычного сбора пожертвований (PayPal и др.)?",
+    why1Badge: "1 · ДЛЯ ВАШЕЙ КОНФИДЕНЦИАЛЬНОСТИ",
+    why1Title: "Название «L'OCHJU» никогда не появится в вашей банковской выписке",
+    why1Text: "Выписки часто передают в банки, арендодателям или бухгалтерам. Такой способ защищает тайну ваших интересов и гражданской позиции.",
+    why2Badge: "2 · ДЛЯ ЗАЩИТЫ РАССЛЕДОВАНИЙ",
+    why2Title: "Никто не сможет заморозить средства одним нажатием кнопки",
+    why2Text: "Обычный счёт или краудфандинг могут заблокировать после скоординированных жалоб — как наш аккаунт Facebook 24 октября 2026 года.",
+    trustTitle: "3 ПРОСТЫХ СПОСОБА ПОДДЕРЖАТЬ L'OCHJU (ВЫБЕРИТЕ УДОБНЫЙ)",
+    trustSub: "Выбирайте свободно: бесплатно (0 €), картой (MoonPay) или через криптоприложение",
     trustBadge: "СТАНДАРТ ISO/IEC 27037",
-    v1Badge: "ПУТЬ 1 · ПРОСТО И БЫСТРО",
-    v1Methods: "БАНКОВСКАЯ КАРТА · APPLE PAY · ПЕРЕВОД",
-    v1NoCrypto: "КРИПТОАККАУНТ НЕ ТРЕБУЕТСЯ",
-    v1TitleA: "Хотите поддержать банковской картой?",
-    v1TitleB: "Система сделает всё остальное.",
-    v1Desc: "Чтобы гарантировать нашу полную независимость без лишних сложностей, мы используем лицензированные прямые шлюзы. Вы оплачиваете картой или Apple Pay, а шлюз автоматически зачисляет вклад в цифровой сейф Cake Wallet.",
-    v1Feat1: "Свободная сумма (от 10 €)",
-    v1Feat2: "Защита 3D Secure",
-    v1Feat3: "Нейтральная запись в выписке",
-    v1Feat4: "Никаких регулярных списаний",
-    v1Gateway: "ВЫБЕРИТЕ ПЛАТЕЖНЫЙ ШЛЮЗ",
-    v1BtnMoonpay: "ОПЛАТИТЬ КАРТОЙ / APPLE PAY",
-    v1BtnDfx: "DFX SWISS (КАРТА И SEPA БЕЗ KYC)",
-    v1Preconfig: "Преднастроенный адрес Cake Wallet:",
-    v2Over: "ПУТЬ 2 · ПРЯМОЙ ПЕРЕВОД (CAKE WALLET И СУВЕРЕННЫЕ ПРОТОКОЛЫ)",
-    v2Title: "У вас уже есть криптокошелек?",
-    v2Privacy: "Абсолютная криптографическая приватность",
+    v1Badge: "ВАРИАНТ 2 · БАНКОВСКОЙ КАРТОЙ ИЛИ APPLE PAY",
+    v1Methods: "БАНКОВСКАЯ КАРТА · APPLE PAY",
+    v1NoCrypto: "КРИПТОВАЛЮТА НЕ ТРЕБУЕТСЯ",
+    v1TitleA: "Хотите поддержать просто банковской картой?",
+    v1TitleB: "Вот как это работает за 3 шага.",
+    v1Desc: "Мы используем лицензированный европейский сервис MoonPay. Вы платите картой или Apple Pay, а MoonPay переводит вклад на наш защищённый кошелёк (адрес уже подставлен автоматически).",
+    v1Step1: "1. Нажмите золотую кнопку: MoonPay покажет пример суммы (напр. 300 €) — измените её на любую удобную.",
+    v1Step2: "2. При первом использовании MoonPay попросит email и документ (обязательное требование ЕС против мошенничества).",
+    v1Step3: "3. Оплатите картой или Apple Pay: в выписке будет только «MoonPay», никогда «L'OCHJU», и без подписок.",
+    v1Gateway: "ПРЯМОЙ ПЕРЕХОД В MOONPAY (АДРЕС УЖЕ ЗАПОЛНЕН)",
+    v1BtnMoonpay: "ПОДДЕРЖАТЬ КАРТОЙ / APPLE PAY (MOONPAY)",
+    v1KycNote: "Важно знать: MoonPay требует вход (email, Apple или Google) и применяет свои минимальные суммы и комиссии. Для вклада без аккаунта и документов используйте Вариант 3.",
+    v1Preconfig: "Официальный адрес Bitcoin L'OCHJU уже подставлен в ссылку:",
+    v2Over: "ВАРИАНТ 3 · У ВАС ЕСТЬ КРИПТОКОШЕЛЁК (ИЛИ НУЖНА ПОЛНАЯ АНОНИМНОСТЬ)",
+    v2Title: "Прямой перевод с телефона или компьютера",
+    v2Privacy: "Без регистрации на нашем сайте",
+    v2Helper: "Что выбрать? Новичкам / обычные приложения → Bitcoin · Полная анонимность → Monero · Продвинутым Web3 → USDC (Polygon).",
+    guideToggle: "Впервые пользуетесь крипто? Пошаговая инструкция за 3 минуты",
+    guideStep1Title: "Шаг 1 · Купите любую сумму",
+    guideStep1Text: "В любом европейском криптоприложении (Coinbase, Kraken, Binance…) купите удобную сумму в Bitcoin (проще всего для первого раза).",
+    guideStep2Title: "Шаг 2 · Отправьте на наш адрес ниже",
+    guideStep2Text: "На компьютере отсканируйте QR-код камерой приложения. На телефоне нажмите «Копировать адрес» и вставьте его в поле «Отправить».",
+    guideStep3Title: "Шаг 3 · Сверьте начало и конец (как номер счёта)",
+    guideStep3Text: "Перед подтверждением убедитесь, что первые 6 и последние 6 символов в приложении совпадают с подсказкой под адресом.",
     xmrBadge: "ПОЛНАЯ АНОНИМНОСТЬ",
-    xmrTabDesc: "Полное математическое шифрование. Ни отправитель, ни получатель, ни сумма не видны в блокчейне.",
-    btcBadge: "УНИВЕРСАЛЬНЫЙ",
-    btcTabDesc: "Стандарт цифрового золота. Прямое зачисление в наш сейф Cake Wallet.",
-    xmrScan: "Сканируйте через Cake Wallet или ваше приложение Monero",
+    xmrTabDesc: "Идеально в Monero: ни отправитель, ни получатель, ни сумма не видны в сети.",
+    btcBadge: "ПРОЩЕ ВСЕГО",
+    btcTabDesc: "Рекомендуется большинству пользователей: работает везде без сложных настроек.",
+    usdcBadge: "ДЛЯ ПРОДВИНУТЫХ",
+    usdcTabDesc: "Только если уже есть Web3-кошелёк в сети Polygon (нужно немного POL для комиссии).",
+    xmrScan: "Отсканируйте камерой приложения Monero",
     xmrNet: "ОСНОВНАЯ СЕТЬ MONERO",
-    xmrPanelTitle: "Мировой стандарт защиты источников",
-    xmrPanelDesc: "Monero — эталонный протокол для журналистов-расследователей. Если вы со смартфона с Cake Wallet, нажмите ниже:",
-    xmrAddrLabel: "Публичный адрес Monero L'OCHJU:",
+    xmrPanelTitle: "Максимальная приватность (Monero)",
+    xmrPanelDesc: "Monero автоматически скрывает суммы и адреса. Перевод необратим — проверьте первые 6 и последние 6 символов перед отправкой.",
+    xmrAddrLabel: "Официальный адрес Monero L'OCHJU:",
     xmrCopy: "СКОПИРОВАТЬ АДРЕС MONERO",
-    cakeOpen: "ОТКРЫТЬ В CAKE WALLET",
-    btcScan: "Сканируйте через Cake Wallet или ваш кошелек Bitcoin",
-    btcNet: "СЕТЬ BITCOIN (ON-CHAIN)",
-    btcPanelTitle: "Прямое пополнение нашего сейфа Bitcoin",
-    btcPanelDesc: "Нативный адрес SegWit (bech32) с пониженной комиссией сети.",
+    walletOpen: "ОТКРЫТЬ В МОЁМ ПРИЛОЖЕНИИ",
+    btcScan: "Отсканируйте камерой приложения Bitcoin",
+    btcNet: "ОБЫЧНАЯ СЕТЬ BITCOIN (НЕ LIGHTNING)",
+    btcPanelTitle: "Самый простой прямой перевод (Bitcoin)",
+    btcPanelDesc: "Выберите обычную сеть «Bitcoin» (адрес начинается на «bc1q», не Lightning). Проверьте начало и конец адреса перед отправкой.",
     btcAddrLabel: "Официальный адрес Bitcoin L'OCHJU:",
     btcCopy: "СКОПИРОВАТЬ АДРЕС BITCOIN",
-    copied: "✓ СКОПИРОВАНО В БУФЕР ОБМЕНА!",
-    v3Title: "ПУТЬ 3 · ГРАЖДАНСКОЕ УЧАСТИЕ БЕЗ ДЕНЕГ (0 €)",
+    usdcScan: "Отсканируйте Web3-кошельком в сети Polygon",
+    usdcNet: "ТОЛЬКО СЕТЬ POLYGON POS",
+    usdcPanelTitle: "Для Web3-кошельков (USDC в Polygon)",
+    usdcPanelDesc: "Внимание: выбирайте только сеть «Polygon PoS» (иная сеть приведёт к потере средств). Нужно ~0,02 € в POL для комиссии.",
+    usdcAddrLabel: "Официальный адрес USDC (Polygon PoS) L'OCHJU:",
+    usdcCopy: "СКОПИРОВАТЬ АДРЕС POLYGON",
+    checkLabel: "Проверьте как IBAN (первые 6 / последние 6 символов):",
+    copied: "✓ АДРЕС СКОПИРОВАН!",
+    copyError: "КОПИРОВАНИЕ ЗАБЛОКИРОВАНО — ВЫДЕЛИТЕ ВРУЧНУЮ",
+    v3Title: "ВАРИАНТ 1 · ПОМОЧЬ БЕЗ ДЕНЕГ (0 € — ЧАСТО САМОЕ ВАЖНОЕ)",
     v3Sub: "Распространение правды дороже золота",
-    v3Card1Title: "Распечатать Меморандум",
-    v3Card1Desc: "Скачайте досье об инверсии долга и распространите его на местах.",
-    v3Card2Title: "Юридический запрос о доступе",
-    v3Card2Desc: "Потребуйте от мэрии публикации скрытых контрактов в 3 клика.",
-    v3Card3Title: "Мониторинг кадастра (ГИС 360)",
-    v3Card3Desc: "Проверяйте сделки с недвижимостью и горнодобывающие участки в 360 коммунах.",
-    memoHref: "/ru/#memorandum",
+    v3Card1Title: "Поделиться сайтом и расследованиями",
+    v3Card1Desc: "Отправьте ссылку на сайт (fsucieta.github.io) и 11 расследований 3 знакомым в мессенджере, SMS или соцсетях.",
+    v3Card2Title: "Запросить скрытые документы",
+    v3Card2Desc: "Власти скрывают контракты? Сформируйте бесплатный юридический запрос за 10 секунд.",
+    v3Card3Title: "Проверить свою коммуну (Карта 360)",
+    v3Card3Desc: "Изучите налоги, сделки с землёй и горные участки по всем 360 коммунам.",
+    memoHref: "/ru/#enquetes",
+    shareCopyBtn: "СКОПИРОВАТЬ ССЫЛКУ НА САЙТ",
+    shareCopiedMsg: "✓ ССЫЛКА СКОПИРОВАНА!",
+    shareWaBtn: "ПОДЕЛИТЬСЯ В WHATSAPP",
+    shareWaText: "Независимые гражданские расследования L'OCHJU (бесплатный открытый доступ): https://fsucieta.github.io/ru/",
+    shareBrowseBtn: "Выбрать расследование для репоста →",
     cadaHref: "/ru/#cada",
-    gisHref: "/ru/#gis-map"
+    gisHref: "/ru/#gis-map",
+    legalTitle: "Правовая, налоговая информация и конфиденциальность",
+    legalText: "Все расследования и инструменты на 100% бесплатны, без подписок. Взнос является добровольным и разовым. L'OCHJU не политическая партия (ст. L. 52-8 Избирательного кодекса Франции) и не выдаёт налоговых вычетов. Мы не собираем имена, банковские данные и рекламные cookies (аналитика без cookies через GoatCounter)."
   },
   zh: {
-    trustTitle: "安全公民支持通道",
-    trustSub: "常规银行卡支付 · Cake Wallet 匿名加密金库直收",
+    whyTitle: "通俗说明：为什么这里不放普通的众筹或 PayPal 按钮？",
+    why1Badge: "1 · 保护您的个人隐私",
+    why1Title: "您的银行账单上永远不会出现“L'OCHJU”字样",
+    why1Text: "在熟人社会中，银行流水常需提交给房东、银行或会计。通过这种方式，您的阅读兴趣与公民立场不会留在银行记录中。",
+    why2Badge: "2 · 保护调查不被断流",
+    why2Title: "没有任何平台能一键冻结我们的资金",
+    why2Text: "传统众筹或银行账户一旦遭遇恶意集中举报，随时可能被冻结——就像 2026 年 10 月 24 日我们的 Facebook 账号被突然停封一样。",
+    trustTitle: "支持 L'OCHJU 的 3 种简单方式（按习惯自由选择）",
+    trustSub: "自由选择：零成本转发分享、银行卡 (MoonPay) 或加密钱包转账",
     trustBadge: "ISO/IEC 27037 司法标准",
-    v1Badge: "方式 1 · 快捷支持",
-    v1Methods: "银行卡 · APPLE PAY · 银行转账",
-    v1NoCrypto: "无需加密货币账户",
-    v1TitleA: "想通过银行卡支持我们？",
-    v1TitleB: "系统自动完成其余步骤。",
-    v1Desc: "为在不增加操作门槛的前提下确保编辑完全独立，我们采用持牌直接支付网关。您只需使用银行卡或 Apple Pay 支付，网关会自动将款项存入研究小组的 Cake Wallet 金库。",
-    v1Feat1: "金额完全自由（10 欧元起）",
-    v1Feat2: "3D Secure 安全验证",
-    v1Feat3: "账单中性商户名称",
-    v1Feat4: "无任何定期自动扣款",
-    v1Gateway: "选择您的支付网关",
-    v1BtnMoonpay: "使用银行卡 / APPLE PAY 支付",
-    v1BtnDfx: "DFX SWISS（免 KYC 银行卡 / SEPA）",
-    v1Preconfig: "预配置 Cake Wallet 地址：",
-    v2Over: "方式 2 · 直接转账（CAKE WALLET 与主权加密协议）",
-    v2Title: "已经拥有加密钱包？",
-    v2Privacy: "绝对密码学隐私保护",
+    v1Badge: "方式 2 · 银行卡或 APPLE PAY",
+    v1Methods: "银行卡 · APPLE PAY",
+    v1NoCrypto: "无需提前拥有加密货币",
+    v1TitleA: "想直接用银行卡支持吗？",
+    v1TitleB: "只需简单 3 步即可完成。",
+    v1Desc: "我们使用受欧洲监管的兑换通道 MoonPay。您用银行卡或 Apple Pay 付款后，MoonPay 会自动兑换并直接转入 L'OCHJU 的安全金库（接收地址已为您预先填好）。",
+    v1Step1: "1. 点击右侧金色按钮：MoonPay 会显示一个默认示例金额（如 300 欧元），您可以自由修改为任意金额。",
+    v1Step2: "2. 首次使用时，MoonPay 会要求填写邮箱并验证身份证件（欧洲反欺诈法规要求）。",
+    v1Step3: "3. 使用银行卡或 Apple Pay 支付：账单仅显示“MoonPay”，绝不出现“L'OCHJU”，且无任何定期扣款。",
+    v1Gateway: "MOONPAY 快捷通道（已预填接收地址）",
+    v1BtnMoonpay: "使用银行卡 / APPLE PAY 支持 (MOONPAY)",
+    v1KycNote: "点击前须知：MoonPay 需要登录（邮箱、Apple 或 Google）并适用其最低限额与手续费。如不希望注册或实名验证，请直接选择下方“方式 3”。",
+    v1Preconfig: "链接中已自动填入 L'OCHJU 官方比特币地址：",
+    v2Over: "方式 3 · 您已有加密钱包（或希望完全匿名捐赠）",
+    v2Title: "直接从手机或电脑转账",
+    v2Privacy: "无需在本站注册任何信息",
+    v2Helper: "选哪个？新手或常见钱包 → 比特币 (Bitcoin) · 最高匿名性 → 门罗币 (Monero) · Web3 进阶用户 → USDC (Polygon)。",
+    guideToggle: "第一次使用加密货币？点此查看 3 分钟新手图文步骤",
+    guideStep1Title: "第 1 步 · 购买任意金额",
+    guideStep1Text: "在合规加密应用（如 Coinbase、Kraken、Binance 等）中购买任意金额的比特币（新手最容易上手）。",
+    guideStep2Title: "第 2 步 · 转账至下方官方地址",
+    guideStep2Text: "在电脑上可用手机应用扫描二维码；在手机上点击“复制地址”，再粘贴到应用的“发送/转账”栏即可。",
+    guideStep3Title: "第 3 步 · 像核对银行卡号一样核对首尾字符",
+    guideStep3Text: "确认发送前，请核对钱包里显示的地址前 6 位与后 6 位是否与下方提示完全一致。",
     xmrBadge: "完全匿名",
-    xmrTabDesc: "全程数学加密。发送方、接收方及金额均不会在链上公开可见。",
-    btcBadge: "全球通用",
-    btcTabDesc: "数字黄金标准。直接存入我们的 Cake Wallet 金库。",
-    xmrScan: "使用 Cake Wallet 或 Monero 应用扫码",
+    xmrTabDesc: "适合 Monero 用户：发送方、接收方与金额在链上完全加密不可见。",
+    btcBadge: "最简单通用",
+    btcTabDesc: "推荐大多数人使用：几乎所有主流应用都支持，无需复杂设置。",
+    usdcBadge: "进阶 WEB3",
+    usdcTabDesc: "仅限已配置 Polygon 网络的 Web3 钱包（需少量 POL 作为手续费）。",
+    xmrScan: "请使用 Monero 手机应用扫描此二维码",
     xmrNet: "MONERO 主网",
-    xmrPanelTitle: "全球调查记者信源保护黄金标准",
-    xmrPanelDesc: "Monero 是调查记者与吹哨人的首选隐私协议。如您在手机安装了 Cake Wallet，可直接点击下方打开：",
-    xmrAddrLabel: "L'OCHJU 公开 Monero 地址：",
+    xmrPanelTitle: "最高隐私保护 (Monero)",
+    xmrPanelDesc: "Monero 自动加密链上金额与地址。由于转账不可撤销，确认前请核对前 6 位与后 6 位字符。",
+    xmrAddrLabel: "L'OCHJU 官方 Monero 地址：",
     xmrCopy: "复制 MONERO 地址",
-    cakeOpen: "在 CAKE WALLET 中打开",
-    btcScan: "使用 Cake Wallet 或比特币钱包扫码",
-    btcNet: "BITCOIN 网络 (ON-CHAIN)",
-    btcPanelTitle: "直接存入我们的比特币金库",
-    btcPanelDesc: "原生 SegWit (bech32) 地址，提供更低的转账手续费。",
+    walletOpen: "在我的加密应用中打开",
+    btcScan: "请使用比特币钱包扫描此二维码",
+    btcNet: "标准 BITCOIN 网络（勿选闪电网络）",
+    btcPanelTitle: "最简单的直接转账 (Bitcoin)",
+    btcPanelDesc: "请在应用中选择标准“Bitcoin”网络（bc1q 开头，切勿使用闪电网络）。发送前请核对首尾字符。",
     btcAddrLabel: "L'OCHJU 官方比特币地址：",
     btcCopy: "复制比特币地址",
-    copied: "✓ 已复制到剪贴板！",
-    v3Title: "方式 3 · 零成本公民行动 (0 €)",
+    usdcScan: "请使用已切换至 Polygon 的 Web3 钱包扫码",
+    usdcNet: "仅限 POLYGON POS 网络",
+    usdcPanelTitle: "Web3 钱包专用 (Polygon USDC)",
+    usdcPanelDesc: "注意：必须选择“Polygon PoS”网络（选错网络将导致资产永久丢失）。钱包需保留约 0.02 欧元等值的 POL 支付网络费。",
+    usdcAddrLabel: "L'OCHJU 官方 USDC (Polygon PoS) 地址：",
+    usdcCopy: "复制 POLYGON 地址",
+    checkLabel: "像核对银行账号一样核对首尾（前 6 位 / 后 6 位）：",
+    copied: "✓ 地址已复制！",
+    copyError: "复制受限 — 请手动选中复制",
+    v3Title: "方式 1 · 不花 1 欧元也能有力支持（往往最重要）",
     v3Sub: "传播真相胜过黄金",
-    v3Card1Title: "打印主权备忘录",
-    v3Card1Desc: "下载《债务反转》完整档案并在您的社区传播。",
-    v3Card2Title: "一键生成信息公开申请",
-    v3Card2Desc: "三步依法要求市政当局公布隐藏合同与账目。",
-    v3Card3Title: "监控土地地籍 (GIS 360)",
-    v3Card3Desc: "核查全岛 360 个市镇的不动产交易与矿产勘查边界。",
-    memoHref: "/zh/#memorandum",
+    v3Card1Title: "分享网站与全部调查报告",
+    v3Card1Desc: "通过微信、WhatsApp、短信或社交平台把官网 (fsucieta.github.io) 与 11 项调查发给 3 位亲友，打破限流。",
+    v3Card2Title: "一键申请政务公开 (CADA)",
+    v3Card2Desc: "发现市政隐藏合同？10 秒免费生成合法信息公开申请书。",
+    v3Card3Title: "核查您所在市镇 (360 地图)",
+    v3Card3Desc: "一键查看科西嘉 360 个市镇的税收、土地交易与矿区数据。",
+    memoHref: "/zh/#enquetes",
+    shareCopyBtn: "复制网站链接 (fsucieta.github.io)",
+    shareCopiedMsg: "✓ 网站链接已复制！",
+    shareWaBtn: "通过 WHATSAPP 分享网站",
+    shareWaText: "欢迎查阅 L'OCHJU 独立公民调查与开放数据报告（全免费开放）：https://fsucieta.github.io/zh/",
+    shareBrowseBtn: "选择一篇调查进行分享 →",
     cadaHref: "/zh/#cada",
-    gisHref: "/zh/#gis-map"
+    gisHref: "/zh/#gis-map",
+    legalTitle: "法律、税务及隐私声明",
+    legalText: "本站所有调查与工具永久 100% 免费开放，无付费墙或订阅。任何支持均为自愿单次捐助。L'OCHJU 并非政党（法国选举法 L. 52-8 条），亦不开具抵税发票。本站不收集姓名、银行资料或广告 Cookie（采用无 Cookie 的 GoatCounter 统计）。"
   },
   ja: {
-    trustTitle: "安全な市民支援ゲートウェイ",
-    trustSub: "通常のカード決済 · Cake Wallet 匿名金庫で安全に受領",
+    whyTitle: "わかりやすく言うと：なぜ一般的な募金ボタン（PayPal 等）がないのですか？",
+    why1Badge: "1 · あなたのプライバシー保護",
+    why1Title: "銀行明細に「L'OCHJU」の文字が一切残りません",
+    why1Text: "地域社会では住宅ローンや賃貸契約などで銀行明細を提出する機会が少なくありません。この仕組みにより、あなたの関心や支援の秘密を守ります。",
+    why2Badge: "2 · 調査報道の資金凍結を防ぐため",
+    why2Title: "ワンクリックで資金を凍結される心配がありません",
+    why2Text: "一般的な募金サイトや銀行口座は組織的な通報で突然凍結される恐れがあります（2026年10月24日に当団体の Facebook が停止されたのと同様です）。",
+    trustTitle: "L'OCHJU を支援する 3 つの簡単な方法",
+    trustSub: "0円の拡散行動・カード決済 (MoonPay)・暗号資産アプリから自由にお選びいただけます",
     trustBadge: "ISO/IEC 27037 準拠",
-    v1Badge: "方法 1 · シンプル＆即時",
-    v1Methods: "クレジットカード · APPLE PAY · 銀行振込",
-    v1NoCrypto: "暗号資産口座は不要",
-    v1TitleA: "クレジットカードでのご支援ですか？",
-    v1TitleB: "残りの処理はシステムにお任せ。",
-    v1Desc: "手間をかけずに編集の完全な独立性を保つため、認可されたダイレクト決済ゲートウェイを利用しています。カードまたは Apple Pay でお支払いいただくと、自動的に調査チームの Cake Wallet 金庫へ入金されます。",
-    v1Feat1: "金額は完全に自由（10ユーロから）",
-    v1Feat2: "3Dセキュア認証対応",
-    v1Feat3: "明細に中立的な名称を表記",
-    v1Feat4: "定期課金・自動更新一切なし",
-    v1Gateway: "決済ゲートウェイを選択",
-    v1BtnMoonpay: "カード / APPLE PAY で支払う",
-    v1BtnDfx: "DFX SWISS（KYC不要 カード・SEPA）",
-    v1Preconfig: "事前設定済み Cake Wallet アドレス：",
-    v2Over: "方法 2 · 直接送金（CAKE WALLET・主権プロトコル）",
-    v2Title: "すでに暗号資産ウォレットをお持ちですか？",
-    v2Privacy: "絶対的な暗号プライバシー保護",
+    v1Badge: "方法 2 · クレジットカード / APPLE PAY",
+    v1Methods: "クレジットカード · APPLE PAY",
+    v1NoCrypto: "暗号資産をお持ちでなくても可能",
+    v1TitleA: "クレジットカードで手軽に支援したいですか？",
+    v1TitleB: "わずか 3 ステップで完了します。",
+    v1Desc: "欧州認可の両替サービス MoonPay を利用します。カードや Apple Pay でお支払いいただくと、MoonPay が自動的に L'OCHJU の安全金庫へ送金します（送金先アドレスは入力済みです）。",
+    v1Step1: "1. 右の金色ボタンを押すと金額例（例：300€）が表示されますので、ご希望の金額に自由に変更してください。",
+    v1Step2: "2. 初回のみ、メールアドレスと本人確認書類の提示が求められます（欧州の不正防止法に基づく手続きです）。",
+    v1Step3: "3. カードまたは Apple Pay で決済：明細には「MoonPay」とのみ記載され、「L'OCHJU」は出ません。定期課金もありません。",
+    v1Gateway: "MOONPAY 決済へ（送金先設定済み）",
+    v1BtnMoonpay: "カード / APPLE PAY で支援 (MOONPAY)",
+    v1KycNote: "ご注意：MoonPay ではログイン（メール・Apple・Google）および最低金額・手数料が適用されます。登録や本人確認なしで支援したい場合は下の「方法 3」をご利用ください。",
+    v1Preconfig: "リンクに設定済みの公式 Bitcoin アドレス：",
+    v2Over: "方法 3 · 暗号資産アプリをお持ちの方（または完全匿名をご希望の方）",
+    v2Title: "スマホやパソコンから直接送金する",
+    v2Privacy: "当サイトでの登録は一切不要",
+    v2Helper: "どれを選ぶべき？ 初心者・一般アプリ → Bitcoin · 最高の匿名性 → Monero · Web3 上級者 → USDC (Polygon)。",
+    guideToggle: "暗号資産が初めての方へ：3分でわかる簡単ガイドを見る",
+    guideStep1Title: "ステップ 1 · お好きな金額を購入",
+    guideStep1Text: "認可済みの暗号資産アプリ（Coinbase、Kraken、Binance など）で、ご希望額の Bitcoin を購入します（最初は一番簡単です）。",
+    guideStep2Title: "ステップ 2 · 下の公式アドレスへ送金",
+    guideStep2Text: "PC の場合はスマホアプリで QR コードを読み取ります。スマホの場合は「コピー」を押してアプリの「送金先」に貼り付けてください。",
+    guideStep3Title: "ステップ 3 · 口座番号のように先頭と末尾を確認",
+    guideStep3Text: "確定する前に、アプリに表示されたアドレスの先頭6文字と末尾6文字が下の表記と一致しているか確認してください。",
     xmrBadge: "完全匿名",
-    xmrTabDesc: "完全な数学的暗号化により、送信元・送信先・金額はいずれもチェーン上で秘匿されます。",
-    btcBadge: "ユニバーサル",
-    btcTabDesc: "デジタルゴールドの標準規格。Cake Wallet 金庫へ直接預け入れ。",
-    xmrScan: "Cake Wallet または Monero アプリでスキャン",
+    xmrTabDesc: "Monero 利用者に最適：送信元・送信先・金額がチェーン上で完全に秘匿されます。",
+    btcBadge: "一番簡単",
+    btcTabDesc: "多くの方におすすめ：ほとんどのアプリで使え、複雑な設定は不要です。",
+    usdcBadge: "上級者向け",
+    usdcTabDesc: "Polygon 対応の Web3 ウォレットをお持ちの方向け（ガス代用に少額の POL が必要）。",
+    xmrScan: "Monero アプリでこちらの四角を読み取ってください",
     xmrNet: "MONERO メインネット",
-    xmrPanelTitle: "情報源保護の世界標準プロトコル",
-    xmrPanelDesc: "Monero は調査報道記者が選ぶ最高水準のプライバシー通貨です。Cake Wallet をお使いの場合は下から直接起動できます：",
-    xmrAddrLabel: "L'OCHJU 公開 Monero アドレス：",
+    xmrPanelTitle: "最高水準の匿名性 (Monero)",
+    xmrPanelDesc: "Monero は金額とアドレスを自動で暗号化します。送金は取り消せないため、確定前に先頭6文字と末尾6文字をご確認ください。",
+    xmrAddrLabel: "L'OCHJU 公式 Monero アドレス：",
     xmrCopy: "MONERO アドレスをコピー",
-    cakeOpen: "CAKE WALLET で開く",
-    btcScan: "Cake Wallet または Bitcoin ウォレットでスキャン",
-    btcNet: "BITCOIN ネットワーク (ON-CHAIN)",
-    btcPanelTitle: "Bitcoin 金庫への直接送金",
-    btcPanelDesc: "送金手数料を抑えたネイティブ SegWit (bech32) アドレス。",
+    walletOpen: "対応アプリで開く",
+    btcScan: "Bitcoin アプリでこちらの四角を読み取ってください",
+    btcNet: "標準 BITCOIN ネットワーク（Lightning 不可）",
+    btcPanelTitle: "最も手軽な直接送金 (Bitcoin)",
+    btcPanelDesc: "アプリで標準の「Bitcoin」ネットワーク（bc1q で始まるアドレス、Lightning は不可）を選び、先頭と末尾を確認して送金してください。",
     btcAddrLabel: "L'OCHJU 公式 Bitcoin アドレス：",
     btcCopy: "BITCOIN アドレスをコピー",
-    copied: "✓ クリップボードにコピーしました！",
-    v3Title: "方法 3 · 資金不要の市民アクション (0 €)",
+    usdcScan: "Polygon 設定済みの Web3 ウォレットで読み取り",
+    usdcNet: "POLYGON POS ネットワーク専用",
+    usdcPanelTitle: "Web3 ウォレット用 (Polygon USDC)",
+    usdcPanelDesc: "注意：必ず「Polygon PoS」を選択してください（他のネットワークでは資産が失われます）。手数料として約 0.02€ 分の POL が必要です。",
+    usdcAddrLabel: "L'OCHJU 公式 USDC (Polygon PoS) アドレス：",
+    usdcCopy: "POLYGON アドレスをコピー",
+    checkLabel: "改ざん確認（先頭6文字 / 末尾6文字）：",
+    copied: "✓ コピーしました！",
+    copyError: "コピー制限 — 手動で選択してください",
+    v3Title: "方法 1 · お金を使わずに支援する (0 € · 最も効果的な協力)",
     v3Sub: "事実の共有は黄金に勝る",
-    v3Card1Title: "主権覚書を印刷する",
-    v3Card1Desc: "『負債の逆転』ファイルをダウンロードして地域に広める。",
-    v3Card2Title: "情報公開請求書を自動生成",
-    v3Card2Desc: "3クリックで自治体に非公開契約と会計の開示を法的に請求。",
-    v3Card3Title: "土地台帳を監視 (GIS 360)",
-    v3Card3Desc: "全360自治体の不動産取引および鉱区境界を検証。",
-    memoHref: "/ja/#memorandum",
+    v3Card1Title: "サイトと調査記事を共有する",
+    v3Card1Desc: "サイト (fsucieta.github.io) と11件の封印調査を LINE・WhatsApp・SMS・SNS で身近な3人に共有できます。",
+    v3Card2Title: "情報公開請求を作成 (CADA)",
+    v3Card2Desc: "非公開の契約や予算を、10 秒で法的請求書として自動生成できます。",
+    v3Card3Title: "地域の土地台帳を確認 (360 マップ)",
+    v3Card3Desc: "全 360 自治体の税収・不動産取引・鉱区データをワンクリックで確認できます。",
+    memoHref: "/ja/#enquetes",
+    shareCopyBtn: "サイトURLをコピー (fsucieta.github.io)",
+    shareCopiedMsg: "✓ サイトURLをコピーしました！",
+    shareWaBtn: "WHATSAPP でサイトを共有",
+    shareWaText: "独立市民調査メディア L'OCHJU（全調査記録を無料公開中）：https://fsucieta.github.io/ja/",
+    shareBrowseBtn: "共有する調査記事を選ぶ →",
     cadaHref: "/ja/#cada",
-    gisHref: "/ja/#gis-map"
+    gisHref: "/ja/#gis-map",
+    legalTitle: "法務・税務・プライバシーに関する明記",
+    legalText: "すべての調査報告とツールは 100% 無料公開であり、見返りや定期課金はありません。ご支援は編集独立のための任意の単発寄付です。L'OCHJU は政党（仏選挙法 L. 52-8 条）や寄付金控除対象団体ではないため税制優遇はありません。氏名・銀行情報・広告 Cookie は一切取得しません（Cookie 不使用の GoatCounter のみ利用）。"
   }
 };
 
 const t = i18n[currentLang as keyof typeof i18n] || i18n.fr;
+const siteShareUrl = currentLang === 'fr' ? 'https://fsucieta.github.io/' : `https://fsucieta.github.io/${currentLang}/`;
+const whatsappShareHref = `https://wa.me/?text=${encodeURIComponent(t.shareWaText)}`;
+
+const walletsUi = [
+  {
+    id: 'xmr' as const,
+    tabTitle: 'Monero (XMR)',
+    icon: '🛡️',
+    badge: t.xmrBadge,
+    tabDesc: t.xmrTabDesc,
+    scan: t.xmrScan,
+    net: t.xmrNet,
+    panelTitle: t.xmrPanelTitle,
+    panelDesc: t.xmrPanelDesc,
+    addrLabel: t.xmrAddrLabel,
+    copyLabel: t.xmrCopy,
+    address: XMR_WALLET.address,
+    prefix: XMR_WALLET.prefixCheck,
+    suffix: XMR_WALLET.suffixCheck,
+    qrSvg: qrXmr,
+    uriHref: `monero:${XMR_WALLET.address}`,
+    tabActiveClass: 'bg-cyan-500/15 border-cyan-400 text-white',
+    tabTextClass: 'text-cyan-300',
+    badgeActiveClass: 'bg-cyan-500/20 text-cyan-300 border-cyan-400/30',
+    panelBorderClass: 'border-cyan-500/30',
+    netBadgeClass: 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30',
+    addrTextClass: 'text-cyan-300',
+    copyBtnClass: 'bg-cyan-400 hover:bg-cyan-300 text-slate-950',
+    uriBtnClass: 'bg-black border border-cyan-400/60 hover:border-cyan-400 text-cyan-300',
+  },
+  {
+    id: 'btc' as const,
+    tabTitle: 'Bitcoin (BTC)',
+    icon: '₿',
+    badge: t.btcBadge,
+    tabDesc: t.btcTabDesc,
+    scan: t.btcScan,
+    net: t.btcNet,
+    panelTitle: t.btcPanelTitle,
+    panelDesc: t.btcPanelDesc,
+    addrLabel: t.btcAddrLabel,
+    copyLabel: t.btcCopy,
+    address: BTC_WALLET.address,
+    prefix: BTC_WALLET.prefixCheck,
+    suffix: BTC_WALLET.suffixCheck,
+    qrSvg: qrBtc,
+    uriHref: `bitcoin:${BTC_WALLET.address}`,
+    tabActiveClass: 'bg-amber-500/15 border-amber-400 text-white',
+    tabTextClass: 'text-amber-300',
+    badgeActiveClass: 'bg-amber-500/20 text-amber-300 border-amber-400/30',
+    panelBorderClass: 'border-amber-500/30',
+    netBadgeClass: 'bg-amber-500/10 text-amber-300 border-amber-500/30',
+    addrTextClass: 'text-amber-300',
+    copyBtnClass: 'bg-amber-400 hover:bg-amber-300 text-slate-950',
+    uriBtnClass: 'bg-black border border-amber-400/60 hover:border-amber-400 text-amber-300',
+  },
+  {
+    id: 'usdc' as const,
+    tabTitle: 'USDC (Polygon)',
+    icon: '◈',
+    badge: t.usdcBadge,
+    tabDesc: t.usdcTabDesc,
+    scan: t.usdcScan,
+    net: t.usdcNet,
+    panelTitle: t.usdcPanelTitle,
+    panelDesc: t.usdcPanelDesc,
+    addrLabel: t.usdcAddrLabel,
+    copyLabel: t.usdcCopy,
+    address: USDC_WALLET.address,
+    prefix: USDC_WALLET.prefixCheck,
+    suffix: USDC_WALLET.suffixCheck,
+    qrSvg: qrUsdc,
+    uriHref: '',
+    tabActiveClass: 'bg-emerald-500/15 border-emerald-400 text-white',
+    tabTextClass: 'text-emerald-300',
+    badgeActiveClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30',
+    panelBorderClass: 'border-emerald-500/30',
+    netBadgeClass: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30',
+    addrTextClass: 'text-emerald-300',
+    copyBtnClass: 'bg-emerald-400 hover:bg-emerald-300 text-slate-950',
+    uriBtnClass: '',
+  },
+];
 ---
 
-<div class="space-y-12" id={`${idPrefix}wrapper`}>
+<div class={isCompact ? 'space-y-6' : 'space-y-10'} id={`${idPrefix}wrapper`} data-sc-root>
 
-  <!-- ================= CARTOUCHE DE CONFIANCE & DOCTRINE ================= -->
-  <div class="p-5 rounded-2xl bg-black/60 border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono-tech text-xs">
-    <div class="flex items-center gap-3">
-      <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
-      <div>
-        <div class="text-white font-bold">{t.trustTitle}</div>
-        <div class="text-[11px] text-slate-400">{t.trustSub}</div>
-      </div>
-    </div>
-    <span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30 text-[10px] font-bold uppercase tracking-wider">
-      {t.trustBadge}
-    </span>
-  </div>
-
-  <!-- ================= VOIE 1 : PAIEMENT PAR CARTE BANCAIRE / APPLE PAY ================= -->
-  <div class="rounded-3xl theme-surface border-2 border-amber-500/50 p-6 sm:p-10 shadow-2xl relative overflow-hidden group">
-    <div class="absolute -right-20 -top-20 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-    <div class="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-white/10">
-      <div class="flex items-center gap-2.5">
-        <span class="px-3.5 py-1 rounded-full bg-amber-500 text-black font-mono-tech text-xs font-black uppercase tracking-wider">
-          {t.v1Badge}
-        </span>
-        <span class="font-mono-tech text-xs font-bold text-white uppercase tracking-widest hidden sm:inline">
-          {t.v1Methods}
+  <!-- ================= PÉDAGOGIE LIMINAIRE : POURQUOI PAS DE CAGNOTTE CLASSIQUE ? ================= -->
+  {!isCompact && (
+    <section class="rounded-3xl bg-black/50 border border-white/10 p-6 sm:p-8 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <h2 class="text-lg sm:text-xl font-press font-bold text-white">
+          💡 {t.whyTitle}
+        </h2>
+        <span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30 text-[10px] font-mono-tech font-bold uppercase tracking-wider shrink-0 w-fit">
+          {t.trustBadge}
         </span>
       </div>
-      <span class="text-xs font-mono-tech text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/30 font-bold">
-        {t.v1NoCrypto}
-      </span>
-    </div>
 
-    <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      
-      <div class="lg:col-span-7 space-y-4">
-        <h3 class="text-2xl sm:text-4xl font-press font-bold text-white leading-tight">
-          {t.v1TitleA} <br/>
-          <span class="text-amber-400">{t.v1TitleB}</span>
-        </h3>
-        <p class="text-slate-300 font-press text-base leading-relaxed">
-          {t.v1Desc}
-        </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 sm:p-5 rounded-2xl bg-black/60 border border-white/10 space-y-2">
+          <div class="font-mono-tech text-[11px] font-bold text-emerald-400 uppercase tracking-wider">
+            {t.why1Badge}
+          </div>
+          <h3 class="font-press text-base font-bold text-white">
+            {t.why1Title}
+          </h3>
+          <p class="font-sans text-xs sm:text-sm text-slate-300 leading-relaxed">
+            {t.why1Text}
+          </p>
+        </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 font-mono-tech text-xs text-slate-300">
-          <div class="p-3 rounded-xl bg-black/40 border border-white/10 flex items-center gap-2.5">
-            <span class="text-emerald-400 text-sm">✓</span>
-            <span>{t.v1Feat1}</span>
+        <div class="p-4 sm:p-5 rounded-2xl bg-black/60 border border-white/10 space-y-2">
+          <div class="font-mono-tech text-[11px] font-bold text-amber-400 uppercase tracking-wider">
+            {t.why2Badge}
           </div>
-          <div class="p-3 rounded-xl bg-black/40 border border-white/10 flex items-center gap-2.5">
-            <span class="text-emerald-400 text-sm">✓</span>
-            <span>{t.v1Feat2}</span>
-          </div>
-          <div class="p-3 rounded-xl bg-black/40 border border-white/10 flex items-center gap-2.5">
-            <span class="text-emerald-400 text-sm">✓</span>
-            <span>{t.v1Feat3}</span>
-          </div>
-          <div class="p-3 rounded-xl bg-black/40 border border-white/10 flex items-center gap-2.5">
-            <span class="text-emerald-400 text-sm">✓</span>
-            <span>{t.v1Feat4}</span>
-          </div>
+          <h3 class="font-press text-base font-bold text-white">
+            {t.why2Title}
+          </h3>
+          <p class="font-sans text-xs sm:text-sm text-slate-300 leading-relaxed">
+            {t.why2Text}
+          </p>
         </div>
       </div>
 
-      <div class="lg:col-span-5 p-6 sm:p-7 rounded-2xl bg-black/70 border border-white/15 space-y-5 text-center shadow-xl">
-        <div class="font-mono-tech text-xs text-amber-400 font-bold uppercase tracking-wider">
-          {t.v1Gateway}
+      <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono-tech text-xs">
+        <div class="text-white font-bold flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+          <span>{t.trustTitle}</span>
         </div>
-
-        <a 
-          href={ONRAMP_MOONPAY}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-black font-mono-tech text-sm font-black uppercase tracking-wider shadow-2xl hover:brightness-110 hover:scale-[1.02] transition duration-200 flex items-center justify-center gap-3 cursor-pointer"
-        >
-          <span>💳</span>
-          <span>{t.v1BtnMoonpay}</span>
-        </a>
-
-        <a 
-          href={ONRAMP_DFX}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="w-full py-3 px-4 rounded-xl bg-black border border-amber-400/60 hover:border-amber-400 text-amber-300 font-mono-tech text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-2"
-        >
-          <span>🇨🇭</span>
-          <span>{t.v1BtnDfx}</span>
-        </a>
-
-        <div class="text-[11px] font-mono-tech text-slate-400 space-y-1 pt-2 border-t border-white/10">
-          <div>{t.v1Preconfig}</div>
-          <div class="text-amber-300 font-bold break-all select-all text-[10px] bg-black/80 p-2 rounded border border-white/10">
-            {BTC_ADDRESS}
-          </div>
+        <div class="text-[11px] text-slate-400 font-sans">
+          {t.trustSub}
         </div>
       </div>
+    </section>
+  )}
 
-    </div>
-  </div>
-
-  <!-- ================= VOIE 2 : AUTO-GARDE DIRECTE ================= -->
-  <div class="rounded-3xl theme-surface border border-white/15 p-6 sm:p-10 shadow-2xl space-y-8">
-    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
-      <div>
-        <div class="font-mono-tech text-xs text-cyan-400 font-bold uppercase tracking-widest mb-1">
-          {t.v2Over}
-        </div>
-        <h3 class="text-2xl font-press font-bold text-white">
-          {t.v2Title}
-        </h3>
-      </div>
-      <span class="text-xs font-mono-tech text-slate-400 bg-black/40 px-3 py-1.5 rounded-lg border border-white/10">
-        {t.v2Privacy}
-      </span>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono-tech text-xs">
-      <button
-        type="button"
-        onclick="switchCryptoTab('xmr')"
-        id="tab_xmr"
-        class="crypto-tab-btn p-5 rounded-2xl border text-left transition duration-200 bg-cyan-500/15 border-cyan-400 text-white shadow-xl cursor-pointer flex flex-col justify-between gap-2"
-      >
-        <div class="flex items-center justify-between">
-          <span class="font-bold text-sm text-cyan-300 flex items-center gap-2">
-            <span>🛡️</span> Monero (XMR)
-          </span>
-          <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] font-bold border border-cyan-400/30">
-            {t.xmrBadge}
-          </span>
-        </div>
-        <p class="text-[11px] text-slate-300 font-press">
-          {t.xmrTabDesc}
-        </p>
-      </button>
-
-      <button
-        type="button"
-        onclick="switchCryptoTab('btc')"
-        id="tab_btc"
-        class="crypto-tab-btn p-5 rounded-2xl border text-left transition duration-200 bg-black/40 border-white/10 text-slate-400 hover:border-white/30 hover:text-white shadow-xl cursor-pointer flex flex-col justify-between gap-2"
-      >
-        <div class="flex items-center justify-between">
-          <span class="font-bold text-sm text-white flex items-center gap-2">
-            <span>₿</span> Bitcoin (BTC)
-          </span>
-          <span class="px-2 py-0.5 rounded bg-white/10 text-slate-300 text-[10px] font-bold border border-white/20">
-            {t.btcBadge}
-          </span>
-        </div>
-        <p class="text-[11px] text-slate-400 font-press">
-          {t.btcTabDesc}
-        </p>
-      </button>
-    </div>
-
-    <!-- Panneau Monero (XMR) -->
-    <div id="panel_xmr" class="crypto-panel p-6 sm:p-8 rounded-2xl bg-black/50 border border-cyan-500/30 space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        
-        <div class="lg:col-span-5 flex flex-col items-center justify-center p-5 bg-black/80 rounded-2xl border border-white/10 space-y-3">
-          <div class="p-3 bg-white rounded-2xl shadow-xl w-full max-w-[210px] overflow-hidden">
-            <div set:html={qrXmr} class="w-full h-auto" />
-          </div>
-          <div class="text-[11px] font-mono-tech text-slate-400 text-center">
-            {t.xmrScan}
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 space-y-5">
-          <div class="space-y-2">
-            <span class="px-2.5 py-1 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 text-[10px] font-mono-tech font-bold uppercase tracking-wider">
-              {t.xmrNet}
-            </span>
-            <h4 class="text-xl font-press font-bold text-white">
-              {t.xmrPanelTitle}
-            </h4>
-            <p class="text-xs sm:text-sm font-press text-slate-300 leading-relaxed">
-              {t.xmrPanelDesc}
-            </p>
-          </div>
-
-          <div class="space-y-2">
-            <label class="block font-mono-tech text-[10px] uppercase text-slate-400 tracking-wider">
-              {t.xmrAddrLabel}
-            </label>
-            <div class="p-3 rounded-xl bg-black/90 border border-white/15 text-cyan-300 font-mono-tech text-xs break-all select-all">
-              {XMR_ADDRESS}
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <button
-              type="button"
-              onclick={`copyText('${XMR_ADDRESS}', 'btn_copy_xmr', ${JSON.stringify(t.copied)})`}
-              id="btn_copy_xmr"
-              class="px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-mono-tech text-xs font-black uppercase tracking-wider transition cursor-pointer flex items-center gap-2"
-            >
-              <span>📋</span>
-              <span id="label_copy_xmr">{t.xmrCopy}</span>
-            </button>
-
-            <a
-              href={`monero:${XMR_ADDRESS}`}
-              class="px-5 py-2.5 rounded-xl bg-black border border-cyan-400/60 hover:border-cyan-400 text-cyan-300 font-mono-tech text-xs font-bold transition flex items-center gap-2"
-            >
-              <span>🍰</span>
-              <span>{t.cakeOpen}</span>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- Panneau Bitcoin (BTC) -->
-    <div id="panel_btc" class="crypto-panel hidden p-6 sm:p-8 rounded-2xl bg-black/50 border border-amber-500/30 space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        
-        <div class="lg:col-span-5 flex flex-col items-center justify-center p-5 bg-black/80 rounded-2xl border border-white/10 space-y-3">
-          <div class="p-3 bg-white rounded-2xl shadow-xl w-full max-w-[210px] overflow-hidden">
-            <div set:html={qrBtc} class="w-full h-auto" />
-          </div>
-          <div class="text-[11px] font-mono-tech text-slate-400 text-center">
-            {t.btcScan}
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 space-y-5">
-          <div class="space-y-2">
-            <span class="px-2.5 py-1 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30 text-[10px] font-mono-tech font-bold uppercase tracking-wider">
-              {t.btcNet}
-            </span>
-            <h4 class="text-xl font-press font-bold text-white">
-              {t.btcPanelTitle}
-            </h4>
-            <p class="text-xs sm:text-sm font-press text-slate-300 leading-relaxed">
-              {t.btcPanelDesc}
-            </p>
-          </div>
-
-          <div class="space-y-2">
-            <label class="block font-mono-tech text-[10px] uppercase text-slate-400 tracking-wider">
-              {t.btcAddrLabel}
-            </label>
-            <div class="p-3 rounded-xl bg-black/90 border border-white/15 text-amber-300 font-mono-tech text-xs break-all select-all">
-              {BTC_ADDRESS}
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <button
-              type="button"
-              onclick={`copyText('${BTC_ADDRESS}', 'btn_copy_btc', ${JSON.stringify(t.copied)})`}
-              id="btn_copy_btc"
-              class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-mono-tech text-xs font-black uppercase tracking-wider transition cursor-pointer flex items-center gap-2"
-            >
-              <span>📋</span>
-              <span id="label_copy_btc">{t.btcCopy}</span>
-            </button>
-
-            <a
-              href={`bitcoin:${BTC_ADDRESS}`}
-              class="px-5 py-2.5 rounded-xl bg-black border border-amber-400/60 hover:border-amber-400 text-amber-300 font-mono-tech text-xs font-bold transition flex items-center gap-2"
-            >
-              <span>🍰</span>
-              <span>{t.cakeOpen}</span>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-  </div>
-
-  <!-- ================= VOIE 3 : SOUTIEN CITOYEN 0 € ================= -->
-  <div class="rounded-3xl bg-black/40 border border-emerald-500/30 p-6 sm:p-8 space-y-6">
+  <!-- ================= CHOIX 1 : SOUTIEN CITOYEN 0 € (EN TÊTE) ================= -->
+  <div
+    id={enableSectionAnchors ? 'voie-citoyenne' : `${idPrefix}voie_citoyenne`}
+    class={`rounded-3xl bg-black/40 border border-emerald-500/30 ${isCompact ? 'p-4 sm:p-6 space-y-4' : 'p-6 sm:p-8 space-y-6'} scroll-mt-28`}
+  >
     <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10">
       <div class="flex items-center gap-2.5 font-mono-tech text-xs text-emerald-400 font-bold uppercase tracking-widest">
         <span>✊</span> {t.v3Title}
@@ -744,90 +864,411 @@ const t = i18n[currentLang as keyof typeof i18n] || i18n.fr;
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono-tech text-xs">
-      <a 
-        href={t.memoHref} 
-        class="p-4 rounded-xl bg-black/60 border border-white/10 hover:border-emerald-400 transition space-y-2 block"
+      <a
+        href={t.memoHref}
+        class="sc-zero-euro-link p-4 rounded-xl bg-black/60 border border-white/10 hover:border-emerald-400 transition space-y-2 block"
       >
         <div class="text-white font-bold flex items-center gap-2">
           <span>📄</span> {t.v3Card1Title}
         </div>
-        <p class="text-[11px] text-slate-400 font-press leading-relaxed">
+        <p class="text-[11px] text-slate-300 font-sans leading-relaxed">
           {t.v3Card1Desc}
         </p>
       </a>
 
-      <a 
-        href={t.cadaHref} 
-        class="p-4 rounded-xl bg-black/60 border border-white/10 hover:border-emerald-400 transition space-y-2 block"
+      <a
+        href={t.cadaHref}
+        class="sc-zero-euro-link p-4 rounded-xl bg-black/60 border border-white/10 hover:border-emerald-400 transition space-y-2 block"
       >
         <div class="text-white font-bold flex items-center gap-2">
           <span>⚖️</span> {t.v3Card2Title}
         </div>
-        <p class="text-[11px] text-slate-400 font-press leading-relaxed">
+        <p class="text-[11px] text-slate-300 font-sans leading-relaxed">
           {t.v3Card2Desc}
         </p>
       </a>
 
-      <a 
-        href={t.gisHref} 
-        class="p-4 rounded-xl bg-black/60 border border-white/10 hover:border-emerald-400 transition space-y-2 block"
+      <a
+        href={t.gisHref}
+        class="sc-zero-euro-link p-4 rounded-xl bg-black/60 border border-white/10 hover:border-emerald-400 transition space-y-2 block"
       >
         <div class="text-white font-bold flex items-center gap-2">
           <span>🗺️</span> {t.v3Card3Title}
         </div>
-        <p class="text-[11px] text-slate-400 font-press leading-relaxed">
+        <p class="text-[11px] text-slate-300 font-sans leading-relaxed">
           {t.v3Card3Desc}
         </p>
       </a>
     </div>
+
+    <!-- Actions immédiates de partage du site et des enquêtes en 1 clic -->
+    <div class="pt-3 border-t border-white/10 flex flex-wrap items-center gap-2.5 font-mono-tech text-xs">
+      <button
+        type="button"
+        data-sc-copy={siteShareUrl}
+        data-copied-msg={t.shareCopiedMsg}
+        data-copy-err={t.copyError}
+        class="px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black uppercase tracking-wider transition cursor-pointer flex items-center gap-2"
+      >
+        <span>📋</span>
+        <span data-sc-copy-label>{t.shareCopyBtn}</span>
+      </button>
+
+      <a
+        href={whatsappShareHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-4 py-2.5 rounded-xl bg-black/80 border border-emerald-400/60 hover:border-emerald-300 text-emerald-300 font-bold uppercase tracking-wider transition flex items-center gap-2"
+      >
+        <span>💬</span>
+        <span>{t.shareWaBtn}</span>
+      </a>
+
+      <a
+        href={t.memoHref}
+        class="sc-zero-euro-link px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 hover:border-amber-400 text-amber-300 font-bold transition flex items-center gap-1.5"
+      >
+        <span>{t.shareBrowseBtn}</span>
+      </a>
+    </div>
   </div>
+
+  <!-- ================= CHOIX 2 : CARTE BANCAIRE / APPLE PAY (MOONPAY EXPLIQUÉ EN 3 ÉTAPES) ================= -->
+  <div
+    id={enableSectionAnchors ? 'voie-cb' : `${idPrefix}voie_cb`}
+    class={`rounded-3xl theme-surface border-2 border-amber-500/50 ${isCompact ? 'p-4 sm:p-6' : 'p-6 sm:p-10'} shadow-2xl relative overflow-hidden group scroll-mt-28`}
+  >
+    <div class="absolute -right-20 -top-20 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+      <div class="flex items-center gap-2.5">
+        <span class="px-3.5 py-1 rounded-full bg-amber-500 text-black font-mono-tech text-xs font-black uppercase tracking-wider">
+          {t.v1Badge}
+        </span>
+        <span class="font-mono-tech text-xs font-bold text-white uppercase tracking-widest hidden sm:inline">
+          {t.v1Methods}
+        </span>
+      </div>
+      <span class="text-[11px] font-mono-tech text-emerald-300 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/30 font-bold">
+        {t.v1NoCrypto}
+      </span>
+    </div>
+
+    <div class={`${isCompact ? 'mt-5 gap-5' : 'mt-8 gap-8'} grid grid-cols-1 lg:grid-cols-12 items-center`}>
+
+      <div class="lg:col-span-7 space-y-4">
+        <h3 class={`${isCompact ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-4xl'} font-press font-bold text-white leading-tight`}>
+          {t.v1TitleA} <br/>
+          <span class="text-amber-400">{t.v1TitleB}</span>
+        </h3>
+        <p class={`text-slate-300 font-sans ${isCompact ? 'text-xs sm:text-sm' : 'text-sm sm:text-base'} leading-relaxed`}>
+          {t.v1Desc}
+        </p>
+
+        <!-- Pas-à-pas concret en langage humain -->
+        <div class="space-y-2 pt-1 font-sans text-xs sm:text-sm text-slate-200">
+          <div class="p-3 rounded-xl bg-black/50 border border-white/10 leading-relaxed">
+            {t.v1Step1}
+          </div>
+          <div class="p-3 rounded-xl bg-black/50 border border-white/10 leading-relaxed">
+            {t.v1Step2}
+          </div>
+          <div class="p-3 rounded-xl bg-black/50 border border-white/10 leading-relaxed">
+            {t.v1Step3}
+          </div>
+        </div>
+      </div>
+
+      <div class={`lg:col-span-5 ${isCompact ? 'p-4 sm:p-5 space-y-3.5' : 'p-6 sm:p-7 space-y-4'} rounded-2xl bg-black/70 border border-white/15 text-center shadow-xl`}>
+        <div class="font-mono-tech text-xs text-amber-400 font-bold uppercase tracking-wider">
+          {t.v1Gateway}
+        </div>
+
+        <a
+          href={MOONPAY_BTC_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full py-4 px-5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-black font-mono-tech text-xs sm:text-sm font-black uppercase tracking-wider shadow-2xl hover:brightness-110 hover:scale-[1.01] transition duration-200 flex items-center justify-center gap-2.5 cursor-pointer"
+        >
+          <span>💳</span>
+          <span>{t.v1BtnMoonpay}</span>
+        </a>
+
+        <p class="text-[11px] font-sans text-slate-300 text-left leading-relaxed bg-amber-950/30 border border-amber-500/30 rounded-xl p-3">
+          {t.v1KycNote}
+        </p>
+
+        <div class="text-[11px] font-mono-tech text-slate-400 space-y-1 pt-2 border-t border-white/10">
+          <div>{t.v1Preconfig}</div>
+          <div class="text-amber-300 font-bold break-all select-all text-[10px] bg-black/80 p-2 rounded border border-white/10">
+            {BTC_WALLET.address}
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= CHOIX 3 : ENVOI DIRECT CRYPTO + GUIDE DÉBUTANT DÉPLIABLE ================= -->
+  <div
+    id={enableSectionAnchors ? 'voie-crypto' : `${idPrefix}voie_crypto`}
+    class={`rounded-3xl theme-surface border border-white/15 ${isCompact ? 'p-4 sm:p-6 space-y-5' : 'p-6 sm:p-10 space-y-6'} shadow-2xl scroll-mt-28`}
+  >
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+      <div>
+        <div class="font-mono-tech text-xs text-cyan-400 font-bold uppercase tracking-widest mb-1">
+          {t.v2Over}
+        </div>
+        <h3 class={`${isCompact ? 'text-xl' : 'text-2xl'} font-press font-bold text-white`}>
+          {t.v2Title}
+        </h3>
+      </div>
+      <span class="text-xs font-mono-tech text-slate-300 bg-black/40 px-3 py-1.5 rounded-lg border border-white/10">
+        {t.v2Privacy}
+      </span>
+    </div>
+
+    <!-- Aide au choix en 1 phrase claire -->
+    <p class="text-xs sm:text-sm font-sans text-slate-200 bg-black/45 border border-white/10 rounded-xl px-4 py-3 leading-relaxed">
+      🧭 {t.v2Helper}
+    </p>
+
+    <!-- Guide débutant dépliable (n'encombre pas l'écran mais accompagne pas-à-pas un novice) -->
+    <details class="rounded-2xl bg-black/55 border border-cyan-500/25 overflow-hidden group/guide">
+      <summary class="px-4 py-3 cursor-pointer font-mono-tech text-xs text-cyan-300 font-bold hover:bg-white/5 transition flex items-center justify-between gap-2 select-none">
+        <span>📘 {t.guideToggle}</span>
+        <span class="text-[10px] text-slate-400 group-open/guide:rotate-180 transition-transform">▼</span>
+      </summary>
+      <div class="p-4 pt-2 border-t border-white/10 grid grid-cols-1 md:grid-cols-3 gap-3 font-sans text-xs">
+        <div class="p-3 rounded-xl bg-black/60 border border-white/10 space-y-1">
+          <div class="font-bold text-amber-300">{t.guideStep1Title}</div>
+          <p class="text-slate-300 leading-relaxed">{t.guideStep1Text}</p>
+        </div>
+        <div class="p-3 rounded-xl bg-black/60 border border-white/10 space-y-1">
+          <div class="font-bold text-cyan-300">{t.guideStep2Title}</div>
+          <p class="text-slate-300 leading-relaxed">{t.guideStep2Text}</p>
+        </div>
+        <div class="p-3 rounded-xl bg-black/60 border border-white/10 space-y-1">
+          <div class="font-bold text-emerald-300">{t.guideStep3Title}</div>
+          <p class="text-slate-300 leading-relaxed">{t.guideStep3Text}</p>
+        </div>
+      </div>
+    </details>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 font-mono-tech text-xs" role="tablist" aria-label={t.v2Title}>
+      {walletsUi.map((w, idx) => {
+        const isDefault = idx === 0;
+        return (
+          <button
+            type="button"
+            role="tab"
+            id={`${idPrefix}tab_${w.id}`}
+            aria-selected={isDefault ? 'true' : 'false'}
+            aria-controls={`${idPrefix}panel_${w.id}`}
+            data-sc-tab={w.id}
+            data-active-class={w.tabActiveClass}
+            class={`sc-tab-btn ${isCompact ? 'p-3.5' : 'p-5'} rounded-2xl border text-left transition duration-200 shadow-xl cursor-pointer flex flex-col justify-between gap-2 ${
+              isDefault ? w.tabActiveClass : 'bg-black/40 border-white/10 text-slate-400 hover:border-white/30 hover:text-white'
+            }`}
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class={`font-bold text-sm flex items-center gap-2 ${w.tabTextClass}`}>
+                <span>{w.icon}</span> {w.tabTitle}
+              </span>
+              <span class={`px-2 py-0.5 rounded text-[10px] font-bold border ${w.badgeActiveClass}`}>
+                {w.badge}
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-300 font-sans leading-snug">
+              {w.tabDesc}
+            </p>
+          </button>
+        );
+      })}
+    </div>
+
+    {walletsUi.map((w, idx) => {
+      const isDefault = idx === 0;
+      return (
+        <div
+          id={`${idPrefix}panel_${w.id}`}
+          role="tabpanel"
+          aria-labelledby={`${idPrefix}tab_${w.id}`}
+          data-sc-panel={w.id}
+          class={`sc-panel ${isDefault ? '' : 'hidden'} ${isCompact ? 'p-4 sm:p-5' : 'p-6 sm:p-8'} rounded-2xl bg-black/50 border ${w.panelBorderClass} space-y-6`}
+        >
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+
+            <div class="lg:col-span-5 flex flex-col items-center justify-center p-4 sm:p-5 bg-black/80 rounded-2xl border border-white/10 space-y-3">
+              <div class={`p-3 bg-white rounded-2xl shadow-xl w-full ${isCompact ? 'max-w-[170px]' : 'max-w-[210px]'} overflow-hidden`}>
+                <div set:html={w.qrSvg} class="w-full h-auto" />
+              </div>
+              <div class="text-[11px] font-sans text-slate-300 text-center">
+                {w.scan}
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-4">
+              <div class="space-y-2">
+                <span class={`inline-block px-2.5 py-1 rounded border text-[10px] font-mono-tech font-bold uppercase tracking-wider ${w.netBadgeClass}`}>
+                  {w.net}
+                </span>
+                <h4 class="text-lg sm:text-xl font-press font-bold text-white">
+                  {w.panelTitle}
+                </h4>
+                <p class="text-xs sm:text-sm font-sans text-slate-300 leading-relaxed">
+                  {w.panelDesc}
+                </p>
+              </div>
+
+              <div class="space-y-2">
+                <div id={`${idPrefix}addr_label_${w.id}`} class="font-mono-tech text-[10px] uppercase text-slate-400 tracking-wider">
+                  {w.addrLabel}
+                </div>
+                <div
+                  aria-labelledby={`${idPrefix}addr_label_${w.id}`}
+                  class={`p-3 rounded-xl bg-black/90 border border-white/15 ${w.addrTextClass} font-mono-tech text-xs break-all select-all`}
+                >
+                  {w.address}
+                </div>
+                <div class="text-[11px] font-sans text-slate-300 flex flex-wrap items-center gap-1.5">
+                  <span>{t.checkLabel}</span>
+                  <code class={`px-1.5 py-0.5 rounded bg-black border border-white/15 font-mono-tech font-bold ${w.addrTextClass}`}>{w.prefix}</code>
+                  <span>…</span>
+                  <code class={`px-1.5 py-0.5 rounded bg-black border border-white/15 font-mono-tech font-bold ${w.addrTextClass}`}>{w.suffix}</code>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  type="button"
+                  id={`${idPrefix}btn_copy_${w.id}`}
+                  data-sc-copy={w.address}
+                  data-copied-msg={t.copied}
+                  data-copy-err={t.copyError}
+                  class={`px-5 py-2.5 rounded-xl font-mono-tech text-xs font-black uppercase tracking-wider transition cursor-pointer flex items-center gap-2 ${w.copyBtnClass}`}
+                >
+                  <span>📋</span>
+                  <span data-sc-copy-label id={`${idPrefix}label_copy_${w.id}`}>{w.copyLabel}</span>
+                </button>
+
+                {w.uriHref && (
+                  <a
+                    href={w.uriHref}
+                    class={`px-5 py-2.5 rounded-xl font-mono-tech text-xs font-bold transition flex items-center gap-2 ${w.uriBtnClass}`}
+                  >
+                    <span>📱</span>
+                    <span>{t.walletOpen}</span>
+                  </a>
+                )}
+              </div>
+            </div>
+
+          </div>
+        </div>
+      );
+    })}
+
+  </div>
+
+  <!-- ================= MENTIONS LÉGALES, FISCALES & RGPD OPPOSABLES ================= -->
+  <aside class="p-4 sm:p-5 rounded-2xl bg-black/60 border border-white/10 space-y-1.5 text-left">
+    <div class="font-mono-tech text-[10px] uppercase tracking-widest text-amber-400/90 font-bold">
+      ⚖️ {t.legalTitle}
+    </div>
+    <p class="text-[11px] sm:text-xs font-sans text-slate-400 leading-relaxed">
+      {t.legalText}
+    </p>
+  </aside>
 
 </div>
 
 <script is:inline>
-  function switchCryptoTab(asset) {
-    const tabXmr = document.getElementById('tab_xmr');
-    const tabBtc = document.getElementById('tab_btc');
-    const panelXmr = document.getElementById('panel_xmr');
-    const panelBtc = document.getElementById('panel_btc');
+  // Délégation d'événements unique pour toutes les instances de SoutienCitoyen (page + modale)
+  if (!window.__lochjuSoutienInit) {
+    window.__lochjuSoutienInit = true;
 
-    if (asset === 'xmr') {
-      panelXmr.classList.remove('hidden');
-      panelBtc.classList.add('hidden');
-      tabXmr.classList.add('bg-cyan-500/15', 'border-cyan-400', 'text-white');
-      tabXmr.classList.remove('bg-black/40', 'border-white/10', 'text-slate-400');
-      tabBtc.classList.remove('bg-amber-500/15', 'border-amber-400', 'text-white');
-      tabBtc.classList.add('bg-black/40', 'border-white/10', 'text-slate-400');
-    } else {
-      panelBtc.classList.remove('hidden');
-      panelXmr.classList.add('hidden');
-      tabBtc.classList.add('bg-amber-500/15', 'border-amber-400', 'text-white');
-      tabBtc.classList.remove('bg-black/40', 'border-white/10', 'text-slate-400');
-      tabXmr.classList.remove('bg-cyan-500/15', 'border-cyan-400', 'text-white');
-      tabXmr.classList.add('bg-black/40', 'border-white/10', 'text-slate-400');
-    }
-  }
+    const inactiveTabClasses = ['bg-black/40', 'border-white/10', 'text-slate-400', 'hover:border-white/30', 'hover:text-white'];
 
-  function copyText(val, btnId, copiedMsg) {
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(val);
-    } else {
-      const el = document.createElement('textarea');
-      el.value = val;
-      document.body.appendChild(el);
-      el.select();
-      document.execCommand('copy');
-      document.body.removeChild(el);
-    }
+    document.addEventListener('click', async function (event) {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
 
-    const labelId = btnId.replace('btn_', 'label_');
-    const labelEl = document.getElementById(labelId);
-    if (labelEl) {
-      const orig = labelEl.innerText;
-      labelEl.innerText = copiedMsg || "✓ COPIED!";
-      setTimeout(() => {
-        labelEl.innerText = orig;
-      }, 2500);
-    }
+      // 1. Changement d'onglet crypto scopé au conteneur [data-sc-root] parent
+      const tabBtn = target.closest('[data-sc-tab]');
+      if (tabBtn) {
+        const root = tabBtn.closest('[data-sc-root]');
+        if (!root) return;
+        const chosenAsset = tabBtn.getAttribute('data-sc-tab');
+
+        root.querySelectorAll('[data-sc-tab]').forEach((btn) => {
+          const isMatch = btn.getAttribute('data-sc-tab') === chosenAsset;
+          const activeClasses = (btn.getAttribute('data-active-class') || '').split(/\s+/).filter(Boolean);
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+          if (isMatch) {
+            inactiveTabClasses.forEach((cls) => btn.classList.remove(cls));
+            activeClasses.forEach((cls) => btn.classList.add(cls));
+          } else {
+            activeClasses.forEach((cls) => btn.classList.remove(cls));
+            inactiveTabClasses.forEach((cls) => btn.classList.add(cls));
+          }
+        });
+
+        root.querySelectorAll('[data-sc-panel]').forEach((panel) => {
+          const isMatch = panel.getAttribute('data-sc-panel') === chosenAsset;
+          panel.classList.toggle('hidden', !isMatch);
+        });
+        return;
+      }
+
+      // 2. Copie d'adresse avec vérification réelle du succès de l'opération
+      const copyBtn = target.closest('[data-sc-copy]');
+      if (copyBtn) {
+        const val = copyBtn.getAttribute('data-sc-copy') || '';
+        const copiedMsg = copyBtn.getAttribute('data-copied-msg') || '✓ COPIED!';
+        const errMsg = copyBtn.getAttribute('data-copy-err') || 'COPY BLOCKED';
+        const labelEl = copyBtn.querySelector('[data-sc-copy-label]');
+        let ok = false;
+
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(val);
+            ok = true;
+          } catch (_err) {
+            ok = false;
+          }
+        }
+
+        if (!ok) {
+          try {
+            const el = document.createElement('textarea');
+            el.value = val;
+            el.setAttribute('readonly', '');
+            el.style.position = 'fixed';
+            el.style.opacity = '0';
+            document.body.appendChild(el);
+            el.select();
+            ok = document.execCommand('copy');
+            document.body.removeChild(el);
+          } catch (_err) {
+            ok = false;
+          }
+        }
+
+        if (labelEl) {
+          if (!copyBtn.dataset.origLabel) {
+            copyBtn.dataset.origLabel = labelEl.textContent || '';
+          }
+          labelEl.textContent = ok ? copiedMsg : errMsg;
+          const prevTimer = Number(copyBtn.dataset.copyTimer || 0);
+          if (prevTimer) clearTimeout(prevTimer);
+          copyBtn.dataset.copyTimer = String(
+            setTimeout(() => {
+              labelEl.textContent = copyBtn.dataset.origLabel || '';
+            }, 2500)
+          );
+        }
+      }
+    });
   }
 </script>

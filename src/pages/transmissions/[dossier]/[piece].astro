@@ -54,7 +54,9 @@ if (mdContent) {
 
 // Titre déduit du fichier
 const titleLabel = piece ? piece.replace(/_/g, ' ') : 'Pièce Légale Citoyenne';
-const downloadUrl = `/transmissions/${dossier}/${piece}.md`;
+const pdfExists = fs.existsSync(path.resolve(`public/transmissions/${dossier}/${piece}.pdf`));
+const downloadUrl = pdfExists ? `/transmissions/${dossier}/${piece}.pdf` : `/transmissions/${dossier}/${piece}.md`;
+const downloadExt = pdfExists ? 'pdf' : 'md';
 ---
 
 <Layout
@@ -92,10 +94,10 @@ const downloadUrl = `/transmissions/${dossier}/${piece}.md`;
         </button>
         <a 
           href={downloadUrl} 
-          download={`${piece}.md`}
+          download={`${piece}.${downloadExt}`}
           class="text-xs font-mono bg-amber-500 hover:bg-amber-400 text-slate-950 px-3 py-1.5 rounded-lg font-black transition flex items-center gap-1.5 shadow"
         >
-          <span>📥</span> <span>Télécharger (.MD)</span>
+          <span>📥</span> <span>Télécharger (.{downloadExt.toUpperCase()})</span>
         </a>
       </div>
     </div>

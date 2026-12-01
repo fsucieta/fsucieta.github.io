@@ -1,0 +1,667 @@
+---
+import communesSci from '../data/communes_sci_2026.json';
+
+interface Props {
+  lang?: 'fr' | 'en' | 'it' | 'es' | 'pt' | 'ru' | 'zh' | 'ja' | string;
+}
+
+const { lang = 'fr' } = Astro.props;
+const activeLang = (['fr', 'en', 'it', 'es', 'pt', 'ru', 'zh', 'ja'].includes(lang) ? lang : 'fr') as
+  | 'fr'
+  | 'en'
+  | 'it'
+  | 'es'
+  | 'pt'
+  | 'ru'
+  | 'zh'
+  | 'ja';
+
+const dicts = {
+  fr: {
+    title: 'LE RADAR CITOYEN DES 360 COMMUNES : EMPRISE SCI & PRESSION FONCIÈRE',
+    subtitle: 'Audit par commune issu des fichiers fiscaux officiels DGFiP 2026 (Code 6540), du RNE et des prix DVF',
+    badge: '360 COMMUNES AUDITÉES',
+    selectLabel: '1. Choisissez votre commune (de Afa à Zuani) :',
+    quickLabel: '2. Accès direct aux bastions audités (DGFiP × RNE) :',
+    optionUnits: 'biens SCI',
+    builtTitle: '🏢 EMPRISE BÂTIE EN SCI (IMPÔTS 2026)',
+    bareTitle: '🗺️ TERRAINS NON BÂTIS EN SCI (DGFiP 2026)',
+    rneTitle: '🔎 CONTRÔLE HORS-SOL & FLAMBÉE DES PRIX',
+    actionTitle: '⚖️ CONTRE-POUVOIR CITOYEN : INTERPELLER VOTRE CONSEIL MUNICIPAL',
+    copyQuestion: '📋 Copier la Question Écrite',
+    copyFiche: '📄 Copier la Fiche Commune',
+    copyTiktok: '🎬 Copier Script Vidéo 30s',
+    shareWord: 'Partager',
+    unitsWord: 'locaux',
+    ratioLabel: 'Ratio pour 100 hab. :',
+    ratioUnit: '/ 100 hab.',
+    sharePmLabel: 'Part SCI dans le parc PM :',
+    popLabel: 'Population permanente :',
+    popUnit: 'hab.',
+    islandStockLabel: 'Stock île (Code 6540) :',
+    dvfLabel: 'Prix moyen constaté (DVF) :',
+    tensionLabel: 'Niveau de tension :',
+    inseeLine: 'Code INSEE : {code} ({dept}) · Population permanente : {pop} hab.',
+    builtSub: 'Détenus par {sirens} SCI distinctes (sur {pm} locaux de personnes morales)',
+    bareSub: 'Répartis sur {plots} parcelles cadastrales non bâties (Code 6540)',
+    offIslandTag: '{pct} % hors Corse',
+    rneAuditedSub: 'Audit RNE exhaustif : {hors} / {verif} SCI vérifiées domiciliées hors de l\'île',
+    dvfFallbackSub: 'Pression marché DVF (+{evol} % en 5 ans) · Audit RNE détaillé de la commune en phase 2',
+    attribution: 'Données Cadastre DGFiP × Bufitonu.fr · ISO 27037',
+    copied: '✅ Copié !',
+    rneClause: ' et que le croisement exhaustif avec le RNE établit que {hors} SCI vérifiées sur {verif} ({pct} %) sont domiciliées hors de Corse',
+    councilQuestion: 'Question écrite pour le Conseil Municipal de {nom} ({code}) : « Monsieur/Madame le Maire, les fichiers officiels des impôts (DGFiP, situation 2026, Code 6540) établissent que des sociétés civiles immobilières détiennent {locaux} locaux bâtis répartis entre {sirens} SIREN distincts ainsi que {ha} hectares de parcelles non bâties ({plots} parcelles) sur notre commune{rneClause}, alors que les prix atteignent {prix} €/m² (+{evol} % en 5 ans). Quelles délibérations concrètes (renforcement du droit de préemption urbain, surtaxe de l\'article 1407 ter du CGI, cession foncière en Bail Réel Solidaire et contrôle des locations saisonnières) la municipalité compte-t-elle inscrire au prochain ordre du jour ? »',
+    ficheText: '🛰️ FICHE COMMUNE L\'OCHJU — {NOM} ({code})\n• Population : {pop} hab.\n• Biens bâtis en SCI (DGFiP 2026) : {locaux} locaux ({sirens} SIREN, soit {ratio} pour 100 hab.)\n• Terrains non bâtis : {ha} ha ({plots} parcelles)\n• Pression prix DVF : {prix} €/m² (+{evol} % / 5 ans)\nSource : https://fsucieta.github.io/enquetes/05-l-empire-des-sci-non-residentes/',
+    tiktokScript: '🎬 SCRIPT VIDÉO 30s — {NOM} :\n[ACCROCHE] « Tu vis à {nom} ? Regarde les chiffres des impôts de 2026. »\n[PREUVE] « Pour {pop} habitants, {sirens} SCI détiennent {locaux} locaux et {ha} ha ({ratio} pour 100 hab.). »\n[ACTION] « Copie la question écrite pour ta mairie sur L\'OCHJU ! »',
+    shareMsg: '🛰️ Audit L\'OCHJU — {nom} ({code}) : {locaux} locaux bâtis détenus par {sirens} SCI et {ha} ha non bâtis (DGFiP 2026) ! Vérifiez votre commune : https://fsucieta.github.io/enquetes/05-l-empire-des-sci-non-residentes/',
+    tensions: { Critique: 'Critique', Extrême: 'Extrême', Élevé: 'Élevé', Moyen: 'Moyen', Faible: 'Faible', 'N/C': 'N/C' }
+  },
+  en: {
+    title: '360-MUNICIPALITY SCI & LAND RADAR (DGFiP 2026 × RNE × DVF)',
+    subtitle: 'Live audit per municipality from official 2026 DGFiP corporate tax files (Code 6540), RNE registry & DVF prices',
+    badge: '360 MUNICIPALITIES AUDITED',
+    selectLabel: '1. Select a Corsican municipality:',
+    quickLabel: '2. Jump to audited coastal & urban hubs (DGFiP × RNE):',
+    optionUnits: 'SCI units',
+    builtTitle: '🏢 SCI BUILT HOLDINGS (2026 TAX FILES)',
+    bareTitle: '🗺️ SCI BARE LAND RESERVES (PM_26_NB)',
+    rneTitle: '🔎 OFF-ISLAND CONTROL & PRICE SURGE',
+    actionTitle: '⚖️ MUNICIPAL COUNTER-POWER: WRITTEN COUNCIL QUESTION READY TO FILE',
+    copyQuestion: '📋 Copy Council Question',
+    copyFiche: '📄 Copy Village Dossier',
+    copyTiktok: '🎬 Copy 30s Video Script',
+    shareWord: 'Share',
+    unitsWord: 'units',
+    ratioLabel: 'SCI units / 100 res.:',
+    ratioUnit: '/ 100 res.',
+    sharePmLabel: 'SCI share of corporate stock:',
+    popLabel: 'Permanent population:',
+    popUnit: 'res.',
+    islandStockLabel: 'Island stock (Code 6540):',
+    dvfLabel: 'Mean market price (DVF):',
+    tensionLabel: 'Market pressure tier:',
+    inseeLine: 'INSEE Code: {code} ({dept}) · Permanent population: {pop} residents',
+    builtSub: 'Held by {sirens} distinct SCIs (out of {pm} corporate properties)',
+    bareSub: 'Spread across {plots} non-built cadastral plots (Code 6540)',
+    offIslandTag: '{pct}% off-island',
+    rneAuditedSub: 'Exhaustive RNE audit: {hors} / {verif} verified SCIs domiciled outside Corsica',
+    dvfFallbackSub: 'DVF market pressure (+{evol}% over 5 yrs) · Detailed municipal RNE audit in Phase 2',
+    attribution: 'DGFiP Land Registry Data × Bufitonu.fr · ISO 27037',
+    copied: '✅ Copied!',
+    rneClause: ' and an exhaustive Business Registry cross-check proves {hors} out of {verif} verified SCIs ({pct}%) are domiciled outside Corsica',
+    councilQuestion: 'Written Question for the Municipal Council of {nom} ({code}): "Mr./Ms. Mayor, official 2026 DGFiP property records certify that real estate companies (Code 6540) hold {locaux} built properties across {sirens} distinct corporate entities and {ha} hectares of bare land ({plots} plots) in our municipality{rneClause}, while market prices reach €{prix}/m² (+{evol}% over 5 years). What concrete resolutions — strengthened Urban Pre-emption Zones, a 200% CGI Art. 1407 ter corporate second-home surcharge, Community Land Trust reserves, and seasonal rental tax enforcement — does the Council intend to vote at its next session?"',
+    ficheText: '🛰️ L\'OCHJU MUNICIPAL FILE — {NOM} ({code})\n• Population: {pop} res.\n• SCI built units (DGFiP 2026): {locaux} ({sirens} companies, {ratio} per 100 res.)\n• Bare land: {ha} ha ({plots} plots)\n• DVF market price: €{prix}/m² (+{evol}% / 5 yrs)\nSource: https://fsucieta.github.io/en/investigations/05-l-empire-des-sci-non-residentes/',
+    tiktokScript: '🎬 30s VIDEO SCRIPT — {NOM}:\n[HOOK] "Living in {nom}? Look at what the 2026 tax files reveal."\n[PROOF] "For {pop} residents, {sirens} property companies hold {locaux} buildings and {ha} ha ({ratio} per 100 res.)."\n[ACTION] "Copy the written council question on L\'OCHJU today!"',
+    shareMsg: '🛰️ L\'OCHJU Audit — {nom} ({code}): {locaux} SCI-owned buildings ({sirens} companies) & {ha} ha of bare land (DGFiP 2026). Check your town: https://fsucieta.github.io/en/investigations/05-l-empire-des-sci-non-residentes/',
+    tensions: { Critique: 'Critical', Extrême: 'Extreme', Élevé: 'High', Moyen: 'Moderate', Faible: 'Low', 'N/C': 'N/A' }
+  },
+  it: {
+    title: 'RADAR CIVICO DEI 360 COMUNI: CONTROLLO SCI E PRESSIONE IMMOBILIARE',
+    subtitle: 'Audit per singolo comune dai registri fiscali DGFiP 2026 (Codice 6540), RNE e prezzi DVF',
+    badge: '360 COMUNI AUDITATI',
+    selectLabel: '1. Seleziona un comune della Corsica:',
+    quickLabel: '2. Accesso diretto ai comuni costieri e urbani auditati (DGFiP × RNE):',
+    optionUnits: 'immobili SCI',
+    builtTitle: '🏢 PATRIMONIO EDILIZIO IN SCI (FISCO 2026)',
+    bareTitle: '🗺️ TERRENI NUDI IN SCI (PM_26_NB)',
+    rneTitle: '🔎 CONTROLLO EXTRA-ISOLA E PREZZI',
+    actionTitle: '⚖️ CONTROPOTERE CIVICO: INTERROGAZIONE PRONTA PER IL CONSIGLIO COMUNALE',
+    copyQuestion: '📋 Copia l\'Interrogazione Scritta',
+    copyFiche: '📄 Copia Scheda Comune',
+    copyTiktok: '🎬 Copia Script Video 30s',
+    shareWord: 'Condividi',
+    unitsWord: 'unità',
+    ratioLabel: 'Immobili ogni 100 ab.:',
+    ratioUnit: '/ 100 ab.',
+    sharePmLabel: 'Quota SCI su enti morali:',
+    popLabel: 'Popolazione residente:',
+    popUnit: 'ab.',
+    islandStockLabel: 'Totale isola (Cod. 6540):',
+    dvfLabel: 'Prezzo medio (DVF):',
+    tensionLabel: 'Livello di tensione:',
+    inseeLine: 'Codice INSEE: {code} ({dept}) · Popolazione permanente: {pop} ab.',
+    builtSub: 'Detenuti da {sirens} SCI distinte (su {pm} unità societarie)',
+    bareSub: 'Distribuiti su {plots} particelle catastali non edificate (Cod. 6540)',
+    offIslandTag: '{pct}% fuori dall\'isola',
+    rneAuditedSub: 'Audit RNE esaustivo: {hors} / {verif} SCI verificate domiciliate fuori dalla Corsica',
+    dvfFallbackSub: 'Pressione mercato DVF (+{evol}% in 5 anni) · Audit RNE dettagliato in Fase 2',
+    attribution: 'Dati Catasto DGFiP × Bufitonu.fr · ISO 27037',
+    copied: '✅ Copiato!',
+    rneClause: ' e che il controllo incrociato sul registro RNE attesta che {hors} SCI verificate su {verif} ({pct}%) hanno sede fuori dalla Corsica',
+    councilQuestion: 'Interrogazione scritta per il Consiglio Comunale di {nom} ({code}): « Signor Sindaco, i registri ufficiali delle imposte (DGFiP 2026, Codice 6540) dimostrano che società immobiliari detengono {locaux} unità edificate tramite {sirens} soggetti distinti e {ha} ettari di terreni nudi ({plots} particelle) nel nostro comune{rneClause}, mentre i prezzi raggiungono {prix} €/m² (+{evol}% in 5 anni). Quali delibere concrete (prelazione urbana rafforzata, sovrattassa Art. 1407 ter CGI, riserva fondiaria solidale e controlli sugli affitti brevi) intende proporre l\'amministrazione? »',
+    ficheText: '🛰️ SCHEDA COMUNE L\'OCHJU — {NOM} ({code})\n• Popolazione: {pop} ab.\n• Immobili SCI (DGFiP 2026): {locaux} ({sirens} società, {ratio} ogni 100 ab.)\n• Terreni nudi: {ha} ha ({plots} particelle)\n• Prezzo DVF: {prix} €/m² (+{evol}% / 5 anni)\nFonte: https://fsucieta.github.io/it/enquetes/05-l-empire-des-sci-non-residentes/',
+    tiktokScript: '🎬 SCRIPT VIDEO 30s — {NOM}:\n[GANCIO] « Vivi a {nom}? Guarda cosa rivelano i registri fiscali del 2026. »\n[PROVA] « Su {pop} residenti, {sirens} SCI controllano {locaux} edifici e {ha} ettari ({ratio} ogni 100 ab.). »\n[AZIONE] « Copia l\'interrogazione per il tuo comune su L\'OCHJU! »',
+    shareMsg: '🛰️ Audit L\'OCHJU — {nom} ({code}): {locaux} immobili in SCI ({sirens} società) e {ha} ha di terreni nudi (DGFiP 2026). Verifica il tuo comune: https://fsucieta.github.io/it/enquetes/05-l-empire-des-sci-non-residentes/',
+    tensions: { Critique: 'Critica', Extrême: 'Estrema', Élevé: 'Elevata', Moyen: 'Media', Faible: 'Bassa', 'N/C': 'N/D' }
+  },
+  es: {
+    title: 'RADAR CIUDADANO DE LOS 360 MUNICIPIOS: CONTROL SCI Y PRESIÓN INMOBILIARIA',
+    subtitle: 'Auditoría municipal procedente de los archivos fiscales oficiales DGFiP 2026 (Código 6540), RNE y precios DVF',
+    badge: '360 MUNICIPIOS AUDITADOS',
+    selectLabel: '1. Elige un municipio de Córcega:',
+    quickLabel: '2. Acceso directo a los enclaves costeros y urbanos auditados (DGFiP × RNE):',
+    optionUnits: 'bienes SCI',
+    builtTitle: '🏢 PARQUE EDIFICADO EN SCI (FISCO 2026)',
+    bareTitle: '🗺️ TERRENOS RÚSTICOS EN SCI (PM_26_NB)',
+    rneTitle: '🔎 CONTROL FORÁNEO Y SUBIDA DE PRECIOS',
+    actionTitle: '⚖️ CONTRAPODER CIUDADANO: PREGUNTA ESCRITA PARA EL PLENO MUNICIPAL',
+    copyQuestion: '📋 Copiar Pregunta Escrita',
+    copyFiche: '📄 Copiar Ficha Municipal',
+    copyTiktok: '🎬 Copiar Guion Vídeo 30s',
+    shareWord: 'Compartir',
+    unitsWord: 'bienes',
+    ratioLabel: 'Bienes por 100 hab.:',
+    ratioUnit: '/ 100 hab.',
+    sharePmLabel: 'Cuota SCI en personas jurídicas:',
+    popLabel: 'Población permanente:',
+    popUnit: 'hab.',
+    islandStockLabel: 'Total isla (Cód. 6540):',
+    dvfLabel: 'Precio medio (DVF):',
+    tensionLabel: 'Nivel de tensión:',
+    inseeLine: 'Código INSEE: {code} ({dept}) · Población permanente: {pop} hab.',
+    builtSub: 'En manos de {sirens} SCI distintas (de {pm} inmuebles societarios)',
+    bareSub: 'Repartidos en {plots} parcelas catastrales sin edificar (Cód. 6540)',
+    offIslandTag: '{pct}% fuera de Córcega',
+    rneAuditedSub: 'Auditoría RNE exhaustiva: {hors} / {verif} SCI verificadas con sede fuera de la isla',
+    dvfFallbackSub: 'Presión del mercado DVF (+{evol}% en 5 años) · Auditoría RNE detallada en Fase 2',
+    attribution: 'Datos Catastro DGFiP × Bufitonu.fr · ISO 27037',
+    copied: '✅ ¡Copiado!',
+    rneClause: ' y que el cruce exhaustivo con el RNE demuestra que {hors} de cada {verif} SCI verificadas ({pct}%) tienen domicilio fuera de Córcega',
+    councilQuestion: 'Pregunta escrita para el Pleno Municipal de {nom} ({code}): « Sr./Sra. Alcalde, los registros fiscales oficiales (DGFiP 2026, Código 6540) prueban que sociedades inmobiliarias poseen {locaux} inmuebles edificados mediante {sirens} entidades distintas y {ha} hectáreas de suelo sin edificar ({plots} parcelas) en nuestro municipio{rneClause}, mientras los precios alcanzan {prix} €/m² (+{evol}% en 5 años). ¿Qué medidas concretas (tanteo urbano reforzado, recargo del Art. 1407 ter CGI, reservas en suelo solidario e inspección de alquileres turísticos) aprobará el Ayuntamiento? »',
+    ficheText: '🛰️ FICHA MUNICIPAL L\'OCHJU — {NOM} ({code})\n• Población: {pop} hab.\n• Bienes en SCI (DGFiP 2026): {locaux} ({sirens} empresas, {ratio} por 100 hab.)\n• Suelo sin edificar: {ha} ha ({plots} parcelas)\n• Precio DVF: {prix} €/m² (+{evol}% / 5 años)\nFuente: https://fsucieta.github.io/es/enquetes/05-l-empire-des-sci-non-residentes/',
+    tiktokScript: '🎬 GUION VÍDEO 30s — {NOM}:\n[GANCHO] « ¿Vives en {nom}? Mira los datos fiscales oficiales de 2026. »\n[PRUEBA] « Para {pop} vecinos, {sirens} sociedades controlan {locaux} inmuebles y {ha} hectáreas ({ratio} por 100 hab.). »\n[ACCIÓN] « ¡Copia la pregunta oficial para tu ayuntamiento en L\'OCHJU! »',
+    shareMsg: '🛰️ Auditoría L\'OCHJU — {nom} ({code}): {locaux} inmuebles en SCI ({sirens} empresas) y {ha} ha rústicas (DGFiP 2026). Consulta tu municipio: https://fsucieta.github.io/es/enquetes/05-l-empire-des-sci-non-residentes/',
+    tensions: { Critique: 'Crítica', Extrême: 'Extrema', Élevé: 'Alta', Moyen: 'Media', Faible: 'Baja', 'N/C': 'N/D' }
+  },
+  pt: {
+    title: 'RADAR CIDADÃO DOS 360 MUNICÍPIOS: DOMÍNIO SCI E PRESSÃO FUNDIÁRIA',
+    subtitle: 'Auditoria municipal a partir dos ficheiros fiscais oficiais DGFiP 2026 (Código 6540), RNE e preços DVF',
+    badge: '360 MUNICÍPIOS AUDITADOS',
+    selectLabel: '1. Escolha um município da Córsega:',
+    quickLabel: '2. Acesso direto aos municípios costeiros e urbanos auditados (DGFiP × RNE):',
+    optionUnits: 'imóveis SCI',
+    builtTitle: '🏢 PATRIMÓNIO EDIFICADO EM SCI (FISCO 2026)',
+    bareTitle: '🗺️ TERRENOS NUS EM SCI (PM_26_NB)',
+    rneTitle: '🔎 CONTROLO EXTERIOR E PREÇOS',
+    actionTitle: '⚖️ CONTRAPODER CIDADÃO: INTERPELAÇÃO PRONTA PARA A ASSEMBLEIA MUNICIPAL',
+    copyQuestion: '📋 Copiar Questão Escrita',
+    copyFiche: '📄 Copiar Ficha Municipal',
+    copyTiktok: '🎬 Copiar Guião Vídeo 30s',
+    shareWord: 'Partilhar',
+    unitsWord: 'imóveis',
+    ratioLabel: 'Imóveis por 100 hab.:',
+    ratioUnit: '/ 100 hab.',
+    sharePmLabel: 'Quota SCI em pessoas coletivas:',
+    popLabel: 'População permanente:',
+    popUnit: 'hab.',
+    islandStockLabel: 'Stock da ilha (Cód. 6540):',
+    dvfLabel: 'Preço médio (DVF):',
+    tensionLabel: 'Nível de tensão:',
+    inseeLine: 'Código INSEE: {code} ({dept}) · População permanente: {pop} hab.',
+    builtSub: 'Detidos por {sirens} SCI distintas (de {pm} unidades societárias)',
+    bareSub: 'Distribuídos por {plots} parcelas cadastrais não edificadas (Cód. 6540)',
+    offIslandTag: '{pct}% fora da Córsega',
+    rneAuditedSub: 'Auditoria RNE exaustiva: {hors} / {verif} SCI verificadas sediadas fora da ilha',
+    dvfFallbackSub: 'Pressão de mercado DVF (+{evol}% em 5 anos) · Auditoria RNE municipal na Fase 2',
+    attribution: 'Dados Cadastro DGFiP × Bufitonu.fr · ISO 27037',
+    copied: '✅ Copiado!',
+    rneClause: ' e que o cruzamento exaustivo no RNE comprova que {hors} de {verif} SCI verificadas ({pct}%) estão domiciliadas fora da Córsega',
+    councilQuestion: 'Questão escrita para a Câmara Municipal de {nom} ({code}): « Exmo./a Presidente, os ficheiros oficiais das finanças (DGFiP 2026, Código 6540) atestam que sociedades imobiliárias detêm {locaux} edifícios através de {sirens} entidades distintas e {ha} hectares de terrenos nus ({plots} parcelas) no nosso município{rneClause}, enquanto os preços atingem {prix} €/m² (+{evol}% em 5 anos). Que medidas concretas (preferência urbana reforçada, sobretaxa do Art. 1407 ter CGI, reservas fundiárias solidárias e fiscalização de alojamento local) pretende o município aprovar? »',
+    ficheText: '🛰️ FICHA MUNICIPAL L\'OCHJU — {NOM} ({code})\n• População: {pop} hab.\n• Imóveis SCI (DGFiP 2026): {locaux} ({sirens} empresas, {ratio} por 100 hab.)\n• Terrenos nus: {ha} ha ({plots} parcelas)\n• Preço DVF: {prix} €/m² (+{evol}% / 5 anos)\nFonte: https://fsucieta.github.io/pt/enquetes/05-l-empire-des-sci-non-residentes/',
+    tiktokScript: '🎬 GUIÃO VÍDEO 30s — {NOM}:\n[GANCHO] « Vives em {nom}? Vê o que revelam os ficheiros fiscais de 2026. »\n[PROVA] « Para {pop} residentes, {sirens} SCI detêm {locaux} imóveis e {ha} ha ({ratio} por 100 hab.). »\n[AÇÃO] « Copia a questão escrita para a câmara municipal na L\'OCHJU! »',
+    shareMsg: '🛰️ Auditoria L\'OCHJU — {nom} ({code}): {locaux} imóveis em SCI ({sirens} empresas) e {ha} ha sem edificação (DGFiP 2026). Verifica a tua terra: https://fsucieta.github.io/pt/enquetes/05-l-empire-des-sci-non-residentes/',
+    tensions: { Critique: 'Crítica', Extrême: 'Extrema', Élevé: 'Elevada', Moyen: 'Média', Faible: 'Baixa', 'N/D': 'N/D', 'N/C': 'N/D' }
+  },
+  ru: {
+    title: 'ГРАЖДАНСКИЙ РАДАР 360 КОММУН: КОНТРОЛЬ SCI И РОСТ ЦЕН',
+    subtitle: 'Аудит по каждой коммуне из налоговых баз DGFiP 2026 (код 6540), реестра RNE и сделок DVF',
+    badge: 'ПРОВЕРЕНО 360 КОММУН',
+    selectLabel: '1. Выберите коммуну Корсики:',
+    quickLabel: '2. Быстрый переход к проверенным прибрежным и городским центрам (DGFiP × RNE):',
+    optionUnits: 'объектов SCI',
+    builtTitle: '🏢 ЗДАНИЯ В СОБСТВЕННОСТИ SCI (ФНС 2026)',
+    bareTitle: '🗺️ ПУСТЫЕ ЗЕМЛИ SCI (PM_26_NB)',
+    rneTitle: '🔎 ВНЕШНЕЕ УПРАВЛЕНИЕ И РОСТ ЦЕН',
+    actionTitle: '⚖️ ГРАЖДАНСКИЙ РЫЧАГ: ЗАПРОС В МУНИЦИПАЛЬНЫЙ СОВЕТ',
+    copyQuestion: '📋 Скопировать запрос мэру',
+    copyFiche: '📄 Скопировать досье коммуны',
+    copyTiktok: '🎬 Сценарий видео 30с',
+    shareWord: 'Поделиться',
+    unitsWord: 'ед.',
+    ratioLabel: 'Объектов на 100 жит.:',
+    ratioUnit: '/ 100 жит.',
+    sharePmLabel: 'Доля SCI среди юрлиц:',
+    popLabel: 'Постоянное население:',
+    popUnit: 'жит.',
+    islandStockLabel: 'Фонд острова (код 6540):',
+    dvfLabel: 'Средняя цена (DVF):',
+    tensionLabel: 'Уровень давления:',
+    inseeLine: 'Код INSEE: {code} ({dept}) · Население: {pop} жит.',
+    builtSub: 'Принадлежит {sirens} различным SCI (из {pm} объектов юрлиц)',
+    bareSub: 'На {plots} незастроенных кадастровых участках (код 6540)',
+    offIslandTag: '{pct}% вне острова',
+    rneAuditedSub: 'Сплошной аудит RNE: {hors} из {verif} проверенных SCI зарегистрированы вне Корсики',
+    dvfFallbackSub: 'Давление цен DVF (+{evol}% за 5 лет) · Полный аудит RNE коммуны во 2-й фазе',
+    attribution: 'Данные кадастра DGFiP × Bufitonu.fr · ISO 27037',
+    copied: '✅ Скопировано!',
+    rneClause: ', а сплошная проверка в реестре RNE показала, что {hors} из {verif} проверенных SCI ({pct}%) зарегистрированы за пределами Корсики',
+    councilQuestion: 'Официальный письменный запрос в муниципальный совет коммуны {nom} ({code}): «Уважаемый мэр! Официальные налоговые файлы (DGFiP 2026, код 6540) подтверждают, что компании недвижимости владеют {locaux} объектами через {sirens} юрлиц и {ha} га незастроенной земли ({plots} участков) в нашей коммуне{rneClause}, при цене {prix} €/м² (+{evol}% за 5 лет). Какие меры (усиленное право выкупа, надбавка ст. 1407 ter CGI, фонд солидарного жилья и контроль краткосрочной аренды) совет включит в повестку?»',
+    ficheText: '🛰️ ДОСЬЕ КОММУНЫ L\'OCHJU — {NOM} ({code})\n• Население: {pop} жит.\n• Здания SCI (DGFiP 2026): {locaux} ({sirens} фирм, {ratio} на 100 жит.)\n• Пустые земли: {ha} га ({plots} участков)\n• Цена DVF: {prix} €/м² (+{evol}% / 5 лет)\nИсточник: https://fsucieta.github.io/ru/enquetes/05-l-empire-des-sci-non-residentes/',
+    tiktokScript: '🎬 СЦЕНАРИЙ ВИДЕО 30с — {NOM}:\n[ХУК] «Живешь в {nom}? Взгляни на налоговую базу 2026 года.»\n[ФАКТ] «На {pop} жителей {sirens} SCI удерживают {locaux} зданий и {ha} га ({ratio} на 100 жит.).»\n[ДЕЙСТВИЕ] «Скопируй запрос для мэрии на L\'OCHJU!»',
+    shareMsg: '🛰️ Аудит L\'OCHJU — {nom} ({code}): {locaux} зданий в SCI ({sirens} фирм) и {ha} га земли (DGFiP 2026): https://fsucieta.github.io/ru/enquetes/05-l-empire-des-sci-non-residentes/',
+    tensions: { Critique: 'Критический', Extrême: 'Экстремальный', Élevé: 'Высокий', Moyen: 'Средний', Faible: 'Низкий', 'N/C': 'Н/Д' }
+  },
+  zh: {
+    title: '全岛360市镇公民雷达：SCI 控制率与房价压力',
+    subtitle: '基于2026年税务总局档案（DGFiP 代码 6540）、RNE 企业库及 DVF 房价数据逐镇核查',
+    badge: '已审计 360 个市镇',
+    selectLabel: '1. 选择科西嘉市镇：',
+    quickLabel: '2. 直达重点沿海与城市核查区（DGFiP × RNE）：',
+    optionUnits: '处 SCI 房产',
+    builtTitle: '🏢 SCI 持有建筑房产（2026税局）',
+    bareTitle: '🗺️ SCI 未建土地储备（PM_26_NB）',
+    rneTitle: '🔎 岛外控制率与房价涨幅',
+    actionTitle: '⚖️ 公民制衡工具：致市政议会书面质询函',
+    copyQuestion: '📋 复制书面质询函',
+    copyFiche: '📄 复制市镇档案',
+    copyTiktok: '🎬 复制30秒短视频脚本',
+    shareWord: '分享',
+    unitsWord: '处',
+    ratioLabel: '每百名居民对应房产：',
+    ratioUnit: '/ 百人',
+    sharePmLabel: '占法人房产比例：',
+    popLabel: '常住人口：',
+    popUnit: '人',
+    islandStockLabel: '全岛总量（6540类）：',
+    dvfLabel: '市场均价（DVF）：',
+    tensionLabel: '市场紧张度：',
+    inseeLine: 'INSEE 编码：{code} ({dept}) · 常住人口：{pop} 人',
+    builtSub: '由 {sirens} 家独立 SCI 持有（占法人持有 {pm} 处房产）',
+    bareSub: '分布于 {plots} 块未建地籍地块（代码 6540）',
+    offIslandTag: '{pct}% 注册在岛外',
+    rneAuditedSub: 'RNE 全量审计：{verif} 家已核查 SCI 中有 {hors} 家注册在科西嘉岛外',
+    dvfFallbackSub: 'DVF 房价压力（5年 +{evol}%）· 市镇 RNE 细项核查将于二期完成',
+    attribution: 'DGFiP 地籍数据 × Bufitonu.fr · ISO 27037',
+    copied: '✅ 已复制！',
+    rneClause: '，且通过 RNE 核查证实已验证的 {verif} 家 SCI 中有 {hors} 家（{pct}%）注册在科西嘉岛外',
+    councilQuestion: '致 {nom} ({code}) 市政议会书面质询：「市长先生/女士：2026年官方税务档案（DGFiP 代码 6540）证实，房地产公司在我们市镇通过 {sirens} 家企业持有 {locaux} 处建筑及 {ha} 公顷未建土地（{plots} 块地）{rneClause}，而房价已达 {prix} €/m²（五年涨 +{evol}%）。市政府将在下次议会提出何种实质举措（强化优先购买权、CGI 第1407 ter 条附加税、团结土地信托及短租监管）？」',
+    ficheText: '🛰️ L\'OCHJU 市镇档案 — {NOM} ({code})\n• 常住人口：{pop} 人\n• SCI 建筑房产（DGFiP 2026）：{locaux} 处（{sirens} 家公司，每百人 {ratio} 处）\n• 未建土地：{ha} 公顷（{plots} 块地）\n• DVF 均价：{prix} €/m²（5年 +{evol}%）\n来源：https://fsucieta.github.io/zh/enquetes/05-l-empire-des-sci-non-residentes/',
+    tiktokScript: '🎬 30秒短视频脚本 — {NOM}：\n[开场] “住在 {nom} 吗？看看2026年官方税务档案。”\n[证据] “{pop} 名居民的市镇里，{sirens} 家公司持有 {locaux} 处房产和 {ha} 公顷土地（每百人 {ratio} 处）。”\n[行动] “立即上 L\'OCHJU 复制市议会质询函！”',
+    shareMsg: '🛰️ L\'OCHJU 审计 — {nom} ({code})：SCI 持有 {locaux} 处建筑（{sirens} 家公司）及 {ha} 公顷未建地（DGFiP 2026）。查询你的市镇：https://fsucieta.github.io/zh/enquetes/05-l-empire-des-sci-non-residentes/',
+    tensions: { Critique: '极度危急', Extrême: '极端紧张', Élevé: '高度紧张', Moyen: '中等', Faible: '较低', 'N/C': '暂无' }
+  },
+  ja: {
+    title: '全360自治体 市民レーダー：SCI支配率と不動産価格圧力',
+    subtitle: '2026年公式税務台帳（DGFiP コード6540）、RNE企業登記、DVF取引価格による自治体別監査',
+    badge: '360自治体 監査済み',
+    selectLabel: '1. コルシカの自治体を選択：',
+    quickLabel: '2. 監査済み主要沿岸・都市自治体へ移動（DGFiP × RNE）：',
+    optionUnits: '件のSCI物件',
+    builtTitle: '🏢 SCI保有の建物資産（2026年税務）',
+    bareTitle: '🗺️ SCI保有の未建築地（PM_26_NB）',
+    rneTitle: '🔎 島外支配率と価格高騰',
+    actionTitle: '⚖️ 市民の対抗権：市町村議会への提出用質問状',
+    copyQuestion: '📋 質問状をコピー',
+    copyFiche: '📄 自治体データをコピー',
+    copyTiktok: '🎬 30秒動画台本をコピー',
+    shareWord: '共有',
+    unitsWord: '件',
+    ratioLabel: '住民100人あたり物件数：',
+    ratioUnit: '/ 100人',
+    sharePmLabel: '法人資産に占めるSCI比率：',
+    popLabel: '定住人口：',
+    popUnit: '人',
+    islandStockLabel: '全島合計（コード6540）：',
+    dvfLabel: '市場平均単価（DVF）：',
+    tensionLabel: '市場逼迫度：',
+    inseeLine: 'INSEEコード：{code} ({dept}) · 定住人口：{pop}人',
+    builtSub: '{sirens}社のSCIが保有（法人保有{pm}物件中）',
+    bareSub: '{plots}区画の未建築地籍に分布（コード6540）',
+    offIslandTag: '{pct}% が島外登記',
+    rneAuditedSub: 'RNE全数監査：確認済み{verif}社中 {hors}社がコルシカ島外に登記',
+    dvfFallbackSub: 'DVF価格上昇圧力（5年間 +{evol}%）· 当該自治体のRNE詳細監査は第2フェーズ実施予定',
+    attribution: 'DGFiP 地籍データ × Bufitonu.fr · ISO 27037',
+    copied: '✅ コピーしました！',
+    rneClause: '、さらにRNE登記照合により確認済み{verif}社中{hors}社（{pct}%）が島外登記であることが判明している',
+    councilQuestion: '{nom} ({code}) 市町村議会への質問書：「市長殿：2026年公式税務データ（DGFiP コード6540）により、当自治体内で不動産会社{sirens}社が{locaux}件の建物と{ha}ヘクタールの未建築地（{plots}区画）を保有し{rneClause}、住宅単価は{prix} €/m²（5年間で+{evol}%）に達しています。議会は先買権強化、CGI 1407 ter条の追加課税、連帯土地信託（BRS）、短期観光賃貸の規制について、次回議会でいかなる具体策を採決しますか。」',
+    ficheText: '🛰️ L\'OCHJU 自治体ファイル — {NOM} ({code})\n• 定住人口：{pop}人\n• SCI保有建物（DGFiP 2026）：{locaux}件（{sirens}社、住民100人あたり{ratio}件）\n• 未建築地：{ha} ha（{plots}区画）\n• DVF単価：{prix} €/m²（5年間 +{evol}%）\n出典：https://fsucieta.github.io/ja/enquetes/05-l-empire-des-sci-non-residentes/',
+    tiktokScript: '🎬 30秒動画台本 — {NOM}：\n[導入] 「{nom}にお住まいですか？2026年公式税務記録を見てください。」\n[証拠] 「人口{pop}人の町で{sirens}社のSCIが{locaux}物件と{ha} haを保有しています（住民100人あたり{ratio}件）。」\n[行動] 「L\'OCHJUで議会への質問書を今すぐコピーしよう！」',
+    shareMsg: '🛰️ L\'OCHJU 監査 — {nom} ({code})：SCIが{locaux}物件（{sirens}社）と{ha} haの未建築地を保有（DGFiP 2026）。あなたの村も確認：https://fsucieta.github.io/ja/enquetes/05-l-empire-des-sci-non-residentes/',
+    tensions: { Critique: '危機的', Extrême: '極めて深刻', Élevé: '高い', Moyen: '中程度', Faible: '低い', 'N/C': 'データなし' }
+  }
+};
+
+const t = dicts[activeLang];
+
+const hotCommunes = [
+  { code: '2A362', label: 'Zonza (75,0%)' },
+  { code: '2B150', label: 'Lumio (69,5%)' },
+  { code: '2A228', label: 'Pietrosella (66,7%)' },
+  { code: '2A130', label: 'Porticcio (61,7%)' },
+  { code: '2A247', label: 'Porto-Vecchio (54,9%)' },
+  { code: '2B050', label: 'Calvi (50,3%)' },
+  { code: '2A041', label: 'Bonifacio (50,0%)' },
+  { code: '2A004', label: 'Ajaccio (29,4%)' },
+  { code: '2B033', label: 'Bastia (5,7%)' },
+];
+---
+
+<div
+  class="my-12 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 border-2 border-amber-500/50 rounded-3xl p-6 md:p-8 shadow-2xl relative overflow-hidden text-slate-100 font-sans not-prose"
+  id="radar-sci-section"
+  data-lang={activeLang}
+>
+  <div class="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-rose-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-5 mb-6 relative z-10">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-xl shadow-inner">
+        🛰️
+      </div>
+      <div>
+        <h3 class="text-xl md:text-2xl font-black text-amber-400 font-serif tracking-tight m-0">
+          {t.title}
+        </h3>
+        <p class="text-xs font-mono text-slate-400 m-0 mt-0.5">
+          {t.subtitle}
+        </p>
+      </div>
+    </div>
+    <span class="px-3.5 py-1.5 rounded-full text-[11px] font-mono font-bold bg-amber-500/10 text-amber-300 border border-amber-500/30 flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      {t.badge}
+    </span>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 bg-slate-950/80 p-5 rounded-2xl border border-slate-800/80 mb-8 relative z-10">
+    <div class="space-y-2">
+      <label for="sciCommuneSelect" class="block text-xs font-mono uppercase tracking-wider text-amber-300 font-bold">
+        {t.selectLabel}
+      </label>
+      <div class="relative">
+        <select
+          id="sciCommuneSelect"
+          class="w-full bg-slate-900 text-slate-100 border border-slate-700 hover:border-amber-400 focus:border-amber-400 rounded-xl px-4 py-3 text-sm font-sans focus:outline-none transition appearance-none cursor-pointer"
+        >
+          {communesSci.map((c) => (
+            <option value={c.code} selected={c.code === '2A362'}>
+              {c.nom} ({c.dept}) — {c.sci_locaux.toLocaleString('fr-FR')} {t.optionUnits} · {c.sci_ha_nb} ha
+            </option>
+          ))}
+        </select>
+        <div class="absolute right-3.5 top-3.5 text-slate-400 pointer-events-none text-xs">▼</div>
+      </div>
+      <p class="text-[11px] text-slate-400 font-mono m-0" id="sciCommuneSubtitle"></p>
+    </div>
+
+    <div class="space-y-2">
+      <span class="block text-xs font-mono uppercase tracking-wider text-amber-300 font-bold">
+        {t.quickLabel}
+      </span>
+      <div class="flex flex-wrap gap-1.5">
+        {hotCommunes.map((h) => (
+          <button
+            type="button"
+            data-code={h.code}
+            class="sci-quick-btn px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-amber-500/20 text-slate-300 hover:text-amber-300 border border-slate-700 hover:border-amber-400/50 text-[11px] font-mono font-bold transition cursor-pointer"
+          >
+            {h.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 relative z-10">
+    <div class="bg-gradient-to-br from-amber-950/30 via-slate-900 to-slate-950 border border-amber-500/40 p-5 rounded-2xl flex flex-col justify-between space-y-3 shadow-lg">
+      <div>
+        <div class="text-[11px] font-mono uppercase text-amber-300 font-bold tracking-wider mb-1">
+          {t.builtTitle}
+        </div>
+        <div class="text-3xl font-black text-amber-400 font-mono my-1" id="sciBuiltDisplay">772</div>
+        <p class="text-xs text-slate-300 m-0" id="sciBuiltSub"></p>
+      </div>
+      <div class="bg-slate-950/80 p-3 rounded-xl border border-amber-500/20 text-[11px] font-mono space-y-1">
+        <div class="flex justify-between">
+          <span class="text-slate-400">{t.ratioLabel}</span>
+          <strong class="text-rose-400" id="sciRatioPopDisplay">25,8</strong>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">{t.sharePmLabel}</span>
+          <strong class="text-slate-200" id="sciSharePmDisplay">57,1 %</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-gradient-to-br from-cyan-950/30 via-slate-900 to-slate-950 border border-cyan-500/40 p-5 rounded-2xl flex flex-col justify-between space-y-3 shadow-lg">
+      <div>
+        <div class="text-[11px] font-mono uppercase text-cyan-300 font-bold tracking-wider mb-1">
+          {t.bareTitle}
+        </div>
+        <div class="text-3xl font-black text-cyan-400 font-mono my-1" id="sciBareHaDisplay">288,0 ha</div>
+        <p class="text-xs text-slate-300 m-0" id="sciBarePlotsSub"></p>
+      </div>
+      <div class="bg-slate-950/80 p-3 rounded-xl border border-cyan-500/20 text-[11px] font-mono space-y-1">
+        <div class="flex justify-between">
+          <span class="text-slate-400">{t.popLabel}</span>
+          <strong class="text-slate-200" id="sciPopDisplay">2 989</strong>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">{t.islandStockLabel}</span>
+          <strong class="text-cyan-300">9 473,8 ha</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-gradient-to-br from-rose-950/30 via-slate-900 to-slate-950 border border-rose-500/40 p-5 rounded-2xl flex flex-col justify-between space-y-3 shadow-lg">
+      <div>
+        <div class="text-[11px] font-mono uppercase text-rose-300 font-bold tracking-wider mb-1">
+          {t.rneTitle}
+        </div>
+        <div class="text-3xl font-black text-rose-400 font-mono my-1" id="sciRneMainDisplay">75,0 %</div>
+        <p class="text-xs text-slate-300 m-0" id="sciRneSub"></p>
+      </div>
+      <div class="bg-slate-950/80 p-3 rounded-xl border border-rose-500/20 text-[11px] font-mono space-y-1">
+        <div class="flex justify-between">
+          <span class="text-slate-400">{t.dvfLabel}</span>
+          <strong class="text-amber-300" id="sciDvfPriceDisplay">7 200 €/m² (+50,0 %)</strong>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">{t.tensionLabel}</span>
+          <strong class="text-rose-400" id="sciTensionDisplay"></strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-slate-950/90 border border-emerald-500/40 rounded-2xl p-5 space-y-4 relative z-10">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+      <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
+        {t.actionTitle}
+      </span>
+      <span class="text-[10px] font-mono text-slate-400 bg-slate-900 px-2.5 py-1 rounded border border-slate-800">
+        {t.attribution}
+      </span>
+    </div>
+
+    <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs font-serif text-slate-200 leading-relaxed" id="sciCouncilPreview">
+    </div>
+
+    <div class="flex flex-wrap gap-2.5">
+      <button
+        type="button"
+        id="sciCopyQuestionBtn"
+        class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono text-xs font-black transition cursor-pointer"
+      >
+        {t.copyQuestion}
+      </button>
+      <button
+        type="button"
+        id="sciCopyFicheBtn"
+        class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-mono text-xs font-bold transition cursor-pointer"
+      >
+        {t.copyFiche}
+      </button>
+      <button
+        type="button"
+        id="sciCopyTiktokBtn"
+        class="px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 font-mono text-xs font-bold transition cursor-pointer"
+      >
+        {t.copyTiktok}
+      </button>
+      <a
+        id="sciShareWaBtn"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-xs font-bold transition"
+      >
+        📲 WhatsApp
+      </a>
+      <a
+        id="sciShareXBtn"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-xs font-bold transition"
+      >
+        𝕏 {t.shareWord}
+      </a>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ communesSci, t }}>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sel = document.getElementById('sciCommuneSelect');
+    const quickBtns = document.querySelectorAll('.sci-quick-btn');
+    const copyQBtn = document.getElementById('sciCopyQuestionBtn');
+    const copyFBtn = document.getElementById('sciCopyFicheBtn');
+    const copyTBtn = document.getElementById('sciCopyTiktokBtn');
+
+    function fmt(n) {
+      return Number(n || 0).toLocaleString('fr-FR');
+    }
+
+    function fill(tpl, map) {
+      let s = tpl;
+      for (const [k, v] of Object.entries(map)) {
+        s = s.replaceAll('{' + k + '}', String(v));
+      }
+      return s;
+    }
+
+    function buildCouncilQuestion(c) {
+      const rneClause = c.rne_pct_hors_corse !== null
+        ? fill(t.rneClause, { hors: c.rne_hors_corse, verif: c.rne_verifiees, pct: c.rne_pct_hors_corse })
+        : '';
+      return fill(t.councilQuestion, {
+        nom: c.nom,
+        code: c.code,
+        locaux: fmt(c.sci_locaux),
+        sirens: fmt(c.sci_sirens),
+        ha: c.sci_ha_nb,
+        plots: fmt(c.sci_parcelles_nb),
+        rneClause,
+        prix: fmt(c.dvf_prix_m2),
+        evol: c.dvf_evol_5ans,
+      });
+    }
+
+    function updateRadar(code) {
+      const c = communesSci.find(x => x.code === code) || communesSci[0];
+      if (!c) return;
+
+      const ratio100 = c.pop > 0 ? ((c.sci_locaux / c.pop) * 100).toFixed(1) : '0.0';
+      const sharePm = c.pm_locaux > 0 ? ((c.sci_locaux / c.pm_locaux) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('sciCommuneSubtitle').textContent = fill(t.inseeLine, {
+        code: c.code, dept: c.dept, pop: fmt(c.pop)
+      });
+      document.getElementById('sciBuiltDisplay').textContent = `${fmt(c.sci_locaux)} ${t.unitsWord}`;
+      document.getElementById('sciBuiltSub').textContent = fill(t.builtSub, {
+        sirens: fmt(c.sci_sirens), pm: fmt(c.pm_locaux)
+      });
+      document.getElementById('sciRatioPopDisplay').textContent = `${ratio100} ${t.ratioUnit}`;
+      document.getElementById('sciSharePmDisplay').textContent = `${sharePm} %`;
+      document.getElementById('sciBareHaDisplay').textContent = `${c.sci_ha_nb} ha`;
+      document.getElementById('sciBarePlotsSub').textContent = fill(t.bareSub, {
+        plots: fmt(c.sci_parcelles_nb)
+      });
+      document.getElementById('sciPopDisplay').textContent = `${fmt(c.pop)} ${t.popUnit}`;
+
+      if (c.rne_pct_hors_corse !== null) {
+        document.getElementById('sciRneMainDisplay').textContent = fill(t.offIslandTag, { pct: c.rne_pct_hors_corse });
+        document.getElementById('sciRneSub').textContent = fill(t.rneAuditedSub, {
+          hors: c.rne_hors_corse, verif: c.rne_verifiees
+        });
+      } else {
+        document.getElementById('sciRneMainDisplay').textContent = `${fmt(c.dvf_prix_m2)} €/m²`;
+        document.getElementById('sciRneSub').textContent = fill(t.dvfFallbackSub, { evol: c.dvf_evol_5ans });
+      }
+
+      document.getElementById('sciDvfPriceDisplay').textContent = `${fmt(c.dvf_prix_m2)} €/m² (+${c.dvf_evol_5ans} %)`;
+      document.getElementById('sciTensionDisplay').textContent = (t.tensions && t.tensions[c.dvf_tension]) || c.dvf_tension;
+      document.getElementById('sciCouncilPreview').textContent = buildCouncilQuestion(c);
+
+      const msg = fill(t.shareMsg, {
+        nom: c.nom, code: c.code, locaux: fmt(c.sci_locaux), sirens: fmt(c.sci_sirens), ha: c.sci_ha_nb
+      });
+      document.getElementById('sciShareWaBtn').setAttribute('href', `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`);
+      document.getElementById('sciShareXBtn').setAttribute('href', `https://twitter.com/intent/tweet?text=${encodeURIComponent(msg)}`);
+    }
+
+    if (sel) {
+      sel.addEventListener('change', (e) => updateRadar(e.target.value));
+      updateRadar(sel.value);
+    }
+
+    quickBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const code = btn.getAttribute('data-code');
+        if (sel && code) {
+          sel.value = code;
+          updateRadar(code);
+        }
+      });
+    });
+
+    function flashBtn(btn) {
+      const orig = btn.innerHTML;
+      btn.innerHTML = t.copied;
+      setTimeout(() => { btn.innerHTML = orig; }, 2000);
+    }
+
+    if (copyQBtn && sel) {
+      copyQBtn.addEventListener('click', () => {
+        const c = communesSci.find(x => x.code === sel.value) || communesSci[0];
+        navigator.clipboard.writeText(buildCouncilQuestion(c)).then(() => flashBtn(copyQBtn));
+      });
+    }
+
+    if (copyFBtn && sel) {
+      copyFBtn.addEventListener('click', () => {
+        const c = communesSci.find(x => x.code === sel.value) || communesSci[0];
+        const ratio = c.pop > 0 ? ((c.sci_locaux / c.pop) * 100).toFixed(1) : '0.0';
+        const txt = fill(t.ficheText, {
+          NOM: c.nom.toUpperCase(), code: c.code, pop: fmt(c.pop),
+          locaux: fmt(c.sci_locaux), sirens: fmt(c.sci_sirens), ratio,
+          ha: c.sci_ha_nb, plots: fmt(c.sci_parcelles_nb),
+          prix: fmt(c.dvf_prix_m2), evol: c.dvf_evol_5ans
+        });
+        navigator.clipboard.writeText(txt).then(() => flashBtn(copyFBtn));
+      });
+    }
+
+    if (copyTBtn && sel) {
+      copyTBtn.addEventListener('click', () => {
+        const c = communesSci.find(x => x.code === sel.value) || communesSci[0];
+        const ratio = c.pop > 0 ? ((c.sci_locaux / c.pop) * 100).toFixed(1) : '0.0';
+        const script = fill(t.tiktokScript, {
+          NOM: c.nom.toUpperCase(), nom: c.nom, pop: fmt(c.pop),
+          locaux: fmt(c.sci_locaux), sirens: fmt(c.sci_sirens), ratio, ha: c.sci_ha_nb
+        });
+        navigator.clipboard.writeText(script).then(() => flashBtn(copyTBtn));
+      });
+    }
+  });
+</script>

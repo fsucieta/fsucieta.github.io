@@ -1,3 +1,4 @@
+import { renderEnquete05FullHtml } from './enquete05FullI18n';
 export type Lang6 = 'it' | 'es' | 'pt' | 'ru' | 'zh' | 'ja';
 
 export interface UiLabels {
@@ -31,7 +32,7 @@ export const uiLabels: Record<Lang6, UiLabels> = {
     pubDate: "DATA DI PUBBLICAZIONE",
     openDataTools: "STRUMENTI OPEN DATA",
     forensicStandard: "NORMA FORENSE",
-    backTo10: "← Ritorna alle 10 inchieste sigillate",
+    backTo10: "← Ritorna alle 11 inchieste sigillate",
     supportBtn: "SOSTENERE L'INCHIESTA",
     donShort: "DONA",
     isoCardBadge: "ISO 27037 SCELLATO",
@@ -54,7 +55,7 @@ export const uiLabels: Record<Lang6, UiLabels> = {
     pubDate: "FECHA DE PUBLICACIÓN",
     openDataTools: "HERRAMIENTAS OPEN DATA",
     forensicStandard: "NORMA FORENSE",
-    backTo10: "← Volver a las 10 investigaciones selladas",
+    backTo10: "← Volver a las 11 investigaciones selladas",
     supportBtn: "APOYAR LA INVESTIGACIÓN",
     donShort: "DONAR",
     isoCardBadge: "ISO 27037 SELLADO",
@@ -77,7 +78,7 @@ export const uiLabels: Record<Lang6, UiLabels> = {
     pubDate: "DATA DE PUBLICAÇÃO",
     openDataTools: "FERRAMENTAS OPEN DATA",
     forensicStandard: "NORMA FORENSE",
-    backTo10: "← Voltar às 10 investigações seladas",
+    backTo10: "← Voltar às 11 investigações seladas",
     supportBtn: "APOIAR A INVESTIGAÇÃO",
     donShort: "DOAR",
     isoCardBadge: "ISO 27037 SELADO",
@@ -100,7 +101,7 @@ export const uiLabels: Record<Lang6, UiLabels> = {
     pubDate: "ДАТА ПУБЛИКАЦИИ",
     openDataTools: "ИНСТРУМЕНТЫ OPEN DATA",
     forensicStandard: "СУДЕБНЫЙ СТАНДАРТ",
-    backTo10: "← Вернуться к 10 расследованиям",
+    backTo10: "← Вернуться к 11 расследованиям",
     supportBtn: "ПОДДЕРЖАТЬ РАССЛЕДОВАНИЕ",
     donShort: "ДОНАТ",
     isoCardBadge: "ISO 27037 ЗАВЕРЕНО",
@@ -123,7 +124,7 @@ export const uiLabels: Record<Lang6, UiLabels> = {
     pubDate: "发布日期",
     openDataTools: "开源数据工具",
     forensicStandard: "司法鉴定标准",
-    backTo10: "← 返回全部 10 项封存调查",
+    backTo10: "← 返回全部 11 项封存调查",
     supportBtn: "支持本项调查",
     donShort: "捐助",
     isoCardBadge: "ISO 27037 已封存",
@@ -146,7 +147,7 @@ export const uiLabels: Record<Lang6, UiLabels> = {
     pubDate: "公開日",
     openDataTools: "オープンデータ解析ツール",
     forensicStandard: "フォレンジック規格",
-    backTo10: "← 10件の封緘調査ファイルへ戻る",
+    backTo10: "← 11件の封緘調査ファイルへ戻る",
     supportBtn: "この調査を支援する",
     donShort: "寄付",
     isoCardBadge: "ISO 27037 封緘済み",
@@ -252,8 +253,11 @@ ${solHtml}
   <p class="text-xs text-slate-300 font-sans mb-4">${u.munitionsTitle}</p>
   <div class="flex flex-wrap gap-3 font-mono text-xs">
     <a href="/transmissions/${d.transmissionSlug}/01_KIT_PRESSE_INVESTIGATION/" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-rose-300 border border-rose-500/30 font-bold">📰 Press Kit →</a>
+    ${d.transmissionSlug === 'enquete-05-sci-non-residentes' ? `<a href="/transmissions/${d.transmissionSlug}/01_KIT_PRESSE_INVESTIGATION.pdf" download="01_KIT_PRESSE_INVESTIGATION.pdf" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold">📥 PDF</a>` : ''}
     <a href="/transmissions/${d.transmissionSlug}/02_BORDEREAU_TRANSMISSION_JUDICIAIRE/" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 font-bold">⚖️ Legal Dossier →</a>
+    ${d.transmissionSlug === 'enquete-05-sci-non-residentes' ? `<a href="/transmissions/${d.transmissionSlug}/02_BORDEREAU_TRANSMISSION_JUDICIAIRE.pdf" download="02_BORDEREAU_TRANSMISSION_JUDICIAIRE.pdf" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold">📥 PDF</a>` : ''}
     <a href="/transmissions/${d.transmissionSlug}/03_NOTE_INTERPELLATION_PARLEMENTAIRE/" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 font-bold">🏛️ Motion / Bill →</a>
+    ${d.transmissionSlug === 'enquete-05-sci-non-residentes' ? `<a href="/transmissions/${d.transmissionSlug}/03_NOTE_INTERPELLATION_PARLEMENTAIRE.pdf" download="03_NOTE_INTERPELLATION_PARLEMENTAIRE.pdf" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold">📥 PDF</a>` : ''}
   </div>
 </div>
 
@@ -2085,6 +2089,194 @@ const dataById: Record<number, Record<Lang6, EnqueteContentData>> = {
       ],
       transmissionSlug: "enquete-28-naufrage-muvitarra"
     }
+  },
+  5: {
+    it: {
+      title: "Colonizzati tramite Casella Postale: L'Ombra Era la Loro Unica Forza, Ecco le Nostre Armi",
+      subtitle: "Audit integrale su 360 comuni (DGFiP 2026 × RNE): 50%–75% delle SCI costiere è domiciliato fuori dalla Corsica. Senza passare dal catasto controllano 37.799 immobili, 21.498 particelle (9.473,8 ha), spingono i prezzi fino a +61% e sottraggono ~29 M€/anno.",
+      category: "TERRITORIO & FISCO",
+      date: "Novembre 2026",
+      author: "Cellula d'Investigazione L'OCHJU",
+      chapeau: "Nessun complotto occulto ma una falla precisa della legge francese trasforma la terra corsa in quote mobili negoziate a Parigi, Lione o Lugano senza aggiornare il catasto. Analizzando gli archivi fiscali DGFiP 2026 (37.799 immobili di 12.912 società e 21.498 particelle su 9.473,8 ettari) e 1.860 SIREN al RNE, L'OCHJU espone la colonizzazione tramite casella postale e consegna ai sindaci e ai cittadini 5 leggi per riprendere i villaggi.",
+      imageCaption: "📷 Dittico reale 50/50 (stile Ghibli-Noir) — A sinistra: Palombaggia, Porto-Vecchio (2A247 · 2.725 immobili in SCI, 54,9% fuori dall'isola — da dronepicr / Wikimedia Commons, CC BY 2.0). A destra: 122 avenue des Champs-Élysées, Parigi 8° (37 società 68.20B a questo solo indirizzo su 154 con il 15 av. Victor-Hugo — da Panoramax / Licenza Aperta).",
+      metrics: [
+        { label: "Immobili in SCI (Fisco 2026)", value: "37.799 unità", sub: "12.912 SIREN in 324 / 360 comuni (90%)", colorClass: "text-amber-400" },
+        { label: "Terreni Nudi (Code 6540)", value: "9.473,8 ha", sub: "21.498 particelle (1.912 edificabili / 346,1 ha)", colorClass: "text-cyan-400" },
+        { label: "Roccaforti Costiere", value: "50% – 75%", sub: "SCI fuori dalla Corsica (Zonza 75%, Lumio 69,5%)", colorClass: "text-rose-400" },
+        { label: "Perdita Fiscale Stimata", value: "29,08 M€/anno", sub: "290,79 M€ in 10 anni (125 € vs 285.000 €)", colorClass: "text-emerald-400" }
+      ],
+      householdSummary: "A Lumio si contano 37,3 locali in SCI ogni 100 residenti (contro 6,9 a Bastia). Vendendo quote fuori catasto, il sindaco ignora i veri proprietari mentre i giovani corsi (reddito mediano 20.500 €/anno) sono esclusi da prezzi fino a 9.200 €/m².",
+      proofs: [
+        { title: "Audit DGFiP 2026 × 1.860 SIREN RNE", detail: "Zonza 75%, Lumio 69,5%, Pietrosella 66,7%, Porticcio 61,7%, Porto-Vecchio 54,9%, Calvi 50,3%, Bonifacio 50,0%, Bastia 5,7%" },
+        { title: "Poli Parigini, Offshore & Sinergia 2038", detail: "122 Champs-Élysées (37 SCI), 15 Victor Hugo (117 SCI), 22 società estere + minaccia successoria 2038 (Enq. 02) e 630 M€ crediti speculativi (Enq. 22)" }
+      ],
+      auditParagraphs: [
+        "L'articolo 529 del Codice civile qualifica le quote di SCI come beni mobili: la loro cessione sfugge al catasto (Decreto 55-22) e al diritto di prelazione comunale, mentre il prestito interno del socio abbatte la tassa a 125 € fissi destinati allo Stato (0 € per la Corsica). Oltre l'80% dei soci risiede fiscalmente sul continente francese.",
+        "Con 5 leggi conformi alla sentenza CGUE Cali Apartments (2020) e azioni comunali immediate (DPUR, ZAD, Bail Réel Solidaire), la Corsica può sbloccare 74,08 M€/anno per costruire ~370 alloggi permanenti all'anno e garantire lavoro stabile agli artigiani locali."
+      ],
+      solutionsList: [
+        "Pubblicazione obbligatoria al catasto entro 15 giorni (penale 500 €/giorno) e diritto di prelazione dall'1% delle quote.",
+        "Nullità automatica delle cessioni se il reale domicilio fiscale (soglia RBE abbassata al 10%) viene occultato.",
+        "Sovrattassa del 200% sulle seconde case societarie senza 5 anni di residenza fiscale (45 M€/anno destinati al BRS).",
+        "Tassazione sul valore lordo reale dell'immobile (divieto di dedurre i prestiti interni dei soci) e devoluzione del 5,70% alla Corsica."
+      ],
+      transmissionSlug: "enquete-05-sci-non-residentes"
+    },
+    es: {
+      title: "Colonizados por Apartado Postal: Su Única Fuerza Era la Sombra, Aquí Están Nuestras Armas",
+      subtitle: "Auditoría integral de 360 municipios (DGFiP 2026 × RNE): 50%–75% de las SCI costeras están domiciliadas fuera de Córcega. Sin pasar por el catastro controlan 37.799 bienes, 21.498 parcelas (9.473,8 ha), disparan los precios +61% y restan ~29 M€/año.",
+      category: "TERRITORIO Y FISCALIDAD",
+      date: "Noviembre de 2026",
+      author: "Célula de Investigación L'OCHJU",
+      chapeau: "No hay fatalidad geográfica: una brecha precisa de la ley francesa convierte la tierra corsa en participaciones mobiliarias negociadas en París, Lyon o Lugano sin alterar el catastro municipal. Cruzando los archivos DGFiP 2026 (37.799 inmuebles de 12.912 empresas y 21.498 parcelas sobre 9.473,8 ha) con 1.860 SIREN del RNE, L'OCHJU revela la colonización por apartado postal y entrega 5 leyes para recuperar nuestros pueblos.",
+      imageCaption: "📷 Díptico real 50/50 (estilo Ghibli-Noir) — Izquierda: Palombaggia, Porto-Vecchio (2A247 · 2.725 inmuebles en SCI, 54,9% fuera de la isla — según dronepicr / Wikimedia Commons, CC BY 2.0). Derecha: 122 avenue des Champs-Élysées, París 8.º (37 sociedades 68.20B en esta única dirección de las 154 censadas junto al 15 av. Victor-Hugo — según Panoramax / Licencia Abierta).",
+      metrics: [
+        { label: "Bienes en SCI (Fisco 2026)", value: "37.799 bienes", sub: "12.912 SIREN en 324 / 360 municipios (90%)", colorClass: "text-amber-400" },
+        { label: "Suelo Rústico y Solar (6540)", value: "9.473,8 ha", sub: "21.498 parcelas (1.912 edificables / 346,1 ha)", colorClass: "text-cyan-400" },
+        { label: "Bastiones Costeros", value: "50% – 75%", sub: "SCI fuera de Córcega (Zonza 75%, Lumio 69,5%)", colorClass: "text-rose-400" },
+        { label: "Pérdida Fiscal Estimada", value: "29,08 M€/año", sub: "290,79 M€ en 10 años (125 € vs 285.000 €)", colorClass: "text-emerald-400" }
+      ],
+      householdSummary: "En Lumio ya hay 37,3 bienes en SCI por cada 100 habitantes (frente a 6,9 en Bastia). Al vender participaciones fuera del catastro, el alcalde desconoce quién posee el pueblo mientras los jóvenes corsos (20.500 €/año de renta mediana) quedan expulsados por precios de hasta 9.200 €/m².",
+      proofs: [
+        { title: "Auditoría DGFiP 2026 × 1.860 SIREN RNE", detail: "Zonza 75%, Lumio 69,5%, Pietrosella 66,7%, Porticcio 61,7%, Porto-Vecchio 54,9%, Calvi 50,3%, Bonifacio 50,0%, Bastia 5,7%" },
+        { title: "Fábricas en París, Offshores y Pinza 2038", detail: "122 Champs-Élysées (37 SCI), 15 Victor Hugo (117 SCI), 22 entidades extranjeras + bomba sucesoria 2038 (Inv. 02) y 630 M€ crédito especulativo (Inv. 22)" }
+      ],
+      auditParagraphs: [
+        "El artículo 529 del Código Civil califica las participaciones de SCI como bienes muebles: su venta elude el catastro (Decreto 55-22) y el tanteo municipal, y la cesión del préstamo interno tributa 125 € fijos para el Estado central (0 € para Córcega). Más del 80% de los socios residen fiscalmente en Francia continental.",
+        "Con 5 leyes conformes a la sentencia TJUE Cali Apartments (2020) y medidas municipales inmediatas (DPUR, ZAD, Bail Réel Solidaire), Córcega puede desbloquear 74,08 M€/año para construir ~370 viviendas permanentes al año y garantizar empleo estable todo el año."
+      ],
+      solutionsList: [
+        "Inscripción catastral obligatoria en 15 días (multa 500 €/día) y tanteo municipal desde el 1% de participaciones.",
+        "Nulidad automática de la venta si se oculta la residencia fiscal real (umbral RBE reducido al 10%).",
+        "Recargo del 200% a segundas residencias societarias sin 5 años de residencia fiscal (45 M€/año para BRS).",
+        "Tributación sobre el valor bruto real (sin deducir préstamos internos) y retorno del 5,70% a Córcega."
+      ],
+      transmissionSlug: "enquete-05-sci-non-residentes"
+    },
+    pt: {
+      title: "Colonizados por Caixa Postal: A Sombra Era a Sua Única Força, Eis as Nossas Armas",
+      subtitle: "Auditoria integral em 360 municípios (DGFiP 2026 × RNE): 50%–75% das SCI costeiras estão domiciliadas fora da Córsega. Sem registo cadastral controlam 37.799 imóveis, 21.498 parcelas (9.473,8 ha), elevam preços +61% e subtraem ~29 M€/ano.",
+      category: "TERRITÓRIO & FISCALIDADE",
+      date: "Novembro de 2026",
+      author: "Célula de Investigação L'OCHJU",
+      chapeau: "Não é fatalidade geográfica: uma lacuna precisa da lei francesa transforma o solo corso em quotas mobiliárias negociadas em Paris, Lyon ou Lugano sem alterar uma linha do cadastro municipal. Cruzando os registos DGFiP 2026 (37.799 edifícios de 12.912 empresas e 21.498 parcelas em 9.473,8 ha) com 1.860 SIREN do RNE, L'OCHJU expõe a colonização por caixa postal e entrega 5 leis para recuperar as nossas aldeias.",
+      imageCaption: "📷 Díptico real 50/50 (estilo Ghibli-Noir) — Esquerda: Palombaggia, Porto-Vecchio (2A247 · 2.725 imóveis em SCI, 54,9% fora da ilha — a partir de dronepicr / Wikimedia Commons, CC BY 2.0). Direita: 122 avenue des Champs-Élysées, Paris 8.º (37 entidades 68.20B neste único endereço entre as 154 identificadas com o n.º 15 da av. Victor-Hugo — a partir de Panoramax / Licença Aberta).",
+      metrics: [
+        { label: "Bens em SCI (Fisco 2026)", value: "37.799 bens", sub: "12.912 SIREN em 324 / 360 municípios (90%)", colorClass: "text-amber-400" },
+        { label: "Terrenos Nus (Código 6540)", value: "9.473,8 ha", sub: "21.498 parcelas (1.912 urbanizáveis / 346,1 ha)", colorClass: "text-cyan-400" },
+        { label: "Bastiões Costeiros", value: "50% – 75%", sub: "SCI fora da Córsega (Zonza 75%, Lumio 69,5%)", colorClass: "text-rose-400" },
+        { label: "Perda Fiscal Estimada", value: "29,08 M€/ano", sub: "290,79 M€ em 10 anos (125 € vs 285.000 €)", colorClass: "text-emerald-400" }
+      ],
+      householdSummary: "Em Lumio existem já 37,3 imóveis em SCI por cada 100 habitantes (contra 6,9 em Bastia). Vendendo quotas fora do cadastro, o autarca desconhece quem detém a aldeia enquanto os jovens corsos (rendimento mediano 20.500 €/ano) são expulsos por preços até 9.200 €/m².",
+      proofs: [
+        { title: "Auditoria DGFiP 2026 × 1.860 SIREN RNE", detail: "Zonza 75%, Lumio 69,5%, Pietrosella 66,7%, Porticcio 61,7%, Porto-Vecchio 54,9%, Calvi 50,3%, Bonifacio 50,0%, Bastia 5,7%" },
+        { title: "Fábricas em Paris, Offshores & Pinça 2038", detail: "122 Champs-Élysées (37 SCI), 15 Victor Hugo (117 SCI), 22 entidades estrangeiras + bomba sucessória 2038 (Inq. 02) e 630 M€ crédito especulativo (Inq. 22)" }
+      ],
+      auditParagraphs: [
+        "O artigo 529.º do Código Civil classifica as quotas de SCI como bens móveis: a venda escapa ao cadastro (Decreto 55-22) e à preferência municipal, tributando o empréstimo interno a 125 € fixos para Paris (0 € para a Córsega). Mais de 80% dos sócios residem fiscalmente no continente francês.",
+        "Com 5 leis conformes ao acórdão TJUE Cali Apartments (2020) e ação municipal imediata (DPUR, ZAD, Bail Réel Solidaire), a Córsega pode mobilizar 74,08 M€/ano para construir ~370 habitações permanentes anuais e garantir trabalho todo o ano aos artesãos locais."
+      ],
+      solutionsList: [
+        "Registo cadastral obrigatório em 15 dias (multa 500 €/dia) e preferência municipal a partir de 1% das quotas.",
+        "Nulidade automática se o domicílio fiscal real (limiar RBE reduzido para 10%) for ocultado.",
+        "Sobretaxa de 200% em residências secundárias societárias sem 5 anos de residência fiscal (45 M€/ano para BRS).",
+        "Tributação sobre o valor bruto real (sem deduzir empréstimos internos) com devolução integral dos 5,70% à Córsega."
+      ],
+      transmissionSlug: "enquete-05-sci-non-residentes"
+    },
+    ru: {
+      title: "Колонизация через абонентский ящик: их единственной силой была тень — вот наше оружие",
+      subtitle: "Сплошной аудит 360 коммун (DGFiP 2026 × RNE): от 50% до 75% прибрежных SCI зарегистрированы вне Корсики. В обход кадастра они удерживают 37 799 зданий и 21 498 участков (9 473,8 га), разгоняют цены на +61% и выводят ~29 млн €/год.",
+      category: "ЗЕМЛЯ И НАЛОГИ",
+      date: "Ноябрь 2026",
+      author: "Исследовательская ячейка L'OCHJU",
+      chapeau: "Никакого тайного заговора нет: конкретная лазейка во французском праве превращает корсиканскую землю в анонимные доли компаний, торгуемые в Париже, Лионе или Лугано без единой записи в кадастре. Проанализировав все налоговые базы DGFiP 2026 (37 799 объектов у 12 912 фирм и 21 498 участков на 9 473,8 га) и 1 860 SIREN в RNE, L'OCHJU вскрывает колонизацию через абонентский ящик и дает 5 законов для возврата деревень.",
+      imageCaption: "📷 Реальный диптих 50/50 (стилизация Ghibli-Noir) — Слева: Паломбаджа, Порто-Веккьо (2A247 · 2 725 объектов в SCI, 54,9% вне острова — на основе dronepicr / Wikimedia Commons, CC BY 2.0). Справа: Елисейские Поля, 122, Париж (37 структур 68.20B по одному адресу из 154, выявленных вместе с авеню Виктор-Гюго, 15 — на основе Panoramax / Открытая лицензия).",
+      metrics: [
+        { label: "Объекты SCI (ФНС 2026)", value: "37 799 ед.", sub: "12 912 фирм в 324 / 360 коммунах (90%)", colorClass: "text-amber-400" },
+        { label: "Пустые земли (Код 6540)", value: "9 473,8 га", sub: "21 498 участков (1 912 под застройку / 346,1 га)", colorClass: "text-cyan-400" },
+        { label: "Прибрежные бастионы", value: "50% – 75%", sub: "SCI вне Корсики (Дзондза 75%, Люмио 69,5%)", colorClass: "text-rose-400" },
+        { label: "Оценка потерь налогов", value: "29,08 млн €/г", sub: "290,79 млн € за 10 лет (125 € vs 285 000 €)", colorClass: "text-emerald-400" }
+      ],
+      householdSummary: "В Люмио на каждых 100 жителей уже приходится 37,3 объекта в SCI (против 6,9 в Бастии). При продаже долей вне кадастра мэр даже не знает владельцев земли, а молодежь с медианным доходом 20 500 €/год вытесняется ценами до 9 200 €/м².",
+      proofs: [
+        { title: "Аудит DGFiP 2026 × 1 860 SIREN RNE", detail: "Дзондза 75%, Люмио 69,5%, Пьетрозелла 66,7%, Портиччо 61,7%, Порто-Веккио 54,9%, Кальви 50,3%, Бонифачо 50,0%, Бастия 5,7%" },
+        { title: "Парижские адреса, офшоры и ловушка 2038", detail: "122 Champs-Élysées (37 SCI), 15 Victor Hugo (117 SCI), 22 иностранные фирмы + кризис наследства 2038 (Рас. 02) и 630 млн € спекулятивных кредитов (Рас. 22)" }
+      ],
+      auditParagraphs: [
+        "Статья 529 Гражданского кодекса приравнивает доли SCI к движимому имуществу: сделки обходят кадастр (Декрет 55-22) и право выкупа мэрий, а продажа внутреннего долга облагается лишь фиксированным сбором 125 € в бюджет Франции (0 € Корсике). Свыше 80% бенефициаров — налоговые резиденты континентальной Франции.",
+        "Пять законов, опирающихся на решение Суда ЕС Cali Apartments (2020), и немедленные меры мэрий (DPUR, ZAD, Bail Réel Solidaire) позволят мобилизовать 74,08 млн €/год для строительства ~370 постоянных квартир ежегодно."
+      ],
+      solutionsList: [
+        "Обязательная регистрация в кадастре за 15 дней (штраф 500 €/день) и право выкупа с 1% долей.",
+        "Автоматическая ничтожность сделки при сокрытии реального налогового резидентства (порог RBE 10%).",
+        "Надбавка 200% на корпоративное второе жилье без 5-летнего налогового резидентства (45 млн €/год в фонд BRS).",
+        "Налогообложение полной стоимости объекта без вычета внутренних займов и возврат 5,70% сбора Корсике."
+      ],
+      transmissionSlug: "enquete-05-sci-non-residentes"
+    },
+    zh: {
+      title: "被邮政信箱殖民：黑暗曾是他们唯一的力量，这就是我们的武器",
+      subtitle: "全岛360个市镇全面审计（DGFiP 2026 × RNE）：50%至75%的沿海持房公司 (SCI) 注册在岛外，绕开地籍控制 37,799 处建筑与 21,498 块空地（9,473.8公顷），推高房价 +61% 并致每年流失约2908万欧元。",
+      category: "土地与税收",
+      date: "2026年11月",
+      author: "L'OCHJU 调查小组",
+      chapeau: "这并非宿命，而是法国法律的一个精确漏洞将科西嘉土地变成了可在巴黎、里昂或卢加诺交易且不更新市政地籍的动产股权。通过分析2026年税务总局全量数据（12,912家公司持有的 37,799 处建筑、9,473.8公顷 21,498 块未建土地）并核查1,860家企业登记信息，L'OCHJU 揭露邮政信箱式的土地殖民，并提供5项法律武器。",
+      imageCaption: "📷 真实 50/50 对比双联图（吉卜力暗黑风格化）— 左：韦基奥港帕隆巴贾湾（2A247 · 2,725 处 SCI 房产，54.9% 注册于岛外 — 基于 dronepicr / Wikimedia Commons, CC BY 2.0）。右：巴黎第八区香榭丽舍大街 122 号（仅此一址即注册 37 家 68.20B 地产空壳公司，与维克多·雨果大道 15 号合计达 154 家 — 基于 Panoramax / 开放许可）。",
+      metrics: [
+        { label: "实际控制规模 (2026税局)", value: "37,799 处", sub: "12,912 家企业分布于 324/360 市镇 (90%)", colorClass: "text-amber-400" },
+        { label: "未建土地储备 (6540类)", value: "9,473.8 公顷", sub: "21,498 块土地（含 1,912 块可建地 / 346.1公顷）", colorClass: "text-cyan-400" },
+        { label: "沿海岛外控股比例", value: "50% – 75%", sub: "宗扎 75%，卢米奥 69.5%，彼得罗塞拉 66.7%", colorClass: "text-rose-400" },
+        { label: "地方财政估算损失", value: "2908万 €/年", sub: "十年 2.9079亿 €（125 € 替代 28.5万 €）", colorClass: "text-emerald-400" }
+      ],
+      householdSummary: "在卢米奥每100名常住居民对应高达37.3处SCI房产（巴斯蒂亚仅6.9处）。通过地籍外转让股权，市长甚至无法知晓谁拥有村庄，本地中位年收入仅20,500欧元的家庭被高达 9,200 €/m² 的房价彻底挤出。",
+      proofs: [
+        { title: "DGFiP 2026 × 1,860个RNE企业核查", detail: "宗扎75%、卢米奥69.5%、彼得罗塞拉66.7%、波尔蒂乔61.7%、韦基奥港54.9%、卡尔维50.3%、博尼法乔50.0%、巴斯蒂亚5.7%" },
+        { title: "巴黎空壳地址、境外实体与2038危机", detail: "香榭丽舍122号(37家)、雨果15号(117家)、22家境外公司 + 2038继承炸弹(调查02)及6.3亿€投机信贷(调查22)" }
+      ],
+      auditParagraphs: [
+        "民法典第529条将SCI股权视为动产，使其绕开市政地籍与优先购买权（第55-22号法令），股东内部借款更以仅125欧元固定税费交割（地方获0欧元）。超过80%的受益人为法国本土税务居民。",
+        "依据欧盟法院 Cali Apartments 判例 (2020) 推行5项法案及市政立即行动（DPUR、ZAD、BRS土地信托），每年可筹集 7,408 万欧元用于建造约 370 套常住居民保障房并保障建筑工匠全年就业。"
+      ],
+      solutionsList: [
+        "强制15日内在市政地籍公示股权交易（违者每日罚500 €），并赋予1%股权起算的优先购买权。",
+        "若隐瞒实际税务居住地（受益人门槛降至10%），股权转让自动无效。",
+        "对无5年本地税务居住记录的公司房产征收200%附加税（4500万€/年专款用于BRS建房）。",
+        "按房产总值计税，禁止扣除股东内部借款，并将5.70%交易税全额留归科西嘉与市镇。"
+      ],
+      transmissionSlug: "enquete-05-sci-non-residentes"
+    },
+    ja: {
+      title: "私書箱による植民地化：闇だけが彼らの力だった——これが我々の武器だ",
+      subtitle: "全360自治体完全監査（DGFiP 2026 × RNE）：沿岸所有法人 (SCI) の50%〜75%が島外登記。土地台帳を経由せず37,799物件と21,498区画（9,473.8ha）を保有し、住宅価格を+61%押し上げ、年約2,908万€を逸失。",
+      category: "土地・税制",
+      date: "2026年11月",
+      author: "L'OCHJU 調査部門",
+      chapeau: "地理的宿命ではなく、フランス法の具体的な抜け穴がコルシカの土地をパリやリヨン、ルガノで取引可能な無記名の動産株式に変えています。2026年税務台帳全体（12,912社が保有する37,799物件、9,473.8ha・21,498区画の未建築地）と1,860社の企業登記を照合し、L'OCHJUは私書箱による土地支配を暴き、村を取り戻す5つの法的手段を提示します。",
+      imageCaption: "📷 実写 50/50 対比二連図（ジブリ・ノワール調）— 左：ポルト＝ヴェッキオ・パロンバッジャ湾（2A247・SCI保有 2,725物件、54.9%が島外登記 — dronepicr / Wikimedia Commons, CC BY 2.0 を基に加工）。右：パリ8区シャンゼリゼ通り122番地（ヴィクトル＝ユゴー通り15番地と合わせ計154社のうち37社が単独登記 — Panoramax / オープンライセンスを基に加工）。",
+      metrics: [
+        { label: "実際の保有規模 (2026税務)", value: "37,799件", sub: "12,912社が 324/360 自治体で保有 (90%)", colorClass: "text-amber-400" },
+        { label: "未建築地ストック (コード6540)", value: "9,473.8 ha", sub: "21,498区画（うち建築可能地1,912区画 / 346.1ha）", colorClass: "text-cyan-400" },
+        { label: "沿岸部の島外支配率", value: "50% – 75%", sub: "ゾンザ75%、ルミオ69.5%、ピエトロゼッラ66.7%", colorClass: "text-rose-400" },
+        { label: "年間税収損失 (推計)", value: "年2,908万€", sub: "10年で2億9,079万€ (125€ vs 28.5万€)", colorClass: "text-emerald-400" }
+      ],
+      householdSummary: "ルミオでは住民100人あたり37.3件のSCI物件が存在します（バスティアは6.9件）。台帳外で株式が売買されるため市長すら所有者を把握できず、年収中央値20,500€の地元世帯は最高9,200€/m²の価格から締め出されています。",
+      proofs: [
+        { title: "DGFiP 2026 × 1,860社 RNE完全監査", detail: "ゾンザ75%、ルミオ69.5%、ピエトロゼッラ66.7%、ポルティッチョ61.7%、ポルト＝ヴェッキオ54.9%、カルヴィ50.3%、ボニファシオ50.0%、バスティア5.7%" },
+        { title: "パリ集中住所・外国法人・2038年危機", detail: "シャンゼリゼ122番(37社)、ヴィクトル・ユーゴー15番(117社)、外国法人22社＋2038年相続爆弾(調査02)と6.3億€投機融資(調査22)" }
+      ],
+      auditParagraphs: [
+        "民法529条によりSCI株式は動産とみなされ、土地台帳（政令55-22）と自治体の先買権を回避できます。内部貸付の譲渡は国庫への定額125€課税（コルシカへは0€）となります。実質所有者の80%以上はフランス本土の納税者です。",
+        "EU司法裁判所 Cali Apartments 判決（2020年）に適合する5法案と自治体の即時措置（DPUR・ZAD・連帯土地信託BRS）により、年7,408万€を確保し年約370戸の定住住宅と通年雇用を実現できます。"
+      ],
+      solutionsList: [
+        "15日以内の土地台帳登記義務化（遅延罰則500€/日）および株式1%からの先買権付与。",
+        "実質的納税地（RBE開示基準を10%へ引下げ）を隠蔽した譲渡の自動無効化。",
+        "島内5年居住実態のない法人所有別荘への200%課税強化（年4,500万€をBRS住宅へ充当）。",
+        "内部貸付の控除を禁止し不動産総額に課税、5.70%の移転税をコルシカと自治体へ全額還元。"
+      ],
+      transmissionSlug: "enquete-05-sci-non-residentes"
+    }
   }
 };
 
@@ -2105,6 +2297,6 @@ export function getTranslatedEnquete(id: number, lang: string): TranslatedEnquet
     author: item.author,
     chapeau: item.chapeau,
     imageCaption: item.imageCaption,
-    bodyHtml: renderHtml(key, item)
+    bodyHtml: id === 5 ? renderEnquete05FullHtml(key) : renderHtml(key, item)
   };
 }

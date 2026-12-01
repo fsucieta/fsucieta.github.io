@@ -1,20 +1,22 @@
 ﻿---
-import SoutienCitoyen from '../../components/SoutienCitoyen.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import SimulateurFiscalCommunes from '../../components/SimulateurFiscalCommunes.astro';
+import RadarSciCommunes from '../../components/RadarSciCommunes.astro';
 import CarteEnergieCorse from '../../components/CarteEnergieCorse.astro';
 import SimulateurRacketCarburant from '../../components/SimulateurRacketCarburant.astro';
 import ShareButtons from '../../components/ShareButtons.astro';
 import AudioBriefing from '../../components/AudioBriefing.astro';
 import InvestigationHeader from '../../components/InvestigationHeader.astro';
 import PiecesJustificativesSection from '../../components/PiecesJustificativesSection.astro';
+import SimulateurDeportationSante from '../../components/SimulateurDeportationSante.astro';
 import DebatCitoyenGiscus from '../../components/DebatCitoyenGiscus.astro';
 
 export async function getStaticPaths() {
   const enquetes = await getCollection('enquetes');
   // SANCTUARISATION STRICTE : Uniquement les 7 enquêtes officiellement finalisées
-  const allowedIds = [2, 5, 27, 7, 23, 28, 26, 4, 18, 11, 22];
+  // 901 = Hors-Série SPL Ametarra (APERÇU LOCAL — à retirer avant tout build/déploiement tant que non validé)
+  const allowedIds = [2, 5, 27, 7, 23, 28, 26, 4, 18, 11, 12, 22, 901];
   return enquetes.filter((entry) => allowedIds.includes(entry.data.id)).map((entry) => ({
     params: { slug: entry.slug },
     props: { entry },
@@ -28,7 +30,7 @@ interface Props {
 const { entry } = Astro.props;
 const { Content } = await entry.render();
 const data = entry.data;
-const imgPath = data.image.startsWith('http') ? data.image : `../../${data.image.replace(/^\//, '')}?v=20261110_storm`;
+const imgPath = data.image.startsWith('http') ? data.image : `../../${data.image.replace(/^\//, '')}?v=20261122_ghibli`;
 const ogImage = data.image.startsWith('http') ? data.image : `/${data.image.replace(/^\//, '')}`;
 
 // Correspondance automatique avec la version anglaise (par slug identique ou par ID d'enquête)
@@ -146,6 +148,13 @@ const enSlug = enMatch ? enMatch.slug : entry.slug;
       </div>
     )}
 
+    <!-- RADAR CITOYEN DES 360 COMMUNES : EMPRISE SCI & PRESSION FONCIÈRE (Spécifique Enquête 05) -->
+    {data.id === 5 && (
+      <div class="my-16">
+        <RadarSciCommunes lang="fr" />
+      </div>
+    )}
+
     <!-- CARTE INTERACTIVE DU MONOPOLE ÉNERGÉTIQUE (Spécifique Enquête 18) -->
     {data.id === 18 && (
       <div class="my-16">
@@ -162,6 +171,7 @@ const enSlug = enMatch ? enMatch.slug : entry.slug;
 
 
     <!-- SECTION FORENSIQUE DES SOURCES ET PIÈCES D'ÉTAT (ISO/IEC 27037) -->
+    {entry.data.id === 12 && <SimulateurDeportationSante />}
     <PiecesJustificativesSection 
       sources={data.sources} 
       id={data.id} 

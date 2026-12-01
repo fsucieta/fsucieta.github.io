@@ -1,0 +1,129 @@
+---
+// Simulateur Interactif — Enquête n° 12 : Déportation Médicale & Sauvetage CHU di Corsica
+---
+
+<div class="my-10 not-prose rounded-2xl bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 border border-amber-500/40 p-6 shadow-2xl">
+  <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-800">
+    <div>
+      <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold">OUTIL INTERACTIF CITOYEN · ENQUÊTE N° 12</span>
+      <h3 class="text-lg font-bold text-white mt-0.5">Simulateur EVASAN &amp; Impact du *CHU di Corsica*</h3>
+    </div>
+    <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px] font-mono">
+      Données CPAM / DREES / T2A
+    </span>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- COLONNE 1 : RESTE À CHARGE FAMILLE EN EVASAN -->
+    <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800">
+      <div class="text-xs font-mono uppercase text-rose-300 font-bold mb-3">1. Coût réel d'un séjour EVASAN pour une famille</div>
+
+      <label class="block text-xs text-slate-300 mb-1">
+        Durée du séjour sur le continent : <strong id="evasan-days-val" class="text-amber-300">5 jours</strong>
+      </label>
+      <input id="evasan-days" type="range" min="1" max="30" value="5" class="w-full accent-amber-500 mb-3" />
+
+      <label class="block text-xs text-slate-300 mb-1">
+        Tarif moyen hôtel + repas / jour (non remboursé CPAM) : <strong id="evasan-hotel-val" class="text-amber-300">115 €</strong>
+      </label>
+      <input id="evasan-hotel" type="range" min="60" max="200" step="5" value="115" class="w-full accent-amber-500 mb-3" />
+
+      <div class="flex items-center gap-2 mb-4">
+        <input id="evasan-oxy" type="checkbox" class="accent-amber-500" />
+        <label for="evasan-oxy" class="text-xs text-slate-300">Kit oxygène Air Corsica MEDA (+150 € / tronçon aller-retour = 300 €)</label>
+      </div>
+
+      <div class="p-3 rounded-lg bg-rose-950/40 border border-rose-500/30">
+        <div class="text-[11px] text-slate-400 font-mono">Reste à charge estimé pour la famille :</div>
+        <div id="evasan-total" class="text-2xl font-extrabold text-rose-400 mt-0.5">575 €</div>
+        <div class="text-[11px] text-slate-400 mt-1">
+          Dont <strong id="evasan-inseme" class="text-emerald-300">~225 €</strong> absorbables via les aides plafonnées <em>Inseme</em> (à défaut, 100 % de sa poche).
+        </div>
+      </div>
+    </div>
+
+    <!-- COLONNE 2 : ALIGNEMENT T2A & RAPATRIEMENT -->
+    <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800">
+      <div class="text-xs font-mono uppercase text-emerald-300 font-bold mb-3">2. Effet de l'alignement T2A &amp; du *CHU di Corsica*</div>
+
+      <label class="block text-xs text-slate-300 mb-2">Choisissez le coefficient géographique appliqué à la Corse :</label>
+      <div class="grid grid-cols-3 gap-2 mb-4">
+        <button type="button" data-t2a="11" class="t2a-btn px-2 py-2 rounded-lg text-xs font-mono font-bold border border-rose-500/50 bg-rose-500/20 text-rose-200">
+          11 % (Actuel)
+        </button>
+        <button type="button" data-t2a="27" class="t2a-btn px-2 py-2 rounded-lg text-xs font-mono font-bold border border-slate-700 bg-slate-900 text-slate-300 hover:border-emerald-400">
+          27 % (Antilles)
+        </button>
+        <button type="button" data-t2a="31" class="t2a-btn px-2 py-2 rounded-lg text-xs font-mono font-bold border border-slate-700 bg-slate-900 text-slate-300 hover:border-emerald-400">
+          31 % (Réunion)
+        </button>
+      </div>
+
+      <div class="p-3 rounded-lg bg-emerald-950/30 border border-emerald-500/30 space-y-1.5">
+        <div class="text-[11px] text-slate-400 font-mono">Impact financier &amp; humain sur l'île :</div>
+        <div id="t2a-result" class="text-lg font-bold text-rose-300">Amputation de -16 à -20 pts → Déficits Bastia (~200 M€) &amp; Ajaccio (210 M€)</div>
+        <div id="t2a-meds" class="text-xs text-slate-300">Équivalent : 170,87 M€/an perdus (1 038,75 € / foyer corse).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const daysEl = document.getElementById('evasan-days');
+    const hotelEl = document.getElementById('evasan-hotel');
+    const oxyEl = document.getElementById('evasan-oxy');
+    const daysVal = document.getElementById('evasan-days-val');
+    const hotelVal = document.getElementById('evasan-hotel-val');
+    const totalEl = document.getElementById('evasan-total');
+    const insemeEl = document.getElementById('evasan-inseme');
+
+    function updateEvasan() {
+      const d = parseInt(daysEl.value, 10);
+      const h = parseInt(hotelEl.value, 10);
+      const oxy = oxyEl.checked ? 300 : 0;
+      daysVal.textContent = d + (d > 1 ? ' jours' : ' jour');
+      hotelVal.textContent = h + ' €';
+      const total = d * h + oxy;
+      const inseme = Math.min(d * 45, total);
+      totalEl.textContent = total.toLocaleString('fr-FR') + ' €';
+      insemeEl.textContent = '~' + inseme.toLocaleString('fr-FR') + ' €';
+    }
+
+    if (daysEl && hotelEl && oxyEl) {
+      daysEl.addEventListener('input', updateEvasan);
+      hotelEl.addEventListener('input', updateEvasan);
+      oxyEl.addEventListener('change', updateEvasan);
+      updateEvasan();
+    }
+
+    const t2aBtns = document.querySelectorAll('.t2a-btn');
+    const t2aRes = document.getElementById('t2a-result');
+    const t2aMeds = document.getElementById('t2a-meds');
+
+    t2aBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        t2aBtns.forEach((b) => {
+          b.className = 't2a-btn px-2 py-2 rounded-lg text-xs font-mono font-bold border border-slate-700 bg-slate-900 text-slate-300 hover:border-emerald-400';
+        });
+        const val = btn.getAttribute('data-t2a');
+        if (val === '11') {
+          btn.className = 't2a-btn px-2 py-2 rounded-lg text-xs font-mono font-bold border border-rose-500/50 bg-rose-500/20 text-rose-200';
+          t2aRes.className = 'text-lg font-bold text-rose-300';
+          t2aRes.textContent = 'Amputation de -16 à -20 pts → Déficits Bastia (~200 M€) & Ajaccio (210 M€)';
+          t2aMeds.textContent = 'Équivalent : 170,87 M€/an perdus (1 038,75 € / foyer corse).';
+        } else if (val === '27') {
+          btn.className = 't2a-btn px-2 py-2 rounded-lg text-xs font-mono font-bold border border-emerald-500/50 bg-emerald-500/20 text-emerald-200';
+          t2aRes.className = 'text-lg font-bold text-emerald-300';
+          t2aRes.textContent = '+16 points de recettes T2A + GCS 2 222 lits = +148,31 M€/an gardés en Corse';
+          t2aMeds.textContent = 'Soit 901,57 € économisés par foyer/an et ~1 098 postes de médecins titulaires finançables.';
+        } else {
+          btn.className = 't2a-btn px-2 py-2 rounded-lg text-xs font-mono font-bold border border-emerald-500/50 bg-emerald-500/20 text-emerald-200';
+          t2aRes.className = 'text-lg font-bold text-emerald-300';
+          t2aRes.textContent = '+20 points de recettes T2A (Alignement La Réunion) → Équilibre immédiat';
+          t2aMeds.textContent = 'Suppression totale du déficit structurel de Bastia et d\'Ajaccio + financement du cyclotron (5,8 M€).';
+        }
+      });
+    });
+  })();
+</script>

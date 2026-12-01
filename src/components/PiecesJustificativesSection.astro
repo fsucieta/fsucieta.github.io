@@ -258,10 +258,12 @@ function resolveDocHref(rawTarget: string, langKey: string): string {
     <!-- Grille des pièces justificatives avec actions directes -->
     <div class="grid grid-cols-1 gap-4 pt-2">
       {sources.map((src, index) => {
-        const rawTarget = src.pdfDirect || src.url;
-        const finalHref = resolveDocHref(rawTarget, currentLang);
-        const isPdfOrCsv = rawTarget.toLowerCase().endsWith('.pdf') || rawTarget.toLowerCase().endsWith('.csv');
-        const isExternal = rawTarget.startsWith('http');
+        const readTarget = src.url || src.pdfDirect || '#';
+        const dlTarget = src.pdfDirect || src.url || '#';
+        const finalReadHref = resolveDocHref(readTarget, currentLang);
+        const finalDlHref = resolveDocHref(dlTarget, currentLang);
+        const isDownloadable = dlTarget.toLowerCase().endsWith('.pdf') || dlTarget.toLowerCase().endsWith('.csv') || dlTarget.toLowerCase().endsWith('.md') || dlTarget.toLowerCase().endsWith('.xlsx') || dlTarget.toLowerCase().endsWith('.geojson');
+        const isExternalDl = dlTarget.startsWith('http');
 
         return (
           <div class="bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/50 p-5 rounded-2xl transition duration-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-lg group">
@@ -307,7 +309,7 @@ function resolveDocHref(rawTarget: string, langKey: string): string {
             <!-- Boutons d'accès directs (Consulter / Télécharger) -->
             <div class="flex items-center gap-2 shrink-0 w-full lg:w-auto pt-2 lg:pt-0 border-t lg:border-t-0 border-slate-800">
               <a 
-                href={finalHref}
+                href={finalReadHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="flex-1 lg:flex-none px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl font-mono text-xs transition shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-1.5 cursor-pointer uppercase tracking-wider"
@@ -315,9 +317,9 @@ function resolveDocHref(rawTarget: string, langKey: string): string {
                 <span>↗️</span> <span>{t.openDoc}</span>
               </a>
 
-              {isPdfOrCsv && !isExternal && (
+              {isDownloadable && !isExternalDl && (
                 <a 
-                  href={finalHref}
+                  href={finalDlHref}
                   download
                   class="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white font-mono text-xs font-bold rounded-xl border border-slate-700 transition flex items-center justify-center gap-1.5 cursor-pointer"
                   title={t.downloadDoc}

@@ -3,14 +3,14 @@ import { getCollection } from 'astro:content';
 
 /**
  * Générateur officiel du Sitemap XML Souverain de L'OCHJU (Standard Google & xhtml:link multilingue)
- * Sanctuarise strictement les 9 enquêtes publiques clôturées et exclut toute route confidentielle (noindex).
+ * Sanctuarise strictement les 11 enquêtes publiques clôturées et exclut toute route confidentielle (noindex).
  */
 export const GET: APIRoute = async () => {
   const siteUrl = 'https://fsucieta.github.io';
   const lastMod = '2026-11-07';
 
-  // Liste stricte des 9 enquêtes officiellement finalisées et publiées
-  const allowedIds = [27, 7, 23, 28, 26, 4, 18, 11, 22];
+  // Liste stricte des 11 enquêtes officiellement finalisées et publiées (Enquête 05 en tête)
+  const allowedIds = [5, 2, 22, 26, 18, 27, 7, 23, 28, 4, 11];
   const enquetes = (await getCollection('enquetes')).filter((e) => allowedIds.includes(e.data.id));
   const investigations = (await getCollection('investigations')).filter((e) => allowedIds.includes(e.data.id));
 

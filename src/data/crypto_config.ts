@@ -1,13 +1,14 @@
 /**
  * REGISTRE DE SOUTIEN CITOYEN INDÉPENDANT — L'OCHJU
  *
- * Principes d'architecture :
- * 1. Zéro montant suggéré, zéro palier incitatif, zéro promesse d'affectation fléchée :
- *    chaque contribution est un soutien volontaire et ponctuel à l'autonomie éditoriale globale.
- * 2. Pédagogie accessible en français courant pour accompagner aussi bien les citoyens novices
- *    sur téléphone ou ordinateur que les utilisateurs disposant déjà d'un portefeuille numérique.
- * 3. Zéro lien commercial externe, zéro citation de marques privées, zéro formulaire de collecte.
- * 4. Trois adresses publiques en auto-garde vérifiées mathématiquement hors-ligne (Keccak-256, Bech32, EIP-55).
+ * Principes d'architecture (Option B — Passerelle MoonPay encadrée + Auto-garde souveraine) :
+ * 1. Zéro montant suggéré côté L'OCHJU, zéro palier incitatif, zéro abonnement récurrent,
+ *    zéro affectation fléchée : chaque contribution est un soutien volontaire et ponctuel.
+ * 2. Voie 1 (Carte Bancaire / Apple Pay) via la passerelle externe régulée MoonPay, avec
+ *    avertissement transparent sur l'ouverture de compte / KYC et la réglementation MiCA/TFR.
+ * 3. Voie 2 (Auto-garde directe) via adresses publiques vérifiées mathématiquement hors-ligne
+ *    (Keccak-256 pour Monero, Bech32 pour Bitcoin, EIP-55 pour Polygon USDC).
+ * 4. Mentions juridiques, fiscales, électorales et RGPD opposables en droit français (8 langues).
  */
 
 export type CryptoRailId = 'xmr' | 'btc' | 'usdc';
@@ -50,10 +51,6 @@ export interface CryptoWalletConfig {
 
 /**
  * Les 3 coffres publics en auto-garde de L'OCHJU (affichés un seul à la fois pour éviter toute confusion)
- * Ordre retenu :
- * - 01 Monero (XMR) : confidentialité native sur la chaîne.
- * - 02 Bitcoin (BTC) : parcours débutant universel (zéro jeton annexe requis pour les frais réseau).
- * - 03 USDC (Polygon PoS) : portefeuilles Web3 disposant déjà d'une fraction de POL pour les frais.
  */
 export const CRYPTO_WALLETS: CryptoWalletConfig[] = [
   {
@@ -72,7 +69,6 @@ export const CRYPTO_WALLETS: CryptoWalletConfig[] = [
     humanExplanation:
       'Protocole à confidentialité cryptographique native : à la différence des registres publics pseudonymes, Monero chiffre automatiquement l’expéditeur, le destinataire et le montant sur la chaîne.',
     accentClasses: {
-      /* Utilisation de cyan-400 (#38bdf8) sur texte sombre (#06080d) pour un ratio de contraste de 10.0:1 */
       activeTab: 'bg-cyan-400 text-slate-950 border-cyan-300 shadow-lg shadow-cyan-400/20',
       border: 'border-cyan-400/45',
       badge: 'bg-cyan-400/10 text-cyan-300 border-cyan-400/35',
@@ -95,7 +91,7 @@ export const CRYPTO_WALLETS: CryptoWalletConfig[] = [
     prefixCheck: 'bc1q7h',
     suffixCheck: '7stl28',
     humanExplanation:
-      'La voie la plus fluide pour un premier envoi : proposé par l’ensemble des prestataires de services sur crypto-actifs (PSCA) agréés en Europe, ses frais réseau (~0,25 €) se déduisent automatiquement du montant envoyé sans aucun jeton annexe.',
+      'La voie la plus fluide pour un premier envoi : proposé par l’ensemble des prestataires de services sur crypto-actifs (PSCA) agréés en Europe, ses frais réseau se déduisent automatiquement du montant envoyé sans aucun jeton annexe.',
     accentClasses: {
       activeTab: 'bg-amber-400 text-slate-950 border-amber-300 shadow-lg shadow-amber-400/20',
       border: 'border-amber-500/40',
@@ -132,7 +128,12 @@ export const CRYPTO_WALLETS: CryptoWalletConfig[] = [
 ];
 
 /**
- * Explication liminaire factuelle : Pourquoi pas de module CB direct ni de cagnotte centralisée ?
+ * URL de la passerelle fiat-vers-crypto MoonPay pré-configurée sur l'adresse Bitcoin officielle
+ */
+export const MOONPAY_BTC_URL = `https://buy.moonpay.com/?currencyCode=btc&walletAddress=${CRYPTO_WALLETS[1].address}`;
+
+/**
+ * Explication liminaire factuelle : Pourquoi pas de formulaire CB hébergé ni de cagnotte centralisée ?
  */
 export const WHY_NO_CLASSIC_CB = [
   {
@@ -142,8 +143,8 @@ export const WHY_NO_CLASSIC_CB = [
   },
   {
     badge: 'POUR PROTÉGER NOS ENQUÊTES',
-    title: 'Aucun intermédiaire centralisé susceptible d’interrompre la collecte',
-    text: 'Une procédure de signalement massif ou une décision unilatérale de conformité peut entraîner le gel conservatoire d’une cagnotte centralisée — à l’image de la suspension automatisée de notre compte Facebook intervenue le 24 octobre 2026.'
+    title: 'Aucune cagnotte centralisée susceptible d’être gelée',
+    text: 'Une procédure de signalement massif ou une décision unilatérale de conformité peut entraîner le gel conservatoire d’une cagnotte centralisée — à l’image de la suspension automatisée de notre compte Facebook intervenue le 24 octobre 2026. Les adresses en auto-garde demeurent directement sous contrôle de la Cellule.'
   }
 ];
 
